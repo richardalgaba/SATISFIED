@@ -7734,80 +7734,104 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function getCaseFanIconSvg() {
-    return `<svg width="115" height="115" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.8));">
+    return `<svg width="115" height="115" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 28px rgba(139, 92, 246, 0.85));">
       <defs>
-        <!-- Background Ambient Glow -->
-        <radialGradient id="fanAura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35" />
-          <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1" />
+        <!-- High-Fidelity Ultraviolet Ambient Aura -->
+        <radialGradient id="caseFanAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#ec4899" stop-opacity="0.08" />
           <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
         </radialGradient>
-        <!-- Addressable RGB Cyber Gradient -->
-        <linearGradient id="argbRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#3b82f6" />
-          <stop offset="40%" stop-color="#8b5cf6" />
-          <stop offset="70%" stop-color="#ec4899" />
-          <stop offset="100%" stop-color="#06b6d4" />
+        <!-- Rainbow Flow ARGB Ring Gradient -->
+        <linearGradient id="argbFanRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00f2fe">
+            <animate attributeName="stop-color" values="#00f2fe;#ec4899;#a55eea;#00f2fe" dur="3s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="50%" stop-color="#ec4899">
+            <animate attributeName="stop-color" values="#ec4899;#a55eea;#00f2fe;#ec4899" dur="3s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="100%" stop-color="#a55eea">
+            <animate attributeName="stop-color" values="#a55eea;#00f2fe;#ec4899;#a55eea" dur="3s" repeatCount="indefinite" />
+          </stop>
         </linearGradient>
-        <!-- Fan Blade Frosty Translucent Gradient -->
-        <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="rgba(59, 130, 246, 0.8)" />
-          <stop offset="50%" stop-color="rgba(139, 92, 246, 0.4)" />
-          <stop offset="100%" stop-color="rgba(236, 72, 153, 0.1)" />
+        <!-- Carbon Fiber frame pattern -->
+        <pattern id="fanCarbonFrame" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#0f172a" />
+          <rect width="2" height="2" fill="#1e293b" />
+          <path d="M0,4 L4,0" stroke="#334155" stroke-width="0.5" opacity="0.2" />
+        </pattern>
+        <!-- Frosty Dynamic Translucent Turbine Blade Gradient -->
+        <linearGradient id="turbineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(0, 242, 254, 0.85)" />
+          <stop offset="50%" stop-color="rgba(165, 94, 234, 0.45)" />
+          <stop offset="100%" stop-color="rgba(236, 72, 153, 0.15)" />
         </linearGradient>
       </defs>
 
       <!-- Background Ambient Glow -->
-      <circle cx="50" cy="50" r="45" fill="url(#fanAura)">
+      <circle cx="50" cy="50" r="45" fill="url(#caseFanAura)">
         <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
 
-      <!-- Outer Case Fan Frame Chassis -->
+      <!-- Outer 3D Fan Frame Casing Shell -->
       <g>
-        <!-- Square structural casing -->
-        <rect x="12" y="12" width="76" height="76" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="2.5" />
+        <!-- Carbon Fiber Frame Outer Border -->
+        <rect x="10" y="10" width="80" height="80" rx="12" fill="url(#fanCarbonFrame)" stroke="#8b5cf6" stroke-width="2" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));" />
         
-        <!-- Corner mounting screw holes with anti-vibration rubber pads -->
-        <!-- Top Left -->
-        <rect x="15" y="15" width="8" height="8" rx="2" fill="#334155" />
-        <circle cx="19" cy="19" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
-        <!-- Top Right -->
-        <rect x="77" y="15" width="8" height="8" rx="2" fill="#334155" />
-        <circle cx="81" cy="19" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
-        <!-- Bottom Left -->
-        <rect x="15" y="77" width="8" height="8" rx="2" fill="#334155" />
-        <circle cx="19" cy="81" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
-        <!-- Bottom Right -->
-        <rect x="77" y="77" width="8" height="8" rx="2" fill="#334155" />
-        <circle cx="81" cy="81" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
+        <!-- Symmetrical anti-vibration mount pads with metallic hex pins -->
+        <!-- Top Left Mount -->
+        <rect x="13" y="13" width="10" height="10" rx="3" fill="#334155" stroke="#475569" stroke-width="0.8" />
+        <circle cx="18" cy="18" r="2.5" fill="#0f172a" stroke="#00f2fe" stroke-width="1" />
+        <!-- Top Right Mount -->
+        <rect x="77" y="13" width="10" height="10" rx="3" fill="#334155" stroke="#475569" stroke-width="0.8" />
+        <circle cx="82" cy="18" r="2.5" fill="#0f172a" stroke="#00f2fe" stroke-width="1" />
+        <!-- Bottom Left Mount -->
+        <rect x="13" y="77" width="10" height="10" rx="3" fill="#334155" stroke="#475569" stroke-width="0.8" />
+        <circle cx="18" cy="82" r="2.5" fill="#0f172a" stroke="#00f2fe" stroke-width="1" />
+        <!-- Bottom Right Mount -->
+        <rect x="77" y="77" width="10" height="10" rx="3" fill="#334155" stroke="#475569" stroke-width="0.8" />
+        <circle cx="82" cy="82" r="2.5" fill="#0f172a" stroke="#00f2fe" stroke-width="1" />
 
-        <!-- Interior circular chamber cutout -->
-        <circle cx="50" cy="50" r="35" fill="#020617" stroke="#1e293b" stroke-width="1.8" />
+        <!-- Interior Circular Air Duct Chamber Cutout -->
+        <circle cx="50" cy="50" r="36" fill="#020617" stroke="#1e293b" stroke-width="1.8" />
 
-        <!-- Outer ARGB Ring Track (Pulsing Glow Halo) -->
-        <circle cx="50" cy="50" r="33.5" fill="none" stroke="url(#argbRainbow)" stroke-width="2" style="filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.7));">
-          <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" />
+        <!-- Concentric Addressable RGB Outer Glowing Halo Track -->
+        <circle cx="50" cy="50" r="34" fill="none" stroke="url(#argbFanRainbow)" stroke-width="2.2" style="filter: drop-shadow(0 0 6px rgba(139,92,246,0.85));">
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="1.5s" repeatCount="indefinite" />
         </circle>
 
         <!-- Dynamic High-Velocity Airflow Spinning Blade Assembly -->
         <g transform-origin="50 50">
-          <!-- Fan Center Hub Cap -->
-          <circle cx="50" cy="50" r="10" fill="#1e293b" stroke="url(#argbRainbow)" stroke-width="1.2" style="filter: drop-shadow(0 0 4px #8b5cf6);" />
-          <circle cx="50" cy="50" r="6" fill="#020617" />
+          <!-- Premium Fan Center Spindle Hub Cap -->
+          <circle cx="50" cy="50" r="11" fill="url(#fanCarbonFrame)" stroke="url(#argbFanRainbow)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px #8b5cf6);" />
+          <circle cx="50" cy="50" r="6" fill="#020617" stroke="#00f2fe" stroke-width="0.8" />
+          <!-- Inner Mini ARGB Glowing Ring -->
+          <circle cx="50" cy="50" r="8" fill="none" stroke="url(#argbFanRainbow)" stroke-width="0.8" opacity="0.8" />
 
-          <!-- Sickle-shaped Frosty Blades -->
+          <!-- Sickle-shaped Frosty Turbine Blades -->
           <g>
-            <path d="M 50 40 C 44 20 22 24 24 38 C 24 44 38 48 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
-            <path d="M 50 60 C 56 80 78 76 76 62 C 76 56 62 52 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
-            <path d="M 40 50 C 20 56 24 78 38 76 C 44 76 48 62 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
-            <path d="M 60 50 C 80 44 76 22 62 24 C 56 24 52 38 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" />
+            <path d="M 50 38 C 43 18 20 22 22 36 C 22 42 36 46 50 49 Z" fill="url(#turbineGrad)" opacity="0.9" />
+            <path d="M 50 62 C 57 82 80 78 78 64 C 78 58 64 54 50 51 Z" fill="url(#turbineGrad)" opacity="0.9" />
+            <path d="M 38 50 C 18 57 22 80 36 78 C 42 78 46 64 49 50 Z" fill="url(#turbineGrad)" opacity="0.9" />
+            <path d="M 62 50 C 82 43 78 20 64 22 C 58 22 54 36 51 50 Z" fill="url(#turbineGrad)" opacity="0.9" />
+            
+            <path d="M 50 39 C 45 23 28 25 30 36 C 30 41 41 45 50 49 Z" fill="rgba(255,255,255,0.25)" />
+            <path d="M 50 61 C 55 77 72 75 70 64 C 70 59 59 55 50 51 Z" fill="rgba(255,255,255,0.25)" />
+            <path d="M 39 50 C 23 55 25 72 36 70 C 41 70 45 59 49 50 Z" fill="rgba(255,255,255,0.25)" />
+            <path d="M 61 50 C 77 45 75 28 64 30 C 59 30 55 41 51 50 Z" fill="rgba(255,255,255,0.25)" />
+
+            <!-- Dynamic ARGB Blade Spinning Rotation Sweep -->
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.9s" repeatCount="indefinite" />
           </g>
         </g>
         
-        <!-- Subtle dynamic speed wind sweeps inside the ring -->
-        <circle cx="50" cy="50" r="28" fill="none" stroke="#00f2fe" stroke-width="0.8" stroke-dasharray="8 40" opacity="0.6">
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="2s" repeatCount="indefinite" transform-origin="50 50" />
+        <!-- Sinuous wind direction sweep indicators inside chamber -->
+        <circle cx="50" cy="50" r="28" fill="none" stroke="#00f2fe" stroke-width="1.2" stroke-dasharray="10 35" opacity="0.75" style="filter: drop-shadow(0 0 3px #00f2fe);">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="1.5s" repeatCount="indefinite" transform-origin="50 50" />
+        </circle>
+        
+        <circle cx="50" cy="50" r="25" fill="none" stroke="#ec4899" stroke-width="0.8" stroke-dasharray="6 45" opacity="0.6" style="filter: drop-shadow(0 0 2px #ec4899);">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.2s" repeatCount="indefinite" transform-origin="50 50" />
         </circle>
       </g>
     </svg>`;
