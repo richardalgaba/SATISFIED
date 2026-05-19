@@ -1,4 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Inject theme glows
+  const glow1 = document.createElement("div");
+  glow1.className = "cyber-bg-glow-1";
+  const glow2 = document.createElement("div");
+  glow2.className = "cyber-bg-glow-2";
+  document.body.prepend(glow1, glow2);
+
   // --- Login & Registration Logic ---
 
   // Login
@@ -18,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const email in users) {
         const u = users[email];
         const uPrefix = email.split("@")[0].toLowerCase();
-        
+
         if (email.toLowerCase() === lowerInput) {
           matchedUserKey = email;
           break;
@@ -182,11 +189,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const bgVideoSource = document.querySelector('#bg-video source');
       const bgVideo = document.getElementById('bg-video');
       if (bgVideoSource && bgVideo && window.location.pathname.includes('login.html')) {
-          const newSrc = targetId === 'admin-login-form' ? 'ai.4.mp4' : 'ai.mp4';
-          if (!bgVideoSource.src.endsWith(newSrc)) {
-              bgVideoSource.src = newSrc;
-              bgVideo.load();
-          }
+        const newSrc = targetId === 'admin-login-form' ? 'ai.4.mp4' : 'ai.mp4';
+        if (!bgVideoSource.src.endsWith(newSrc)) {
+          bgVideoSource.src = newSrc;
+          bgVideo.load();
+        }
       }
     });
   });
@@ -216,78 +223,77 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isAdminSession) {
         document.getElementById("admin-nav-item")?.classList.remove("hidden");
         document.getElementById("admin-users-nav")?.classList.remove("hidden");
-        document.getElementById("admin-store-nav-item")?.classList.remove("hidden");
-        document.getElementById("admin-requests-nav-item")?.classList.remove("hidden");
-        document.getElementById("user-admin-store-nav-item")?.classList.add("hidden");
-        document.getElementById("market-nav-item")?.classList.remove("hidden");
-        
+        document.getElementById("user-admin-store-nav-item")?.classList.remove("hidden");
+        document.getElementById("admin-requests-nav-item")?.classList.add("hidden");
+        document.getElementById("market-nav-item")?.classList.add("hidden");
+
         // Hide sidebar wallet card for admin session
         const sidebarWalletCard = document.getElementById("sidebar-wallet");
         if (sidebarWalletCard) {
-            sidebarWalletCard.style.display = "none";
+          sidebarWalletCard.style.display = "none";
         }
 
         // Hide dashboard nav item
         const dashboardNavItem = document.querySelector('a[data-view="dashboard-view"]');
         if (dashboardNavItem && dashboardNavItem.parentElement) {
-            dashboardNavItem.parentElement.style.display = 'none';
+          dashboardNavItem.parentElement.style.display = 'none';
         }
 
         // Hide My Inventory nav item for admin session
         const userInventoryNavItem = document.querySelector('a[data-view="user-inventory-view"]');
         if (userInventoryNavItem && userInventoryNavItem.parentElement) {
-            userInventoryNavItem.parentElement.style.display = 'none';
+          userInventoryNavItem.parentElement.style.display = 'none';
         }
 
         // Change background video for admin
         const bgVideoSource = document.querySelector('#bg-video source');
         const bgVideo = document.getElementById('bg-video');
         if (bgVideoSource && bgVideo) {
-            bgVideoSource.src = 'ai.4.mp4';
-            bgVideo.load();
+          bgVideoSource.src = 'ai.4.mp4';
+          bgVideo.load();
         }
 
         // Switch to Admin Logs View by default
         setTimeout(() => {
-            const adminLogsNavBtn = document.querySelector('a[data-view="admin-logs-view"]');
-            if (adminLogsNavBtn) adminLogsNavBtn.click();
+          const adminLogsNavBtn = document.querySelector('a[data-view="admin-logs-view"]');
+          if (adminLogsNavBtn) adminLogsNavBtn.click();
         }, 50);
 
-        // Relabel Add Product to Add to Admin Store for Admin Store management
+        // Relabel Add Product to Add to Item Stock for Item Stock management
         const addProdBtn = document.getElementById("add-product-btn");
         if (addProdBtn) {
           addProdBtn.style.display = "inline-flex";
-          addProdBtn.innerHTML = "➕ Add to Admin Store";
+          addProdBtn.innerHTML = "➕ Add to Item Stock";
         }
         const addMktBtn = document.getElementById("add-market-product-btn");
-        if (addMktBtn) addMktBtn.innerHTML = "✏️ Edit Product";
+        if (addMktBtn) addMktBtn.style.display = "none";
         // Relabel the Clear button so its purpose is obvious
         const clearBtn = document.getElementById("clear-inventory-btn");
         if (clearBtn) clearBtn.textContent = "Clear Requests";
         // Relabel the inventory section header for admin context
         const invH1 = document.querySelector("#inventory-view header h1");
         if (invH1) {
-          invH1.innerHTML = "🏪 Admin Store Management";
+          invH1.innerHTML = "🏪 Item Stock Management";
           invH1.style.fontSize = "1.5rem";
         }
         const invSub = document.querySelector("#inventory-view header p");
         if (invSub)
           invSub.textContent =
-            "Manage catalog stocks, approve user listings, adjust quantities, and control global store availability.";
+            "Manage catalog stocks, approve user listings, adjust quantities, and control Item Stock availability.";
       } else {
         // Change background video for regular user session
         const bgVideoSource = document.querySelector('#bg-video source');
         const bgVideo = document.getElementById('bg-video');
         if (bgVideoSource && bgVideo) {
-            bgVideoSource.src = 'ai.mp4';
-            bgVideo.load();
+          bgVideoSource.src = 'ai.mp4';
+          bgVideo.load();
         }
         const addMktBtn = document.getElementById("add-market-product-btn");
         if (addMktBtn) addMktBtn.style.display = "none";
-        
-        document.getElementById("admin-store-nav-item")?.classList.add("hidden");
-        document.getElementById("admin-requests-nav-item")?.classList.add("hidden");
+
         document.getElementById("user-admin-store-nav-item")?.classList.remove("hidden");
+        document.getElementById("admin-requests-nav-item")?.classList.add("hidden");
+        document.getElementById("market-nav-item")?.classList.remove("hidden");
       }
     }
   }
@@ -328,37 +334,39 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById(targetId).classList.remove("hidden");
       document.getElementById(targetId).classList.add("active");
 
-      // if inventory view is opened, render inventory
-      if (targetId === "dashboard-view") {
-        if (typeof window.renderDashboard === "function") window.renderDashboard();
-      }
-      if (targetId === "inventory-view") {
-        renderInventory();
-      }
-      if (targetId === "user-inventory-view") {
-        if (typeof window.renderUserInventory === "function") window.renderUserInventory();
-      }
-      if (targetId === "market-view") {
-        renderMarket();
-      }
-      if (targetId === "profile-view") {
-        renderProfile();
-      }
-      if (targetId === "admin-users-view") {
-        if (typeof window.renderAdminUsers === "function") window.renderAdminUsers();
-      }
-      if (targetId === "admin-store-view") {
-        if (typeof window.renderAdminStore === "function") window.renderAdminStore();
-      }
+      // Defer heavy rendering to let tab transition play at 60fps
+      setTimeout(() => {
+        if (targetId === "dashboard-view") {
+          if (typeof window.renderDashboard === "function") window.renderDashboard();
+        }
+        if (targetId === "inventory-view") {
+          renderInventory();
+        }
+        if (targetId === "user-inventory-view") {
+          if (typeof window.renderUserInventory === "function") window.renderUserInventory();
+        }
+        if (targetId === "market-view") {
+          renderMarket();
+        }
+        if (targetId === "profile-view") {
+          renderProfile();
+        }
+        if (targetId === "admin-users-view") {
+          if (typeof window.renderAdminUsers === "function") window.renderAdminUsers();
+        }
+        if (targetId === "admin-store-view") {
+          if (typeof window.renderAdminStore === "function") window.renderAdminStore();
+        }
+      }, 50);
     });
   });
 
   // --- Audit Logging Function ---
-  function logActivity(action, itemDetails) {
+  function logActivity(action, itemDetails, customUser = null) {
     let logs = JSON.parse(localStorage.getItem("activityLogs")) || [];
     logs.push({
       date: new Date().toISOString(),
-      user: localStorage.getItem("currentUser") || "Unknown",
+      user: customUser || localStorage.getItem("currentUser") || "Unknown",
       action: action,
       itemName: itemDetails.name || "N/A",
       supplier: itemDetails.supplier || "N/A",
@@ -1854,6 +1862,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const toSave = inventory.filter((p) => !p.isSeed);
     localStorage.setItem("inventory", JSON.stringify(toSave));
     renderInventory();
+    if (typeof window.renderDashboard === "function") window.renderDashboard();
+    if (typeof window.renderUserInventory === "function") window.renderUserInventory();
   }
 
   function renderInventory() {
@@ -1986,12 +1996,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ── User Owned Assets Filtering & Grid Renderer ──────────────────
   window.userInventoryFilter = "owned"; // default filter is items inside user vault
 
-  window.toggleUserInventoryFilter = function(filter) {
+  window.toggleUserInventoryFilter = function (filter) {
     window.userInventoryFilter = filter;
     renderUserInventory();
   };
 
-  window.cancelListingOwnedAsset = function(id) {
+  window.cancelListingOwnedAsset = function (id) {
     inventory = JSON.parse(localStorage.getItem("inventory")) || [];
     const product = inventory.find((p) => p.id == id);
     if (!product) return;
@@ -2001,7 +2011,7 @@ document.addEventListener("DOMContentLoaded", () => {
       product.approved = false; // Put back to default state
       saveInventory();
       renderUserInventory();
-      
+
       logActivity("❌ Cancelled Asset Listing", {
         name: product.name,
         supplier: product.supplier,
@@ -2011,7 +2021,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  window.renderUserInventory = function() {
+  window.toggleUserInventoryCategoryFilter = function (cat) {
+    if (window.userInventoryCategoryFilter === cat) {
+      window.userInventoryCategoryFilter = null;
+    } else {
+      window.userInventoryCategoryFilter = cat;
+    }
+    renderUserInventory();
+  };
+
+  window.renderUserInventory = function () {
     const grid = document.getElementById("user-inventory-grid");
     if (!grid) return;
 
@@ -2027,34 +2046,129 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeFilter = window.userInventoryFilter || "owned";
 
     // 1. First Pass: Compute statistics regardless of active filter
+    const salesMap = buildSalesMap();
+    const catCounts = {};
     inventory.forEach((product) => {
       if (product.owner !== currentUser) return;
-      
+      if (product.quantity <= 0) return; // Only count active owned items
+
       const isForSale = product.purpose === "For Sale";
+      totalQty += product.quantity;
+      totalValue += product.price * product.quantity;
       if (isForSale) {
         forSaleQty += product.quantity;
-      } else {
-        totalQty += product.quantity;
-        totalValue += product.price * product.quantity;
       }
+
+      // Count categories
+      const cat = product.category || "Other";
+      catCounts[cat] = (catCounts[cat] || 0) + product.quantity;
     });
+
+    // Render Category Breakdown Badges
+    const breakdownPanel = document.getElementById("user-inventory-breakdown-panel");
+    const breakdownBadges = document.getElementById("user-inventory-breakdown-badges");
+    const clearCatBtn = document.getElementById("clear-cat-filter-btn");
+
+    if (breakdownPanel && breakdownBadges) {
+      const categories = Object.keys(catCounts);
+      if (categories.length > 0) {
+        breakdownPanel.style.display = "flex";
+
+        const categoryEmojis = {
+          "cpu": "💻",
+          "gpu": "🎮",
+          "ram": "⚡",
+          "motherboard": "🔌",
+          "power supply": "🔋",
+          "psu": "🔋",
+          "cooling": "❄️",
+          "fan": "❄️",
+          "cpu cooler": "❄️",
+          "storage": "💾",
+          "ssd": "💾",
+          "hdd": "💾",
+          "sata ssd": "💾",
+          "m.2 nvme ssd": "💾",
+          "case": "🖥️",
+          "monitor": "📺",
+          "keyboard": "⌨️",
+          "mouse": "🖱️",
+          "headset": "🎧",
+          "speaker": "🔊",
+          "network": "🌐",
+          "thermal paste": "🧪"
+        };
+
+        breakdownBadges.innerHTML = categories.map((cat) => {
+          const count = catCounts[cat];
+          const lowerCat = cat.toLowerCase();
+          let emoji = "📦";
+          for (const key in categoryEmojis) {
+            if (lowerCat.includes(key)) {
+              emoji = categoryEmojis[key];
+              break;
+            }
+          }
+
+          const isActive = window.userInventoryCategoryFilter === cat;
+          const badgeBg = isActive
+            ? "linear-gradient(135deg, #00f2fe, #4facfe)"
+            : "rgba(255, 255, 255, 0.05)";
+          const badgeBorder = isActive
+            ? "1px solid #00f2fe"
+            : "1px solid rgba(255, 255, 255, 0.08)";
+          const badgeColor = isActive
+            ? "#0f172a"
+            : "rgba(255, 255, 255, 0.85)";
+          const badgeShadow = isActive
+            ? "0 4px 12px rgba(0, 242, 254, 0.35)"
+            : "none";
+
+          return `
+            <div onclick="toggleUserInventoryCategoryFilter('${cat}')" style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: ${badgeBg}; border: ${badgeBorder}; color: ${badgeColor}; border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: ${badgeShadow}; user-select: none;">
+              <span>${emoji}</span>
+              <span>${cat}</span>
+              <span style="background: ${isActive ? 'rgba(15, 23, 42, 0.15)' : 'rgba(255, 255, 255, 0.1)'}; padding: 1px 6px; border-radius: 20px; font-size: 0.75rem;">${count}</span>
+            </div>
+          `;
+        }).join("");
+
+        if (window.userInventoryCategoryFilter) {
+          if (clearCatBtn) {
+            clearCatBtn.style.display = "block";
+            clearCatBtn.onclick = function () {
+              window.userInventoryCategoryFilter = null;
+              renderUserInventory();
+            };
+          }
+        } else {
+          if (clearCatBtn) clearCatBtn.style.display = "none";
+        }
+      } else {
+        breakdownPanel.style.display = "none";
+      }
+    }
 
     // 2. Second Pass: Render filtered items to the grid
     inventory.forEach((product) => {
       if (product.owner !== currentUser) return;
+      if (product.quantity <= 0) return; // Only render active owned items
 
       const isForSale = product.purpose === "For Sale";
 
       // Filter check
       if (activeFilter === "for_sale" && !isForSale) return;
-      if (activeFilter === "owned" && isForSale) return;
+      // Show listed items in 'owned' filter as permanent vault items
 
-      const enriched = enrichProduct(product);
+      // Category filter check
+      if (window.userInventoryCategoryFilter && product.category !== window.userInventoryCategoryFilter) return;
+
+      const enriched = enrichProduct(product, salesMap);
       const catClass = getCategoryClass(enriched.category);
 
       const card = document.createElement("div");
       card.className = `mkt-card ${catClass}`;
-      
+
       // Action button based on listing status
       let actionBtnHtml = "";
       if (isForSale) {
@@ -2071,15 +2185,22 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
       }
 
+      const saleBadge = isForSale
+        ? `<span class="mkt-card-cond-badge font-bold" style="background: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.3); text-shadow: 0 0 8px rgba(46, 204, 113, 0.5);">🏷️ Listed for Sale</span>`
+        : "";
+
       card.innerHTML = `
         <div class="mkt-card-header">
           <span class="mkt-card-cat-badge font-bold">${enriched.category}</span>
-          <span class="mkt-card-cond-badge ${COND_CLASS[enriched.condition] || "cond-good"} font-bold">
-            ${COND_EMOJI[enriched.condition] || "✨"} ${enriched.condition || "New"}
-          </span>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            ${saleBadge}
+            <span class="mkt-card-cond-badge ${COND_CLASS[enriched.condition] || "cond-good"} font-bold">
+              ${COND_EMOJI[enriched.condition] || "✨"} ${enriched.condition || "New"}
+            </span>
+          </div>
         </div>
         
-        <h3 class="mkt-card-title font-bold" title="${enriched.name}">${enriched.name}</h3>
+        <h3 class="mkt-card-title font-bold" title="${enriched.name}">${enriched.category} ${enriched.name} (Qty: ${enriched.quantity})</h3>
         
         <div class="mkt-card-meta">
           <span class="mkt-card-seller" style="color: #4facfe;">📦 ${enriched.supplier || "Supplier: N/A"}</span>
@@ -2114,8 +2235,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (grid.innerHTML === "") {
-      const emptyMsg = activeFilter === "for_sale" 
-        ? "Wala ka pang mga listed items na ibinebenta sa Global Market." 
+      const emptyMsg = activeFilter === "for_sale"
+        ? "Wala ka pang mga listed items na ibinebenta sa Global Market."
         : "Walang laman ang iyong inventory vault.";
       grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:60px 40px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; color:rgba(255,255,255,0.45); font-size:1rem; font-family:'Outfit',sans-serif;">
         ${emptyMsg}<br><small style="font-size: 0.8rem; margin-top: 8px; display: block; opacity: 0.65;">Pumunta sa 🌐 Global Market upang bumili ng PC parts o i-click ang ibang card tabs sa itaas!</small>
@@ -2171,25 +2292,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  window.listOwnedAssetForSale = function(id) {
+  window.listOwnedAssetForSale = function (id) {
     const product = inventory.find((p) => p.id == id);
     if (!product) return;
 
-    const priceStr = prompt(`Enter listing price for ${product.name}:`, product.price);
-    if (priceStr === null) return; // Cancelled
-    const price = parseFloat(priceStr);
-    if (isNaN(price) || price <= 0) {
-      alert("Please enter a valid selling price!");
-      return;
+    let suggestedPrice = product.price;
+    const officialItem = inventory.find(p => 
+      (p.owner === "System" || (p.owner && p.owner.includes("Admin")) || p.isSeed || p.isCatalog) &&
+      p.name === product.name
+    );
+    const isOutOfStockInStore = (officialItem && officialItem.quantity <= 0);
+    if (isOutOfStockInStore) {
+      suggestedPrice = parseFloat((product.price * 1.5).toFixed(2));
     }
 
-    if (confirm(`List ${product.name} on the Global Market for $${price.toFixed(2)}?`)) {
+    const price = suggestedPrice;
+    let confirmMsg = `List ${product.name} on the Global Market for the automatic system price of $${price.toFixed(2)}?`;
+    if (isOutOfStockInStore) {
+      confirmMsg = `🔥 [SHORTAGE/HIGH DEMAND] This item is OUT OF STOCK in the official Item Stock!\nSystem recommended price has been boosted by 50%.\n\nList ${product.name} on the Global Market for the automatic price of $${price.toFixed(2)}?`;
+    }
+
+    if (confirm(confirmMsg)) {
       product.price = price;
       product.purpose = "For Sale";
       product.approved = true; // Automatically approved instantly!
       saveInventory();
       renderUserInventory();
-      
+
       logActivity("🏷️ Listed Asset for Sale", {
         name: product.name,
         supplier: product.supplier,
@@ -2238,7 +2367,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function getCategoryClass(cat) {
     if (!cat) return "cat-peripheral";
     const c = cat.toLowerCase();
-    
+
     // Core Components
     if (c.includes("cpu") || c.includes("processor")) return "cat-cpu";
     if (c.includes("gpu") || c.includes("graphic")) return "cat-gpu";
@@ -2246,35 +2375,35 @@ document.addEventListener("DOMContentLoaded", () => {
     if (c.includes("motherboard")) return "cat-motherboard";
     if (c.includes("psu") || c.includes("power supply")) return "cat-psu";
     if (c.includes("case")) return "cat-case";
-    
+
     // Cooling Devices
     if (c.includes("cpu cooler")) return "cat-cpu-cooler";
     if (c.includes("fan") || c.includes("cooling") || c.includes("cooler")) return "cat-cooling";
-    
+
     // Storage Devices
     if (c.includes("m.2 nvme ssd") || (c.includes("nvme") && c.includes("m.2"))) return "cat-nvme-ssd";
     if (c.includes("sata ssd")) return "cat-sata-ssd";
     if (c.includes("hdd") || c.includes("hard drive")) return "cat-hdd";
     if (c.includes("ssd")) return "cat-ssd";
     if (c.includes("storage")) return "cat-storage";
-    
+
     // Peripherals
     if (c.includes("monitor")) return "cat-monitor";
     if (c.includes("keyboard")) return "cat-keyboard";
     if (c.includes("mouse") || c.includes("mice")) return "cat-mouse";
     if (c.includes("headset") || c.includes("headphone")) return "cat-headset";
     if (c.includes("speaker")) return "cat-speaker";
-    
+
     // Accessories / Others
     if (c.includes("network")) return "cat-network";
     if (c.includes("thermal paste")) return "cat-thermal-paste";
     if (c.includes("cable") || c.includes("adapter")) return "cat-cable-adapter";
-    
+
     return "cat-peripheral";
   }
 
   // Enrich each product with extra market fields if missing
-  function enrichProduct(p) {
+  function enrichProduct(p, salesMap) {
     if (!p.condition)
       p.condition = CONDITIONS[Math.floor(Math.random() * CONDITIONS.length)];
     if (!p.listedDate)
@@ -2282,9 +2411,9 @@ document.addEventListener("DOMContentLoaded", () => {
         Date.now() - Math.random() * 30 * 86400000,
       ).toISOString();
     // Rating is always recomputed from sales
-    const salesMap = buildSalesMap();
-    p.rating = salesToRating(salesMap[p.name] || 0);
-    p.totalSold = salesMap[p.name] || 0;
+    const activeMap = salesMap || buildSalesMap();
+    p.rating = salesToRating(activeMap[p.name] || 0);
+    p.totalSold = activeMap[p.name] || 0;
     return p;
   }
 
@@ -2343,6 +2472,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const marketGrid = document.getElementById("market-grid");
     if (!marketGrid) return;
 
+    // Load fresh data
+    inventory = JSON.parse(localStorage.getItem("inventory")) || [];
+
     const searchTerm =
       document.getElementById("market-search")?.value.toLowerCase() || "";
     const filterCat =
@@ -2359,7 +2491,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const sellerQ = sellerRaw.toLowerCase();
 
     // Enrich & filter — own items are INCLUDED (shown as My Listing)
-    let items = inventory.map(enrichProduct).filter((p) => {
+    const salesMap = buildSalesMap();
+    let items = inventory.map(p => enrichProduct(p, salesMap)).filter((p) => {
+      // Exclude admin-added products (owner is System or contains "Admin") from the Global Market
+      const isAdminProduct = p.owner === "System" || (p.owner && p.owner.includes("Admin"));
+      if (isAdminProduct) return false;
+
       if (p.quantity <= 0) return false;
       if (!p.approved) return false;
       if (p.purpose === "To Keep") return false;
@@ -2428,7 +2565,6 @@ document.addEventListener("DOMContentLoaded", () => {
         totalRevenue.toLocaleString("en-US", { minimumFractionDigits: 2 });
 
     // Featured — sorted by most total units sold (from Admin Logs), then by stock
-    const salesMap = buildSalesMap();
     const featuredEl = document.getElementById("market-featured");
     if (featuredEl) {
       const featured = [...allMarket]
@@ -2438,15 +2574,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       featuredEl.innerHTML = featured.length
         ? featured
-            .map((p, i) => {
-              const rank = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"][i];
-              const rating = salesToRating(p.totalSold);
-              const soldLabel =
-                p.totalSold > 0
-                  ? `<div style="font-size:.7rem;color:#f39c12;margin-top:3px;">${p.totalSold} sold</div>`
-                  : `<div style="font-size:.7rem;color:rgba(255,255,255,.35);margin-top:3px;">No sales yet</div>`;
-              const catClass = getCategoryClass(p.category);
-              return `
+          .map((p, i) => {
+            const rank = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"][i];
+            const rating = salesToRating(p.totalSold);
+            const soldLabel =
+              p.totalSold > 0
+                ? `<div style="font-size:.7rem;color:#f39c12;margin-top:3px;">${p.totalSold} sold</div>`
+                : `<div style="font-size:.7rem;color:rgba(255,255,255,.35);margin-top:3px;">No sales yet</div>`;
+            const catClass = getCategoryClass(p.category);
+            return `
               <div class="featured-card ${catClass} feat-rank-${i + 1}" onclick="openMarketDetail(${p.id})">
                 <span class="featured-badge">${rank} Top Seller</span>
                 <div class="featured-name">${p.name}</div>
@@ -2455,8 +2591,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${soldLabel}
                 <div style="margin-top:4px;font-size:.75rem;color:#f39c12;">${"★".repeat(Math.floor(parseFloat(rating)))}${parseFloat(rating) % 1 >= 0.5 ? "½" : ""} ${rating}</div>
               </div>`;
-            })
-            .join("")
+          })
+          .join("")
         : `<p style="opacity:.4;font-size:.85rem;">No featured items yet.</p>`;
     }
 
@@ -2467,6 +2603,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const fragment = document.createDocumentFragment();
     items.forEach((p) => {
       const isFav = favorites.includes(p.id);
       const isOwn = p.owner === currentUser;
@@ -2474,10 +2611,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ? ` <span style="color:rgba(255,159,67,.6);font-size:.72rem;">#${p.sellerId}</span>`
         : "";
       const catClass = getCategoryClass(p.category);
-      
+
       const card = document.createElement("div");
       card.className = `mkt-card ${catClass}`;
-      
+
       card.innerHTML = `
         <div class="mkt-card-header">
           <span class="mkt-card-cat-badge font-bold">${p.category}</span>
@@ -2485,11 +2622,16 @@ document.addEventListener("DOMContentLoaded", () => {
             ${COND_EMOJI[p.condition] || ""} ${p.condition}
           </span>
         </div>
-        
-        <h3 class="mkt-card-title font-bold" title="${p.name}">${p.name}</h3>
+        <div class="mkt-card-icon-container" style="height: 110px; display: flex; justify-content: center; align-items: center; background: rgba(0, 0, 0, 0.18); border-radius: 12px; margin: 12px 0; border: 1px solid rgba(255, 255, 255, 0.05); position: relative; overflow: hidden;">
+          <div class="mkt-card-icon-wrapper">
+            ${getStaticIconHtml(p.category)}
+          </div>
+        </div>
+
+        <h3 class="mkt-card-title font-bold" title="${p.name}">${p.category} ${p.name} (Qty: ${p.quantity})</h3>
         
         <div class="mkt-card-meta">
-          <span class="mkt-card-seller">👤 ${p.owner || "System"}${sellerId}</span>
+          <span class="mkt-card-seller" style="cursor: pointer; color: #4facfe; text-decoration: underline;" onclick="window.openUserProfile('${p.owner || 'System'}')" title="Click to view seller profile">👤 ${p.owner || "System"}${sellerId}</span>
           <span class="mkt-card-time">🕒 ${relativeDate(p.listedDate)}</span>
         </div>
         
@@ -2509,25 +2651,24 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="mkt-card-actions">
           <div class="mkt-card-row-1">
             <button class="mkt-card-btn btn-view" onclick="openMarketDetail(${p.id})">🔍 VIEW</button>
-            ${
-              isAdminSession || isOwn || p.isSeed
-                ? ""
-                : `<button class="mkt-card-btn btn-cart" onclick="addToCart(${p.id})">＋ CART</button>`
-            }
+            ${isAdminSession || isOwn || p.isSeed
+          ? ""
+          : `<button class="mkt-card-btn btn-cart" onclick="addToCart(${p.id})">＋ CART</button>`
+        }
           </div>
-          ${
-            isAdminSession
-              ? `<div class="mkt-card-own-badge" style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.08);">Admin View Only</div>`
-              : isOwn
-                ? `<div class="mkt-card-own-badge">Your Listing</div>`
-                : p.isSeed
-                  ? `<div class="mkt-card-own-badge" style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.08);">System Stock</div>`
-                  : `<button class="mkt-card-btn btn-buy-now" onclick="openBuyModal(${p.id})">⚡ BUY NOW</button>`
-          }
+          ${isAdminSession
+          ? `<div class="mkt-card-own-badge" style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.08);">Admin View Only</div>`
+          : isOwn
+            ? `<div class="mkt-card-own-badge">Your Listing</div>`
+            : p.isSeed
+              ? `<div class="mkt-card-own-badge" style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.08);">System Stock</div>`
+              : `<button class="mkt-card-btn btn-buy-now" onclick="openBuyModal(${p.id})">⚡ BUY NOW</button>`
+        }
         </div>
       `;
-      marketGrid.appendChild(card);
+      fragment.appendChild(card);
     });
+    marketGrid.appendChild(fragment);
 
     saveInventory();
     updateCartBadge();
@@ -2548,11 +2689,49 @@ document.addEventListener("DOMContentLoaded", () => {
   // ── Admin Storefront Renderer for Users & Admin ────────────────────
   window.renderAdminStore = function () {
     const adminStoreGrid = document.getElementById("admin-store-grid");
+    const adminStoreFeatured = document.getElementById("admin-store-featured");
     if (!adminStoreGrid) return;
     adminStoreGrid.innerHTML = "";
+    if (adminStoreFeatured) adminStoreFeatured.innerHTML = "";
+
+    // Load fresh data
+    inventory = JSON.parse(localStorage.getItem("inventory")) || [];
+
+    // Calculate count of items per category in official stock
+    const officialCatCounts = {};
+    inventory.forEach(p => {
+      const isOfficial = p.owner === "System" || (p.owner && p.owner.includes("Admin")) || p.isSeed || p.isCatalog;
+      if (!isOfficial || !p.approved || p.purpose === "To Keep") return;
+      const cat = p.category;
+      if (cat) {
+        officialCatCounts[cat] = (officialCatCounts[cat] || 0) + 1;
+      }
+    });
+
+    // Dynamically update option labels in `#admin-store-filter-cat`
+    const catSelect = document.getElementById("admin-store-filter-cat");
+    if (catSelect) {
+      if (!catSelect.dataset.labelsInit) {
+        Array.from(catSelect.options).forEach(opt => {
+          opt.dataset.originalText = opt.textContent;
+        });
+        catSelect.dataset.labelsInit = "true";
+      }
+      Array.from(catSelect.options).forEach(opt => {
+        const val = opt.value;
+        const origText = opt.dataset.originalText || opt.textContent;
+        if (val === "all") {
+          opt.textContent = origText;
+        } else {
+          const count = officialCatCounts[val] || 0;
+          opt.textContent = `${origText} (${count} items/brands)`;
+        }
+      });
+    }
 
     const searchTerm = document.getElementById("admin-store-search")?.value.trim().toLowerCase() || "";
     const filterCat = document.getElementById("admin-store-filter-cat")?.value || "all";
+    const filterSort = document.getElementById("admin-store-filter-sort")?.value || "default";
     const isAdminSession = localStorage.getItem("isAdminSession") === "true";
 
     const titleLabel = document.getElementById("admin-store-title-label");
@@ -2560,40 +2739,98 @@ document.addEventListener("DOMContentLoaded", () => {
     const subtitle = document.getElementById("admin-store-subtitle");
     const addStoreBtn = document.getElementById("admin-store-add-btn");
 
+    const salesCardEl = document.getElementById("admin-store-sales-card");
+    const statsGridEl = salesCardEl ? salesCardEl.parentElement : null;
+
     if (isAdminSession) {
       if (titleLabel) titleLabel.textContent = "Admin Store";
-      if (titleIcon) titleIcon.textContent = "🏪";
       if (subtitle) subtitle.textContent = "Manage, adjust stock, and list computer hardware in the official store.";
       if (addStoreBtn) addStoreBtn.classList.remove("hidden");
+      if (salesCardEl) salesCardEl.style.display = "";
+      if (statsGridEl) statsGridEl.style.gridTemplateColumns = "repeat(4, 1fr)";
     } else {
       if (titleLabel) titleLabel.textContent = "Item Stock";
-      if (titleIcon) titleIcon.textContent = "📦";
       if (subtitle) subtitle.textContent = "Purchase certified high-performance computer parts directly from the official stock inventory.";
       if (addStoreBtn) addStoreBtn.classList.add("hidden");
+      if (salesCardEl) salesCardEl.style.display = "none";
+      if (statsGridEl) statsGridEl.style.gridTemplateColumns = "repeat(3, 1fr)";
     }
 
-    let items = inventory.map(enrichProduct).filter((p) => {
+    const salesMap = buildSalesMap();
+    let items = inventory.map(p => enrichProduct(p, salesMap)).filter((p) => {
       // Must be owned by System / Admin or isSeed/isCatalog
-      const isOfficial = p.owner === "System" || p.isSeed || p.isCatalog;
+      const isOfficial = p.owner === "System" || (p.owner && p.owner.includes("Admin")) || p.isSeed || p.isCatalog;
       if (!isOfficial) return false;
       if (!p.approved) return false;
       if (p.purpose === "To Keep") return false;
 
-      // Filter by search & category
+      // Keep out-of-stock items visible for all users in Item Stock so they are aware of catalog inventory
+
+
+      // Filter by category
       if (filterCat !== "all" && p.category !== filterCat) return false;
-      if (
-        searchTerm &&
-        !p.name.toLowerCase().includes(searchTerm) &&
-        !p.category.toLowerCase().includes(searchTerm)
-      )
-        return false;
+
+      // Search filter — Admin searches across name, category, description, AND supplier (including out-of-stock)
+      if (searchTerm) {
+        const nameMatch = p.name.toLowerCase().includes(searchTerm);
+        const catMatch = p.category.toLowerCase().includes(searchTerm);
+        const descMatch = (p.description || "").toLowerCase().includes(searchTerm);
+        const supplierMatch = (p.supplier || "").toLowerCase().includes(searchTerm);
+        if (!nameMatch && !catMatch && !descMatch && !supplierMatch) return false;
+      }
 
       return true;
     });
 
+    // Handle Sorting
+    if (filterSort === "price-asc") items.sort((a, b) => a.price - b.price);
+    else if (filterSort === "price-desc") items.sort((a, b) => b.price - a.price);
+    else if (filterSort === "stock-asc") items.sort((a, b) => a.quantity - b.quantity);
+    else if (filterSort === "stock-desc") items.sort((a, b) => b.quantity - a.quantity);
+    else if (filterSort === "newest") items.sort((a, b) => b.id - a.id);
+
+    // Update Stats
     const totalCountEl = document.getElementById("admin-store-total-count");
-    if (totalCountEl) {
-      totalCountEl.textContent = items.length;
+    if (totalCountEl) totalCountEl.textContent = items.length;
+
+    const suppliersCountEl = document.getElementById("admin-store-suppliers-count");
+    const uniqueSuppliers = new Set(items.map(i => i.supplier).filter(Boolean));
+    if (suppliersCountEl) suppliersCountEl.textContent = uniqueSuppliers.size || 12;
+
+    const totalValueEl = document.getElementById("admin-store-value");
+    if (totalValueEl) {
+      const totalVal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      totalValueEl.textContent = `$${totalVal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    const totalSalesEl = document.getElementById("admin-store-total-sales");
+    if (totalSalesEl) {
+      const allPurchases = JSON.parse(localStorage.getItem("purchases") || "[]");
+      const totalSales = allPurchases.reduce((acc, p) => acc + (p.price || 0) * (p.qty || 1), 0);
+      totalSalesEl.textContent = `$${totalSales.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    // Render Featured items (top 5 highest rated or random)
+    if (adminStoreFeatured && items.length > 0) {
+      const featuredItems = [...items].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 5);
+      const featFragment = document.createDocumentFragment();
+      featuredItems.forEach((p, i) => {
+        const rank = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"][i];
+        const catClass = getCategoryClass(p.category);
+        const featCard = document.createElement("div");
+        featCard.className = `featured-card ${catClass} feat-rank-${i + 1}`;
+        featCard.onclick = () => openMarketDetail(p.id);
+
+        featCard.innerHTML = `
+          <span class="featured-badge">${rank} Featured Stock</span>
+          <div class="featured-name" style="margin-top: 24px;">${p.name}</div>
+          <div class="featured-price">$${parseFloat(p.price).toFixed(2)}</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.45);">Official Stock</div>
+          <div style="margin-top:4px;font-size:.75rem;color:#f39c12;">★ 5.0</div>
+        `;
+        featFragment.appendChild(featCard);
+      });
+      adminStoreFeatured.appendChild(featFragment);
     }
 
     if (items.length === 0) {
@@ -2607,15 +2844,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const adminFragment = document.createDocumentFragment();
     items.forEach((p) => {
+      const catClass = getCategoryClass(p.category);
       const card = document.createElement("div");
-      card.className = "market-card select-none";
+      card.className = `mkt-card ${catClass} select-none`;
       card.setAttribute("data-id", p.id);
-      
-      const isLow = p.quantity < 10 && p.quantity > 0;
+
       const isOut = p.quantity <= 0;
-      const cardClass = isOut ? "card-out" : isLow ? "card-low" : "";
-      if (cardClass) card.classList.add(cardClass);
+      if (isOut) card.classList.add("card-out");
 
       // Star ratings helper
       const full = Math.floor(p.rating || 5);
@@ -2633,17 +2870,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
       card.innerHTML = `
         <div class="mkt-card-header">
-          <span class="mkt-card-cat font-bold">${p.category}</span>
-          <span class="mkt-card-cond-badge cond-new font-bold">
-            ✨ Official
+          <span class="mkt-card-cat-badge font-bold">${p.category}</span>
+          <span class="mkt-card-cond-badge cond-new font-bold" style="background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.3); text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);">
+            ✨ Official Stock
           </span>
         </div>
-        
-        <h3 class="mkt-card-title font-bold" title="${p.name}">${p.name}</h3>
+        <div class="mkt-card-icon-container" style="height: 110px; display: flex; justify-content: center; align-items: center; background: rgba(0, 0, 0, 0.18); border-radius: 12px; margin: 12px 0; border: 1px solid rgba(255, 255, 255, 0.05); position: relative; overflow: hidden;">
+          <div class="mkt-card-icon-wrapper">
+            ${getStaticIconHtml(p.category)}
+          </div>
+        </div>
+
+        <h3 class="mkt-card-title font-bold" title="${p.name}">${p.category} ${p.name} (Qty: ${p.quantity})</h3>
         
         <div class="mkt-card-meta">
-          <span class="mkt-card-seller">👤 Administrator</span>
-          <span class="mkt-card-time">🛡️ Certified</span>
+          <span class="mkt-card-seller" style="cursor: pointer; color: #ff9f43; text-decoration: underline;" onclick="window.openUserProfile('Admin Richard')" title="Click to view administrator profile">👤 Administrator</span>
+          <span class="mkt-card-time" style="font-size:0.75rem; opacity:0.6;">🛡️ Certified Official Parts</span>
         </div>
         
         <p class="mkt-card-desc" title="${p.description || ""}">${p.description || "Official high-performance desktop hardware certified and supplied directly by System."}</p>
@@ -2661,29 +2903,29 @@ document.addEventListener("DOMContentLoaded", () => {
         
         <div class="mkt-card-actions">
           <div class="mkt-card-row-1">
-            <button class="mkt-card-btn btn-view" onclick="openMarketDetail(${p.id})">🔍 VIEW</button>
-            ${
-              isAdminSession || p.quantity <= 0
-                ? ""
-                : `<button class="mkt-card-btn btn-cart" onclick="addToCart(${p.id})">＋ CART</button>`
-            }
+            <button class="mkt-card-btn btn-view" onclick="openMarketDetail(${p.id})">🔍 VIEW DETAILS</button>
+            ${isAdminSession || p.quantity <= 0
+          ? ""
+          : `<button class="mkt-card-btn btn-cart" onclick="addToCart(${p.id})">＋ CART</button>`
+        }
           </div>
-          ${
-            isAdminSession
-              ? `<button class="mkt-card-btn btn-edit-product" onclick="editProduct(${p.id})" style="background: linear-gradient(135deg, #a855f7 0%, #4facfe 100%); color: white; border: none; border-radius: 8px; font-weight: bold; width: 100%; margin-top: 8px; padding: 10px; cursor: pointer; text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);">✏️ EDIT PRODUCT</button>`
-              : p.quantity <= 0
-                ? `<div class="mkt-card-own-badge" style="background: rgba(231, 76, 60, 0.12); color: #ff7675; border: 1px solid rgba(231, 76, 60, 0.25);">Out of Stock</div>`
-                : `<button class="mkt-card-btn btn-buy-now" onclick="openBuyModal(${p.id})">⚡ BUY NOW</button>`
-          }
+          ${isAdminSession
+          ? `<button class="mkt-card-btn btn-edit-product" onclick="editProduct(${p.id})" style="background: linear-gradient(135deg, #a855f7 0%, #00f2fe 100%); color: white; border: none; border-radius: 8px; font-weight: bold; width: 100%; margin-top: 8px; padding: 10px; cursor: pointer; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);">✏️ EDIT STOCK</button>`
+          : p.quantity <= 0
+            ? `<div class="mkt-card-own-badge" style="background: rgba(231, 76, 60, 0.12); color: #ff7675; border: 1px solid rgba(231, 76, 60, 0.25);">Out of Stock</div>`
+            : `<button class="mkt-card-btn btn-buy-now" onclick="openBuyModal(${p.id})">⚡ BUY NOW</button>`
+        }
         </div>
       `;
-      adminStoreGrid.appendChild(card);
+      adminFragment.appendChild(card);
     });
+    adminStoreGrid.appendChild(adminFragment);
   };
 
   // Admin Store filters listeners
   document.getElementById("admin-store-search")?.addEventListener("input", window.renderAdminStore);
   document.getElementById("admin-store-filter-cat")?.addEventListener("change", window.renderAdminStore);
+  document.getElementById("admin-store-filter-sort")?.addEventListener("change", window.renderAdminStore);
   document.getElementById("admin-store-add-btn")?.addEventListener("click", () => {
     const addProductBtn = document.getElementById("add-product-btn");
     if (addProductBtn) addProductBtn.click();
@@ -2758,7 +3000,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const date = new Date(log.time);
         const formattedDate = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
         const formattedTime = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        
+
         const isLogin = log.type === "Login";
         const accentColor = isLogin ? "#2ecc71" : "#e74c3c";
         const logIcon = isLogin ? "🟢" : "🔴";
@@ -2774,9 +3016,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div style="font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 2px;">Session Status Synced</div>
               </div>
             </div>
-            <div style="text-align: right;">
-              <div style="font-weight: 600; color: white; font-size: 0.85rem;">${formattedDate}</div>
-              <div style="font-size: 0.72rem; color: ${accentColor}; font-family: monospace; margin-top: 2px; font-weight: bold;">${formattedTime}</div>
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div style="text-align: right;">
+                <div style="font-weight: 600; color: white; font-size: 0.85rem;">${formattedDate}</div>
+                <div style="font-size: 0.72rem; color: ${accentColor}; font-family: monospace; margin-top: 2px; font-weight: bold;">${formattedTime}</div>
+              </div>
+              <button onclick="window.deleteSessionLog(${index})" style="background: transparent; border: none; color: #ff7675; cursor: pointer; font-size: 0.95rem; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(231,76,60,0.15)'" onmouseout="this.style.backgroundColor='transparent'" title="Delete Log Entry">
+                🗑️
+              </button>
             </div>
           </div>
         `;
@@ -2795,10 +3042,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sellerMatch && sellerMatch[1].trim() === currentUser) {
         const qtyMatch = l.amountQty.match(/Qty:\s*(\d+)/i);
         const totalMatch = l.amountQty.match(/Total:\s*\$([0-9.]+)/i);
-        
+
         const qty = qtyMatch ? parseInt(qtyMatch[1]) : 1;
         const total = totalMatch ? parseFloat(totalMatch[1]) : 0;
-        
+
         myTotalEarnings += total;
         myItemsSold += qty;
 
@@ -2856,29 +3103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const adminTotalSalesCount = allPurchasesForStats.length;
       const adminTotalSystemEarnings = allPurchasesForStats.reduce((acc, p) => acc + (p.price || 0) * (p.qty || 1), 0);
 
-      statCardsHtml = `
-        <!-- Sales stat cards (Admin) -->
-        <div class="dashboard-card profile-stat-card" style="text-align:center;background:linear-gradient(135deg, rgba(231,76,60,0.15), rgba(231,76,60,0.02));border-color:rgba(231,76,60,0.3);border-left:4px solid #e74c3c;box-shadow:0 12px 30px -10px rgba(231,76,60,0.2); animation-delay: 0.05s; display: flex; flex-direction: column; justify-content: center; padding: 20px; border-radius: 18px;">
-          <h3 style="color:#e74c3c;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Outfit',sans-serif;font-size:1.05rem;margin:0;">🌐 Total System Users</h3>
-          <p class="stat-num" style="color:#e74c3c !important;font-size:2.3rem;font-family:'Outfit',sans-serif;font-weight:800;text-shadow:0 0 10px rgba(231,76,60,0.25);margin:8px 0 0 0;">${adminTotalUsers}</p>
-        </div>
-        <div class="dashboard-card profile-stat-card" style="text-align:center;background:linear-gradient(135deg, rgba(0,242,254,0.15), rgba(0,242,254,0.02));border-color:rgba(0,242,254,0.3);border-left:4px solid #00f2fe;box-shadow:0 12px 30px -10px rgba(0,242,254,0.2); animation-delay: 0.1s; display: flex; flex-direction: column; justify-content: center; padding: 20px; border-radius: 18px;">
-          <h3 style="color:#00f2fe;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Outfit',sans-serif;font-size:1.05rem;margin:0;">📦 Total System Products</h3>
-          <p class="stat-num" style="color:#00f2fe !important;font-size:2.3rem;font-family:'Outfit',sans-serif;font-weight:800;text-shadow:0 0 10px rgba(0,242,254,0.25);margin:8px 0 0 0;">${adminTotalProducts}</p>
-        </div>
-
-        <!-- Inventory Stat cards (Grid compact layout) -->
-        <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 5px;">
-          <div class="dashboard-card profile-stat-card" style="text-align:center;padding:15px;background:linear-gradient(135deg, rgba(46,204,113,0.1), rgba(46,204,113,0.01));border:1px solid rgba(46,204,113,0.18);border-left:3px solid #2ecc71; animation-delay: 0.12s;box-shadow:0 8px 20px rgba(46,204,113,0.15); border-radius: 12px;">
-            <div style="color:#2ecc71;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">📈 Total System Sales</div>
-            <p style="font-size:1.7rem;font-weight:800;color:white;margin:0;font-family:'Outfit',sans-serif;">$${adminTotalSystemEarnings.toFixed(2)}</p>
-          </div>
-          <div class="dashboard-card profile-stat-card" style="text-align:center;padding:15px;background:linear-gradient(135deg, rgba(155,89,182,0.1), rgba(155,89,182,0.01));border:1px solid rgba(155,89,182,0.18);border-left:3px solid #9b59b6; animation-delay: 0.22s; box-shadow: 0 8px 20px rgba(155,89,182,0.15); border-radius: 12px;">
-            <div style="color:#ba68c8;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">🛍️ Total Sales Count</div>
-            <p style="font-size:1.7rem;font-weight:800;color:#ba68c8;margin:0;font-family:'Outfit',sans-serif;">${adminTotalSalesCount}</p>
-          </div>
-        </div>
-      `;
+      statCardsHtml = ``;
     } else {
       statCardsHtml = `
         <!-- Sales stat cards (new) -->
@@ -2889,20 +3114,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="dashboard-card profile-stat-card" style="text-align:center;background:linear-gradient(135deg, rgba(0,242,254,0.15), rgba(0,242,254,0.02));border-color:rgba(0,242,254,0.3);border-left:4px solid #00f2fe;box-shadow:0 12px 30px -10px rgba(0,242,254,0.2); animation-delay: 0.1s;">
           <h3 style="color:#00f2fe;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Outfit',sans-serif;font-size:1.05rem;">🛒 Items Sold</h3>
           <p class="stat-num" style="color:#00f2fe !important;font-size:2.3rem;font-family:'Outfit',sans-serif;font-weight:800;text-shadow:0 0 10px rgba(0,242,254,0.25);margin-top:8px;">${myItemsSold}</p>
-        </div>
-
-        <!-- Inventory Stat cards (Grid compact layout) -->
-        <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 5px;">
-          <div class="dashboard-card profile-stat-card" style="text-align:center;padding:15px;background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);border-left:3px solid rgba(255,255,255,0.4); animation-delay: 0.12s;box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-            <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Total Listed</div>
-            <p style="font-size:1.7rem;font-weight:800;color:white;margin:0;font-family:'Outfit',sans-serif;">${myItems.length}</p>
-          </div>
-          <div class="dashboard-card profile-stat-card" style="text-align:center;padding:15px;background:linear-gradient(135deg, rgba(155,89,182,0.1), rgba(155,89,182,0.01));border:1px solid rgba(155,89,182,0.18);border-left:3px solid #9b59b6; animation-delay: 0.22s; box-shadow: 0 8px 20px rgba(155,89,182,0.15);">
-            <div style="color:#ba68c8;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">📦 To Keep</div>
-            <p style="font-size:1.7rem;font-weight:800;color:#ba68c8;margin:0;font-family:'Outfit',sans-serif;">${toKeep}</p>
-          </div>
-        </div>
-      `;
+        </div>      `;
     }
 
     let salesHistoryHtml = "";
@@ -3050,139 +3262,164 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       </style>
 
-      <!-- Identity card (full width) -->
-      <div class="dashboard-card profile-identity-card" style="grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:26px;background:linear-gradient(135deg, rgba(13,10,31,0.6), rgba(15,23,42,0.45));border:1px solid rgba(255,255,255,0.08);box-shadow:0 20px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);border-radius:20px;backdrop-filter:blur(10px);">
-          <div style="position:relative;width:80px;height:80px;display:flex;justify-content:center;align-items:center;flex-shrink:0;">
-            <!-- Rotating Dashed Cyber Ring -->
-            <div style="position:absolute;width:80px;height:80px;border:1.5px dashed rgba(79, 172, 254, 0.6);border-radius:50%;animation:avatarLockBreathing 6s ease-in-out infinite;box-shadow:0 0 15px rgba(79,172,254,0.15);"></div>
-            <div title="Click to upload profile picture" onclick="document.getElementById('profile-upload-input').click()" style="position:relative;width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#4facfe,#a855f7);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;color:white;cursor:pointer;overflow:hidden;border:2px solid rgba(255,255,255,0.1);box-shadow:0 0 15px rgba(79, 172, 254, 0.25);transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-              <img id="profile-img-preview" src="${savedProfileImg}" style="width:100%;height:100%;object-fit:cover;display:${savedProfileImg ? 'block' : 'none'};" alt="">
-              <span id="profile-img-initial" style="display:${savedProfileImg ? 'none' : 'block'};font-family:'Outfit',sans-serif;">${currentUser.charAt(0).toUpperCase()}</span>
-              <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.65);color:white;font-size:0.55rem;text-align:center;padding:2px 0;font-weight:700;letter-spacing:0.05em;">EDIT</div>
-            </div>
+      <!-- Identity block with header banner and floating avatar -->
+      <div class="dashboard-card profile-identity-card" style="grid-column:1/-1; display:flex; flex-direction:column; padding:0; background:linear-gradient(135deg, rgba(13,10,31,0.7), rgba(15,23,42,0.55)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 20px 40px rgba(0,0,0,0.35); border-radius:20px; overflow:hidden; backdrop-filter:blur(10px);">
+        <!-- Top Slogan/Header Banner -->
+        <div style="position:relative; width:100%; height:110px; background:linear-gradient(135deg, #100b2e 0%, #06152b 100%); overflow:hidden; border-bottom:1px solid rgba(255,255,255,0.08);">
+          <!-- Tech Grid overlay -->
+          <div style="position:absolute; inset:0; opacity:0.12; background-image: linear-gradient(rgba(0, 242, 254, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 242, 254, 0.2) 1px, transparent 1px); background-size: 20px 20px;"></div>
+          <!-- Animated glowing dots/accents -->
+          <div style="position:absolute; top:-30px; left:25%; width:250px; height:70px; background:radial-gradient(circle, rgba(0,242,254,0.35) 0%, transparent 70%); filter:blur(25px);"></div>
+          <div style="position:absolute; bottom:-40px; right:20%; width:280px; height:80px; background:radial-gradient(circle, rgba(168,85,247,0.4) 0%, transparent 70%); filter:blur(30px);"></div>
+          <!-- Corner Cyber Badge -->
+          <div style="position:absolute; top:12px; right:16px; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.08); padding:6px 12px; border-radius:30px; font-size:0.65rem; color:#00f2fe; font-family:monospace; letter-spacing:1px; font-weight:700;">
+            <span style="display:inline-block; width:6px; height:6px; background:#00f2fe; border-radius:50%; box-shadow:0 0 8px #00f2fe; animation:pulseGlow 1.5s infinite alternate;"></span> SECURE SYSTEM NODE
           </div>
-          <div style="flex:1;">
-            <div style="font-size:1.45rem;font-weight:800;color:white;font-family:'Outfit',sans-serif;letter-spacing:-0.3px;display:flex;align-items:center;gap:8px;">${currentUser} ${roleBadge}</div>
-            <div style="color:rgba(255,255,255,.5);font-size:.82rem;margin-top:4px;display:flex;align-items:center;gap:4px;">💼 Registered Account Partner</div>
-          </div>
-          ${adminBadgeOrSellerId}
         </div>
 
-        ${statCardsHtml}
-
-        <!-- Seller Info Card (Full Width) -->
-        <div class="dashboard-card profile-details-card" style="grid-column:1/-1; background:linear-gradient(135deg, rgba(168, 85, 247, 0.05), rgba(79, 172, 254, 0.05)); border:1px solid rgba(168, 85, 247, 0.15); border-radius:20px; padding:24px; position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.25); animation-delay: 0.25s;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:16px;">
-            <h3 style="margin:0; font-size:1.1rem; color:#a855f7; display:flex; align-items:center; gap:8px; font-family:'Outfit',sans-serif; font-weight:800;">
-              👤 Personal Profile Details & Session logs
-            </h3>
-            <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">Only visible to you</span>
+        <!-- Identity main info row (overlapping the banner) -->
+        <div style="display:flex; align-items:center; gap:24px; padding:20px 26px 26px 26px; margin-top:-35px; position:relative; z-index:2; flex-wrap:wrap;">
+          <div style="position:relative; width:90px; height:90px; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
+            <!-- Rotating Dashed Cyber Ring -->
+            <div style="position:absolute; width:90px; height:90px; border:2px dashed rgba(0, 242, 254, 0.7); border-radius:50%; animation:avatarLockBreathing 6s ease-in-out infinite; box-shadow:0 0 18px rgba(0,242,254,0.2);"></div>
+            <div title="Click to upload profile picture" onclick="document.getElementById('profile-upload-input').click()" style="position:relative; width:74px; height:74px; border-radius:50%; background:linear-gradient(135deg, #00f2fe, #a855f7); display:flex; align-items:center; justify-content:center; font-size:2.5rem; font-weight:900; color:white; cursor:pointer; overflow:hidden; border:3px solid #14102d; box-shadow:0 0 15px rgba(0, 242, 254, 0.3); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+              <img id="profile-img-preview" src="${savedProfileImg}" style="width:100%;height:100%;object-fit:cover;display:${savedProfileImg ? 'block' : 'none'};" alt="">
+              <span id="profile-img-initial" style="display:${savedProfileImg ? 'none' : 'block'}; font-family:'Outfit',sans-serif;">${currentUser.charAt(0).toUpperCase()}</span>
+              <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.7); color:white; font-size:0.55rem; text-align:center; padding:3px 0; font-weight:800; letter-spacing:0.05em; font-family:'Outfit',sans-serif;">EDIT</div>
+            </div>
           </div>
+          <div style="flex:1; min-width:200px; margin-top:20px;">
+            <div style="font-size:1.55rem; font-weight:900; color:white; font-family:'Outfit',sans-serif; letter-spacing:-0.5px; display:flex; align-items:center; gap:10px; text-shadow:0 2px 10px rgba(0,0,0,0.5);">
+              ${currentUser} ${roleBadge}
+            </div>
+            <div style="color:rgba(255,255,255,.6); font-size:.85rem; margin-top:6px; display:flex; align-items:center; gap:8px;">
+              <span style="color:#00f2fe; font-size:1.15rem;">💼</span> Verified Registered System Partner
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            ${adminBadgeOrSellerId}
+          </div>
+        </div>
+      </div>
 
-          <!-- View Mode -->
-          <div id="profile-info-view-mode" style="display: block;">
+      ${statCardsHtml}
+
+      <!-- Seller Info Card (Full Width) -->
+      <div class="dashboard-card profile-details-card" style="grid-column:1/-1; background:linear-gradient(135deg, rgba(168, 85, 247, 0.04), rgba(79, 172, 254, 0.04)); border:1px solid rgba(168, 85, 247, 0.15); border-radius:20px; padding:24px; position:relative; box-shadow:0 12px 35px rgba(0,0,0,0.3); animation-delay: 0.25s;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:16px;">
+          <h3 style="margin:0; font-size:1.2rem; color:#a855f7; display:flex; align-items:center; gap:10px; font-family:'Outfit',sans-serif; font-weight:800;">
+            👤 Account Information Details
+          </h3>
+          <span style="font-size: 0.72rem; color: rgba(255,255,255,0.45); background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); padding:3px 10px; border-radius:20px;">🔐 Encrypted Access</span>
+        </div>
+
+        <!-- View Mode -->
+        <div id="profile-info-view-mode" style="display: block;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div>
+              <label style="font-size:0.75rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">👤 Full Name</label>
+              <div id="info-lbl-fullname" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:3px solid #a855f7; padding:12px 16px; border-radius:12px; font-weight:700; color:white; font-size:0.92rem; display:flex; align-items:center; gap:10px; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(168,85,247,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+                👤 ${profileInfo.fullName}
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">📧 Gmail Address</label>
+              <div id="info-lbl-gmail" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:3px solid #4facfe; padding:12px 16px; border-radius:12px; font-weight:700; color:white; font-size:0.92rem; display:flex; align-items:center; gap:10px; word-break:break-all; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(79,172,254,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+                📧 ${profileInfo.gmail}
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">📞 Phone Number</label>
+              <div id="info-lbl-phone" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:3px solid #ec4899; padding:12px 16px; border-radius:12px; font-weight:700; color:white; font-size:0.92rem; display:flex; align-items:center; gap:10px; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(236,72,153,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+                📞 ${profileInfo.phone}
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">📍 Location</label>
+              <div id="info-lbl-location" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:3px solid #ff9f43; padding:12px 16px; border-radius:12px; font-weight:700; color:white; font-size:0.92rem; display:flex; align-items:center; gap:10px; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(255,159,67,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+                📍 ${profileInfo.location}
+              </div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label style="font-size:0.75rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">💸 GCash Account Details</label>
+              <div id="info-lbl-gcash" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:3px solid #00f2fe; padding:12px 16px; border-radius:12px; font-weight:700; color:white; font-size:0.92rem; display:flex; align-items:center; gap:10px; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(0,242,254,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+                💸 ${profileInfo.gcash || "N/A"}
+              </div>
+            </div>
+            
+            <div style="grid-column: 1 / -1; margin: 10px 0; border-top: 1px dashed rgba(255,255,255,0.08);"></div>
+
+            <!-- Session Tracking Logs -->
+            <div>
+              <label style="font-size:0.75rem; color:rgba(46,204,113,0.6); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">📅 Last Login Date</label>
+              <div id="info-lbl-login-date" class="profile-pill-capsule" style="background:rgba(46,204,113,0.04); border:1px solid rgba(46,204,113,0.12); border-left:3px solid #2ecc71; padding:12px 16px; border-radius:12px; font-weight:700; color:#2ecc71; font-size:0.92rem; display:flex; align-items:center; gap:10px;">
+                📅 ${loginDate}
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:rgba(46,204,113,0.6); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">⏰ Last Login Time</label>
+              <div id="info-lbl-login-time" class="profile-pill-capsule" style="background:rgba(46,204,113,0.04); border:1px solid rgba(46,204,113,0.12); border-left:3px solid #2ecc71; padding:12px 16px; border-radius:12px; font-weight:700; color:#2ecc71; font-size:0.92rem; display:flex; align-items:center; gap:10px;">
+                ⏰ ${loginTime}
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:rgba(231,76,60,0.6); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">📅 Last Logout Date</label>
+              <div id="info-lbl-logout-date" class="profile-pill-capsule" style="background:rgba(231,76,60,0.04); border:1px solid rgba(231,76,60,0.12); border-left:3px solid #e74c3c; padding:12px 16px; border-radius:12px; font-weight:700; color:#e74c3c; font-size:0.92rem; display:flex; align-items:center; gap:10px;">
+                📅 ${logoutDate}
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:rgba(231,76,60,0.6); text-transform:uppercase; letter-spacing:0.05em; font-weight:700; display:block; margin-bottom:4px;">⏰ Last Logout Time</label>
+              <div id="info-lbl-logout-time" class="profile-pill-capsule" style="background:rgba(231,76,60,0.04); border:1px solid rgba(231,76,60,0.12); border-left:3px solid #e74c3c; padding:12px 16px; border-radius:12px; font-weight:700; color:#e74c3c; font-size:0.92rem; display:flex; align-items:center; gap:10px;">
+                ⏰ ${logoutTime}
+              </div>
+            </div>
+          </div>
+          <button class="action-btn btn-edit" onclick="window.toggleProfileInfoEdit(true)" style="margin-top:24px; width:100%; padding:14px; border-radius:12px; background:linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%); border:1px solid rgba(255,255,255,0.12); color:white; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Outfit',sans-serif; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 15px rgba(0,0,0,0.15);" onmouseover="this.style.background='linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.08) 100%)'; this.style.transform='scale(1.01)';" onmouseout="this.style.background='linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)'; this.style.transform='scale(1)';">
+            ✏️ Edit Profile Info
+          </button>
+        </div>
+
+        <!-- Edit Mode -->
+        <div id="profile-info-edit-mode" style="display: none;">
+          <div style="display:flex; flex-direction:column; gap:16px;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
               <div>
-                <label style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">👤 Full Name</label>
-                <div id="info-lbl-fullname" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-left:3px solid #a855f7; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:white; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  👤 ${profileInfo.fullName}
-                </div>
+                <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">👤 Full Name</label>
+                <input type="text" id="info-ipt-fullname" class="search-input" style="width:100%; padding:12px; border-radius:10px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-family:'Inter',sans-serif; font-size:0.9rem;" value="${profileInfo.fullName}">
               </div>
               <div>
-                <label style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">📧 Gmail Address</label>
-                <div id="info-lbl-gmail" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-left:3px solid #4facfe; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:white; font-size:0.9rem; display:flex; align-items:center; gap:8px; word-break:break-all;">
-                  📧 ${profileInfo.gmail}
-                </div>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">📞 Phone Number</label>
-                <div id="info-lbl-phone" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-left:3px solid #ec4899; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:white; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  📞 ${profileInfo.phone}
-                </div>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">📍 Location</label>
-                <div id="info-lbl-location" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-left:3px solid #ff9f43; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:white; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  📍 ${profileInfo.location}
-                </div>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">💸 GCash Number</label>
-                <div id="info-lbl-gcash" class="profile-pill-capsule" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-left:3px solid #00f2fe; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:white; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  💸 ${profileInfo.gcash || "N/A"}
-                </div>
-              </div>
-              <!-- Session Tracking Logs -->
-              <div>
-                <label style="font-size:0.75rem; color:rgba(46,204,113,0.5); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">🟢 Last Login Date</label>
-                <div id="info-lbl-login-date" class="profile-pill-capsule" style="background:rgba(46,204,113,0.03); border:1px solid rgba(46,204,113,0.1); border-left:3px solid #2ecc71; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:#2ecc71; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  📅 ${loginDate}
-                </div>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; color:rgba(46,204,113,0.5); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">🟢 Last Login Time</label>
-                <div id="info-lbl-login-time" class="profile-pill-capsule" style="background:rgba(46,204,113,0.03); border:1px solid rgba(46,204,113,0.1); border-left:3px solid #2ecc71; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:#2ecc71; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  ⏰ ${loginTime}
-                </div>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; color:rgba(231,76,60,0.5); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">🔴 Last Logout Date</label>
-                <div id="info-lbl-logout-date" class="profile-pill-capsule" style="background:rgba(231,76,60,0.03); border:1px solid rgba(231,76,60,0.1); border-left:3px solid #e74c3c; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:#e74c3c; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  📅 ${logoutDate}
-                </div>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; color:rgba(231,76,60,0.5); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">🔴 Last Logout Time</label>
-                <div id="info-lbl-logout-time" class="profile-pill-capsule" style="background:rgba(231,76,60,0.03); border:1px solid rgba(231,76,60,0.1); border-left:3px solid #e74c3c; padding:10px 14px; border-radius:10px; margin-top:6px; font-weight:700; color:#e74c3c; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                  ⏰ ${logoutTime}
-                </div>
+                <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">📧 Gmail Address</label>
+                <input type="email" id="info-ipt-gmail" class="search-input" style="width:100%; padding:12px; border-radius:10px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-family:'Inter',sans-serif; font-size:0.9rem;" value="${profileInfo.gmail}">
               </div>
             </div>
-            <button class="action-btn btn-edit" onclick="window.toggleProfileInfoEdit(true)" style="margin-top:20px; width:100%; padding:12px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:white; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Outfit',sans-serif; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
-              ✏️ Edit Profile Info
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div>
+                <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">📞 Phone Number</label>
+                <input type="text" id="info-ipt-phone" class="search-input" style="width:100%; padding:12px; border-radius:10px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-family:'Inter',sans-serif; font-size:0.9rem;" value="${profileInfo.phone}">
+              </div>
+              <div>
+                <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">📍 Location</label>
+                <input type="text" id="info-ipt-location" class="search-input" style="width:100%; padding:12px; border-radius:10px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-family:'Inter',sans-serif; font-size:0.9rem;" value="${profileInfo.location}">
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr; gap:16px;">
+              <div>
+                <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">💸 GCash Number</label>
+                <input type="tel" id="info-ipt-gcash" class="search-input" style="width:100%; padding:12px; border-radius:10px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-family:'Inter',sans-serif; font-size:0.9rem;" value="${profileInfo.gcash || ''}" placeholder="09xxxxxxxxx">
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:24px;">
+            <button class="action-btn btn-delete" onclick="window.toggleProfileInfoEdit(false)" style="flex:1; padding:12px; border-radius:12px; font-weight:700; cursor:pointer; font-family:'Outfit',sans-serif;">
+              ❌ Cancel
+            </button>
+            <button class="action-btn" onclick="window.saveProfileInfo()" style="flex:2; padding:12px; border-radius:12px; background:linear-gradient(135deg, #00f2fe, #4facfe); border:none; color:white; font-weight:700; cursor:pointer; font-family:'Outfit',sans-serif; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);">
+              💾 Save Changes
             </button>
           </div>
-
-          <!-- Edit Mode -->
-          <div id="profile-info-edit-mode" style="display: none;">
-            <div style="display:flex; flex-direction:column; gap:16px;">
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                <div>
-                  <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">👤 Full Name</label>
-                  <input type="text" id="info-ipt-fullname" class="search-input" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box;" value="${profileInfo.fullName}">
-                </div>
-                <div>
-                  <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">📧 Gmail Address</label>
-                  <input type="email" id="info-ipt-gmail" class="search-input" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box;" value="${profileInfo.gmail}">
-                </div>
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                <div>
-                  <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">📞 Phone Number</label>
-                  <input type="text" id="info-ipt-phone" class="search-input" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box;" value="${profileInfo.phone}">
-                </div>
-                <div>
-                  <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">📍 Location</label>
-                  <input type="text" id="info-ipt-location" class="search-input" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box;" value="${profileInfo.location}">
-                </div>
-              </div>
-              <div style="display:grid; grid-template-columns:1fr; gap:16px;">
-                <div>
-                  <label style="font-size:0.75rem; color:rgba(255,255,255,0.5); font-weight:700; margin-bottom:6px; display:block;">💸 GCash Number</label>
-                  <input type="tel" id="info-ipt-gcash" class="search-input" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.12); box-sizing:border-box;" value="${profileInfo.gcash || ''}" placeholder="09xxxxxxxxx">
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; gap:10px; margin-top:20px;">
-              <button class="action-btn btn-delete" onclick="window.toggleProfileInfoEdit(false)" style="flex:1; padding:10px; border-radius:10px; font-weight:700; cursor:pointer;">
-                ❌ Cancel
-              </button>
-              <button class="action-btn" onclick="window.saveProfileInfo()" style="flex:2; padding:10px; border-radius:10px; background:linear-gradient(135deg, #00f2fe, #4facfe); border:none; color:white; font-weight:700; cursor:pointer;">
-                💾 Save Changes
-              </button>
-            </div>
-          </div>
         </div>
+      </div>
 
       </div>
 
@@ -3199,9 +3436,14 @@ document.addEventListener("DOMContentLoaded", () => {
       ${salesHistoryHtml}
 
       <!-- Login & Logout Connection Session History Feed -->
-      <div class="profile-history-card" style="grid-column: 1 / -1; width: 100%; margin-top: 28px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 20px; animation-delay: 0.4s; box-sizing: border-box;">
-        <h2 style="font-size:1.2rem;margin-bottom:16px;font-family:'Outfit',sans-serif;font-weight:800;color:white;display:flex;align-items:center;gap:8px;">🕒 Login & Logout Session History</h2>
-        <div style="max-height: 320px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 8px;">
+      <div class="profile-history-card" style="grid-column: 1 / -1; width: 100%; margin-top: 20px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); padding: 14px 20px; border-radius: 16px; animation-delay: 0.4s; box-sizing: border-box;">
+        <h2 style="font-size:1.1rem;margin-bottom:12px;font-family:'Outfit',sans-serif;font-weight:800;color:white;display:flex;align-items:center;justify-content:space-between;width:100%;">
+          <span style="display:flex;align-items:center;gap:8px;">🕒 Login & Logout Session History</span>
+          <button onclick="window.clearSessionHistory()" style="background:rgba(231,76,60,0.15); border:1px solid rgba(231,76,60,0.3); color:#ff7675; padding:5px 10px; border-radius:6px; font-size:0.7rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:6px; transition: all 0.2s;" onmouseover="this.style.background='rgba(231,76,60,0.3)'" onmouseout="this.style.background='rgba(231,76,60,0.15)'">
+            🗑️ Clear History
+          </button>
+        </h2>
+        <div style="max-height: 150px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 8px;">
           ${sessionRows}
         </div>
       </div>
@@ -3209,7 +3451,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ── Profile Slogan & Biography Save Logic ─────────────────────
-  window.toggleProfileInfoEdit = function(showEdit) {
+  window.toggleProfileInfoEdit = function (showEdit) {
     const viewDiv = document.getElementById("profile-info-view-mode");
     const editDiv = document.getElementById("profile-info-edit-mode");
     if (viewDiv && editDiv) {
@@ -3218,7 +3460,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  window.saveProfileInfo = function() {
+  window.saveProfileInfo = function () {
     const currentUser = localStorage.getItem("currentUser") || "Unknown";
     const fullName = document.getElementById("info-ipt-fullname")?.value.trim() || currentUser;
     const gmail = document.getElementById("info-ipt-gmail")?.value.trim() || (currentUser.toLowerCase().replace(/\s+/g, "") + "@gmail.com");
@@ -3263,11 +3505,29 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Profile information saved successfully!");
   };
 
+  window.clearSessionHistory = function () {
+    const currentUser = localStorage.getItem("currentUser") || "Unknown";
+    if (confirm("Are you sure you want to clear all your login and logout session history logs?")) {
+      localStorage.removeItem(`session_history_${currentUser}`);
+      renderProfile();
+    }
+  };
+
+  window.deleteSessionLog = function (index) {
+    const currentUser = localStorage.getItem("currentUser") || "Unknown";
+    let sessionLogs = JSON.parse(localStorage.getItem(`session_history_${currentUser}`)) || [];
+    if (confirm("Are you sure you want to delete this session log entry?")) {
+      sessionLogs.splice(index, 1);
+      localStorage.setItem(`session_history_${currentUser}`, JSON.stringify(sessionLogs));
+      renderProfile();
+    }
+  };
+
   // View Details Redesigned with Category Animations
   window.openMarketDetail = function (id) {
     const p = inventory.find((p) => p.id == id);
     if (!p) return;
-    enrichProduct(p);
+    enrichProduct(p, buildSalesMap());
 
     const modalContent = document.querySelector("#market-detail-modal .modal-content");
     if (modalContent) {
@@ -3296,12 +3556,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.getElementById("detail-pane-seller")) {
       document.getElementById("detail-pane-seller").textContent = p.owner || "System";
     }
-    
+
     const condHtml = `<span class="cond-badge ${COND_CLASS[p.condition] || "cond-good"}">${COND_EMOJI[p.condition] || ""} ${p.condition}</span>`;
     if (document.getElementById("detail-condition")) {
       document.getElementById("detail-condition").innerHTML = condHtml;
     }
-    
+
     // Set left pane condition badge
     const paneBadge = document.getElementById("detail-pane-badge");
     if (paneBadge) {
@@ -3372,7 +3632,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const priceVal = parseFloat(p.price || 0);
         const netProfit = priceVal - costVal;
         const profitMargin = priceVal > 0 ? Math.round((netProfit / priceVal) * 100) : 0;
-        
+
         const costTextEl = document.getElementById("detail-pane-cost");
         const profitTextEl = document.getElementById("detail-pane-profit");
         if (costTextEl) costTextEl.textContent = "$" + costVal.toFixed(2);
@@ -3389,10 +3649,24 @@ document.addEventListener("DOMContentLoaded", () => {
         buyBtn.style.display = "none";
       } else {
         buyBtn.style.display = "flex";
-        buyBtn.onclick = () => {
-          document.getElementById("market-detail-modal").classList.add("hidden");
-          openBuyModal(id);
-        };
+        if (p.quantity <= 0) {
+          buyBtn.innerHTML = "❌ Out of Stock";
+          buyBtn.style.background = "rgba(231, 76, 60, 0.15)";
+          buyBtn.style.color = "#ff7675";
+          buyBtn.style.border = "1px solid rgba(231, 76, 60, 0.3)";
+          buyBtn.style.cursor = "not-allowed";
+          buyBtn.onclick = null;
+        } else {
+          buyBtn.innerHTML = "⚡ Buy Now";
+          buyBtn.style.background = "";
+          buyBtn.style.color = "";
+          buyBtn.style.border = "";
+          buyBtn.style.cursor = "pointer";
+          buyBtn.onclick = () => {
+            document.getElementById("market-detail-modal").classList.add("hidden");
+            openBuyModal(id);
+          };
+        }
       }
     }
 
@@ -3497,9 +3771,38 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const p = inventory.find((p) => p.id == id);
     if (!p) return;
+
+    let qtyToBuy = 1;
+    const maxQty = p.quantity;
+
+    if (maxQty > 1) {
+      const userInput = prompt(`Ilang piraso ng "${p.name}" ang nais mong bilhin?\nAvailable na stock: ${maxQty} piraso\n\n(Tip: Maaari mong i-type ang "max" para bilhin ang lahat ng stock)`, "1");
+      if (userInput === null) return; // User cancelled
+
+      let parsed;
+      if (userInput.trim().toLowerCase() === "max") {
+        parsed = maxQty;
+      } else {
+        parsed = parseInt(userInput, 10);
+      }
+
+      if (isNaN(parsed) || parsed <= 0) {
+        alert("Pakiusap magpasok ng tamang numero ng piraso (dapat mas mataas sa 0).");
+        return;
+      }
+      if (parsed > maxQty) {
+        alert(`Paumanhin! ${maxQty} piraso lamang ang natitirang stock para sa produktong ito.`);
+        return;
+      }
+      qtyToBuy = parsed;
+    } else if (maxQty <= 0) {
+      alert("Paumanhin, out of stock na po ang produktong ito!");
+      return;
+    }
+
     const existing = cart.find((c) => c.id == id);
     if (existing) {
-      existing.qty = Math.min(existing.qty + 1, p.quantity);
+      existing.qty = Math.min(existing.qty + qtyToBuy, p.quantity);
     } else {
       cart.push({
         id: p.id,
@@ -3507,19 +3810,19 @@ document.addEventListener("DOMContentLoaded", () => {
         price: p.price,
         seller: p.owner || "System",
         category: p.category,
-        qty: 1,
+        qty: qtyToBuy,
         maxQty: p.quantity,
       });
     }
     saveCart();
     // Mini flash feedback
     const btn = document.querySelector(
-      `.mkt-btn-cart[onclick="addToCart(${id})"]`,
+      `.btn-cart[onclick="addToCart(${id})"]`,
     );
     if (btn) {
-      btn.textContent = "✅ Added";
+      btn.textContent = `✅ Added (${qtyToBuy} pcs)`;
       setTimeout(() => {
-        btn.textContent = "＋ Cart";
+        btn.textContent = "＋ CART";
       }, 1200);
     }
   };
@@ -3558,6 +3861,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <button class="cart-qty-btn" onclick="cartQtyChange(${i}, -1)">−</button>
           <span style="min-width:24px;text-align:center;font-weight:700;">${c.qty}</span>
           <button class="cart-qty-btn" onclick="cartQtyChange(${i}, 1)">+</button>
+          <button class="cart-qty-btn" onclick="cartQtyMax(${i})" style="margin-left: 5px; padding: 2px 6px; font-size: 0.7rem; background: rgba(0, 242, 254, 0.15); border: 1px solid rgba(0, 242, 254, 0.3); color: #00f2fe; border-radius: 4px; font-weight: bold; cursor: pointer; height: 24px; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(0, 242, 254, 0.3)'; this.style.borderColor='#00f2fe';" onmouseout="this.style.background='rgba(0, 242, 254, 0.15)'; this.style.borderColor='rgba(0, 242, 254, 0.3)';">MAX</button>
         </div>
         <div class="cart-item-price">$${(c.price * c.qty).toFixed(2)}</div>
         <button onclick="removeFromCart(${i})" style="background:rgba(231,76,60,.2);border:1px solid rgba(231,76,60,.3);border-radius:7px;color:#e74c3c;padding:4px 9px;cursor:pointer;font-size:.85rem;">🗑</button>
@@ -3571,6 +3875,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.cartQtyChange = function (i, delta) {
     cart[i].qty = Math.max(1, Math.min(cart[i].qty + delta, cart[i].maxQty));
+    saveCart();
+    renderCartModal();
+  };
+
+  window.cartQtyMax = function (i) {
+    cart[i].qty = cart[i].maxQty;
     saveCart();
     renderCartModal();
   };
@@ -3630,7 +3940,29 @@ document.addEventListener("DOMContentLoaded", () => {
         name: cartItem.name,
         supplier: inventory[idx]?.supplier || "N/A",
         amountQty: `Qty Sold: ${cartItem.qty} | Total: $${total} | Buyer: ${currentUser} | Ref: ${receiptNo}`,
-      });
+      }, cartItem.seller);
+
+      // Delete user's product if it is fully sold out (do not delete official stock)
+      const isOfficial = inventory[idx] && (inventory[idx].owner === "System" || (inventory[idx].owner && inventory[idx].owner.includes("Admin")) || inventory[idx].isSeed || inventory[idx].isCatalog);
+      if (inventory[idx] && inventory[idx].quantity <= 0 && !isOfficial) {
+        inventory.splice(idx, 1);
+      }
+
+      // Record this purchase in system/admin store purchases if it's an official item
+      if (isOfficial) {
+        const allPurchases = JSON.parse(localStorage.getItem("purchases") || "[]");
+        allPurchases.push({
+          id: Date.now() + Math.random(),
+          name: cartItem.name,
+          price: parseFloat(cartItem.price),
+          qty: cartItem.qty,
+          buyer: currentUser,
+          seller: cartItem.seller || "System",
+          date: new Date().toISOString(),
+          ref: receiptNo
+        });
+        localStorage.setItem("purchases", JSON.stringify(allPurchases));
+      }
     });
 
     if (!success) {
@@ -3668,6 +4000,12 @@ document.addEventListener("DOMContentLoaded", () => {
       product.owner || "System";
     document.getElementById("buy-amount").max = product.quantity;
     document.getElementById("buy-amount").value = 1;
+
+    const maxBtn = document.getElementById("buy-max-btn");
+    if (maxBtn) {
+      maxBtn.textContent = `MAX (${product.quantity})`;
+    }
+
     buyModal.classList.remove("hidden");
   };
 
@@ -3680,16 +4018,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("user-prod-id").value = product.id;
 
+    const isAdmin = localStorage.getItem("isAdminSession") === "true";
     const titleEl = document.getElementById("user-product-modal-title");
-    if (titleEl) titleEl.textContent = "✏️ Edit Product";
+    if (titleEl) {
+      titleEl.textContent = isAdmin ? "✏️ Edit Item Stock" : "✏️ Edit Product";
+    }
+    const submitBtn = document.getElementById("user-product-submit-btn");
+    if (submitBtn) {
+      submitBtn.textContent = isAdmin ? "💾 Update Item Stock" : "💾 Update Product";
+    }
+    const priceInput = document.getElementById("user-prod-price");
+    if (priceInput) {
+      if (isAdmin) {
+        priceInput.removeAttribute("readonly");
+        priceInput.style.opacity = "1";
+        priceInput.style.cursor = "text";
+      } else {
+        priceInput.setAttribute("readonly", "true");
+        priceInput.style.opacity = "0.7";
+        priceInput.style.cursor = "not-allowed";
+      }
+    }
 
     populateUserProductSelect(); // Populate it first!
-    
-    // Find matching catalog item index in DEFAULT_PRODUCTS
+
+    // Find matching catalog item index in DEFAULT_PRODUCTS or database
+    let selectValue = "";
     const catalogIndex = DEFAULT_PRODUCTS.findIndex((dp) => dp.name === product.name);
+    if (catalogIndex !== -1) {
+      selectValue = 1000 + catalogIndex;
+    } else {
+      const dbCatalogItem = inventory.find((p) => p.isCatalog && p.name === product.name);
+      if (dbCatalogItem) {
+        selectValue = dbCatalogItem.id;
+      }
+    }
+
     const selectEl = document.getElementById("user-prod-select");
-    if (selectEl && catalogIndex !== -1) {
-      selectEl.value = 1000 + catalogIndex;
+    if (selectEl && selectValue) {
+      selectEl.value = selectValue;
       // Trigger the select's change event so the preview card updates!
       selectEl.dispatchEvent(new Event("change"));
     }
@@ -3719,6 +4086,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // Pre-fill purpose
     const purposeRadio = document.querySelector(`input[name="user-prod-purpose"][value="${product.purpose || "For Sale"}"]`);
     if (purposeRadio) purposeRadio.checked = true;
+
+    // Hide "Purpose" section for Admin — admin stock is always "For Sale"
+    const purposeSection = document.getElementById("user-prod-purpose-section");
+    if (purposeSection) {
+      purposeSection.style.display = isAdmin ? "none" : "";
+    }
+    // Force For Sale radio for admin so saving always sets correct purpose
+    if (isAdmin) {
+      const forSaleRadio = document.querySelector('input[name="user-prod-purpose"][value="For Sale"]');
+      if (forSaleRadio) forSaleRadio.checked = true;
+    }
 
     // Open modal
     document.getElementById("user-product-modal").classList.remove("hidden");
@@ -3791,15 +4169,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const lower = searchTerm.toLowerCase();
+    const isAdmin = localStorage.getItem("isAdminSession") === "true";
     const catalogItems = freshInv.filter(
-      (p) => p.isCatalog && p.quantity > 0,
+      (p) => p.isCatalog && (isAdmin || p.quantity > 0),
     );
     const filtered = lower
       ? catalogItems.filter(
-          (p) =>
-            p.name.toLowerCase().includes(lower) ||
-            p.category.toLowerCase().includes(lower),
-        )
+        (p) =>
+          p.name.toLowerCase().includes(lower) ||
+          p.category.toLowerCase().includes(lower),
+      )
       : catalogItems;
 
     sel.innerHTML =
@@ -3813,11 +4192,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Object.entries(byCategory).forEach(([cat, items]) => {
       const grp = document.createElement("optgroup");
-      grp.label = cat;
+      grp.label = `${cat} (${items.length} items/brands)`;
       items.forEach((p) => {
         const opt = document.createElement("option");
         opt.value = p.id;
-        opt.textContent = `${p.name}  —  $${parseFloat(p.price).toFixed(2)}`;
+        opt.textContent = `${p.category} ${p.name} ${p.quantity}`;
         opt.style.background = "#1e2840";
         grp.appendChild(opt);
       });
@@ -3834,9 +4213,25 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("user-prod-id").value = ""; // Clear the ID!
       const titleEl = document.getElementById("user-product-modal-title");
       if (titleEl) {
-        titleEl.textContent = isAdmin ? "🏪 Add to Admin Store" : "📦 Add to My Inventory";
+        titleEl.textContent = isAdmin ? "🏪 Add to Item Stock" : "📦 Add to My Inventory";
       }
-      
+      const submitBtn = document.getElementById("user-product-submit-btn");
+      if (submitBtn) {
+        submitBtn.textContent = isAdmin ? "🏪 Add to Item Stock" : "✅ Add to My Inventory";
+      }
+      const priceInput = document.getElementById("user-prod-price");
+      if (priceInput) {
+        if (isAdmin) {
+          priceInput.removeAttribute("readonly");
+          priceInput.style.opacity = "1";
+          priceInput.style.cursor = "text";
+        } else {
+          priceInput.setAttribute("readonly", "true");
+          priceInput.style.opacity = "0.7";
+          priceInput.style.cursor = "not-allowed";
+        }
+      }
+
       const preview = document.getElementById("user-prod-preview");
       const profitRow = document.getElementById("upv-profit-row");
       if (preview) preview.style.display = "none";
@@ -3844,6 +4239,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const qtyEl = document.getElementById("user-prod-qty");
       if (qtyEl) qtyEl.value = 1;
       populateUserProductSelect();
+
+      // Hide "Purpose" section for Admin
+      const purposeSection = document.getElementById("user-prod-purpose-section");
+      if (purposeSection) {
+        purposeSection.style.display = isAdmin ? "none" : "";
+      }
+      if (isAdmin) {
+        const forSaleRadio = document.querySelector('input[name="user-prod-purpose"][value="For Sale"]');
+        if (forSaleRadio) forSaleRadio.checked = true;
+      }
+
       document.getElementById("user-product-modal").classList.remove("hidden");
     });
   }
@@ -3942,7 +4348,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const freshInv = JSON.parse(localStorage.getItem("inventory")) || [];
       const product = freshInv.find((p) => p.id == this.value);
       if (!product) return;
-      const sysPrice = parseFloat(product.price);
+      let sysPrice = parseFloat(product.price);
+
+      // Check if official store is out of stock for this item
+      const officialItem = freshInv.find(p => 
+        (p.owner === "System" || (p.owner && p.owner.includes("Admin")) || p.isSeed || p.isCatalog) &&
+        p.name === product.name
+      );
+      if (officialItem && officialItem.quantity <= 0) {
+        sysPrice = parseFloat((sysPrice * 1.5).toFixed(2));
+      }
 
       // Store sys price for condition-change calculations
       const hiddenSys = document.getElementById("user-prod-sys-price");
@@ -4097,7 +4512,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveInventory();
         if (typeof renderMarket === "function") renderMarket();
         if (typeof renderAdminStore === "function") renderAdminStore();
-        
+
         logActivity("Added New Product", {
           name: newProduct.name,
           supplier: newProduct.supplier,
@@ -4105,8 +4520,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.getElementById("user-product-modal").classList.add("hidden");
-        const alertMsg = isAdmin 
-          ? `✅ "${newProduct.name}" successfully added to the Admin Store!`
+        const alertMsg = isAdmin
+          ? `✅ "${newProduct.name}" successfully added to the Item Stock!`
           : `✅ "${newProduct.name}" successfully purchased and added directly to your inventory! [${condition}]\nSelling at $${price.toFixed(2)} (System: $${catalogSysPrice.toFixed(2)}) — Margin: ${signedProfit}/item.`;
         alert(alertMsg);
       }
@@ -4296,7 +4711,29 @@ document.addEventListener("DOMContentLoaded", () => {
         name: marketItem.name,
         supplier: marketItem.supplier,
         amountQty: `Qty Sold: ${amount} | Unit: $${parseFloat(marketItem.price).toFixed(2)} | Total: $${total} | Buyer: ${currentUser} | Ref: ${receiptNo}`,
-      });
+      }, marketItem.owner || "System");
+
+      // Delete user's product if it is fully sold out (do not delete official stock)
+      const isOfficial = marketItem && (marketItem.owner === "System" || (marketItem.owner && marketItem.owner.includes("Admin")) || marketItem.isSeed || marketItem.isCatalog);
+      if (marketItem && marketItem.quantity <= 0 && !isOfficial) {
+        inventory.splice(marketIndex, 1);
+      }
+
+      // Record this purchase in system/admin store purchases if it's an official item
+      if (isOfficial) {
+        const allPurchases = JSON.parse(localStorage.getItem("purchases") || "[]");
+        allPurchases.push({
+          id: Date.now() + Math.random(),
+          name: marketItem.name,
+          price: parseFloat(marketItem.price),
+          qty: amount,
+          buyer: currentUser,
+          seller: marketItem.owner || "System",
+          date: new Date().toISOString(),
+          ref: receiptNo
+        });
+        localStorage.setItem("purchases", JSON.stringify(allPurchases));
+      }
 
       saveInventory();
       renderMarket();
@@ -4335,7 +4772,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.closeReceipt = function () {
     document.getElementById("receipt-modal").classList.add("hidden");
-    
+
     // Automatically navigate the user to the "My Inventory" view to show them the item was successfully added!
     const myInvNavBtn = document.querySelector('a[data-view="user-inventory-view"]');
     if (myInvNavBtn) {
@@ -4592,7 +5029,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ── Change Password Reset Logic ─────────────────────────────────
-  window.handleSettingChangePassword = function(e) {
+  window.handleSettingChangePassword = function (e) {
     e.preventDefault();
     const userId = document.getElementById("setting-pwd-username")?.value.trim();
     const newPassword = document.getElementById("setting-pwd-new")?.value;
@@ -4708,17 +5145,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const navBtns = document.querySelectorAll(".nav-btn");
     navBtns.forEach((btn) => {
       const view = btn.getAttribute("data-view");
-      if (view === "dashboard-view") btn.textContent = t.dashboard;
-      else if (view === "profile-view") btn.textContent = t.profile;
-      else if (view === "settings-view") btn.textContent = t.settings;
+      if (view === "dashboard-view") {
+        btn.innerHTML = `<div class="cyber-dash-pulse sidebar-size"><div class="dash-bar bar-1"></div><div class="dash-bar bar-2"></div><div class="dash-bar bar-3"></div></div> ${t.dashboard}`;
+      }
+      else if (view === "profile-view") {
+        btn.innerHTML = `<div class="cyber-profile-radar sidebar-size"><div class="radar-dot"></div><div class="radar-pulse"></div></div> ${t.profile}`;
+      }
+      else if (view === "settings-view") {
+        btn.innerHTML = `<div class="cyber-gear sidebar-size"><div class="gear-tooth"></div><div class="gear-tooth"></div><div class="gear-tooth"></div><div class="gear-tooth"></div><div class="gear-inner"></div></div> ${t.settings}`;
+      }
       else if (view === "inventory-view") {
-        btn.innerHTML = `<div class="cyber-cart-pulse" style="width: 20px; height: 20px; position: relative; display: flex; align-items: center; justify-content: center; margin-right: 6px;"><span style="font-size: 1.15rem;">🏪</span></div> Admin Store`;
+        const isAdmin = localStorage.getItem("isAdminSession") === "true";
+        if (isAdmin) {
+          const text = lang === "fil" ? "Mga Kahilingan ng User" : "User Requests";
+          btn.innerHTML = `<div class="cyber-cart-pulse" style="width: 20px; height: 20px; position: relative; display: flex; align-items: center; justify-content: center; margin-right: 6px;"><span style="font-size: 1.15rem;">📥</span></div> ${text}`;
+        } else {
+          btn.innerHTML = `<div class="cyber-cart-pulse" style="width: 20px; height: 20px; position: relative; display: flex; align-items: center; justify-content: center; margin-right: 6px;"><span style="font-size: 1.15rem;">🏪</span></div> Item Stock`;
+        }
       }
       else if (view === "admin-store-view") {
-        btn.innerHTML = `<div class="cyber-cart-pulse" style="width: 20px; height: 20px; position: relative; display: flex; align-items: center; justify-content: center; margin-right: 6px;"><span style="font-size: 1.15rem;">📦</span></div> Item Stock`;
+        const isAdmin = localStorage.getItem("isAdminSession") === "true";
+        if (isAdmin) {
+          const text = lang === "fil" ? "Tindahan ng Admin" : "Admin Store";
+          btn.innerHTML = `<i class="ph-bold ph-storefront" style="font-size: 1.15rem; margin-right: 6px;"></i> ${text}`;
+        } else {
+          btn.innerHTML = `<i class="ph-bold ph-storefront" style="font-size: 1.15rem; margin-right: 6px;"></i> Item Stock`;
+        }
       }
-      else if (view === "user-inventory-view") btn.textContent = "My Inventory";
-      else if (view === "market-view") btn.textContent = t.market;
+      else if (view === "user-inventory-view") {
+        btn.innerHTML = `<div class="cyber-vault-pulse"><div class="vault-box"></div><div class="vault-indicator"></div></div> My Inventory`;
+      }
+      else if (view === "market-view") {
+        btn.innerHTML = `<div class="cyber-globe sidebar-size"><div class="globe-ring ring-lat"></div><div class="globe-ring ring-lon-1"></div><div class="globe-ring ring-lon-2"></div></div> ${t.market}`;
+      }
     });
     const logoutBtn = document.getElementById("logout-btn");
     if (logoutBtn) logoutBtn.textContent = t.logout;
@@ -4800,6 +5259,8 @@ document.addEventListener("DOMContentLoaded", () => {
   window.setAccent = function (color) {
     localStorage.setItem("_tempAccent", color);
     document.documentElement.style.setProperty("--accent", color);
+    const glowColor = color.startsWith("#") && color.length === 7 ? color + "33" : "rgba(79, 172, 254, 0.2)";
+    document.documentElement.style.setProperty("--accent-glow", glowColor);
     // Apply to primary-btn, links, sidebar title, stat labels
     document.querySelectorAll(".primary-btn").forEach((el) => {
       el.style.background = `linear-gradient(135deg, ${color}, ${color}cc)`;
@@ -4921,11 +5382,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ?.addEventListener("change", previewDateTime);
   }
   // --- Profile Image Upload Function ---
-  window.handleProfileUpload = function(event) {
+  window.handleProfileUpload = function (event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = function (e) {
       const dataUrl = e.target.result;
       const cu = localStorage.getItem("currentUser") || "Unknown";
       localStorage.setItem(`profile_pic_${cu}`, dataUrl);
@@ -4942,14 +5403,14 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // --- Dashboard Rendering ---
-  window.renderDashboard = function() {
+  window.renderDashboard = function () {
     const currentUser = localStorage.getItem("currentUser");
     if (!currentUser) return;
-    
+
     // Parse inventory and logs
     const currentInventory = JSON.parse(localStorage.getItem("inventory")) || [];
     const logs = JSON.parse(localStorage.getItem("activityLogs")) || [];
-    
+
     // Calculate stats
     let itemsSale = 0;
     let itemsKeep = 0;
@@ -4957,32 +5418,37 @@ document.addEventListener("DOMContentLoaded", () => {
     let totalSpend = 0;
 
     currentInventory.forEach(item => {
-        if (item.owner === currentUser) {
-            if (item.purpose === "For Sale") itemsSale++;
-            if (item.purpose === "To Keep") itemsKeep++;
-        }
+      if (item.owner === currentUser && item.quantity > 0) {
+        if (item.purpose === "For Sale") itemsSale++;
+        if (item.purpose === "To Keep") itemsKeep++;
+        
+        // Total Spent = costPrice (capital) * quantity
+        // If costPrice is not defined, fallback to price as an estimate
+        totalSpend += ((item.costPrice || item.price) * item.quantity);
+        
+        // Total Revenue = price (potential revenue if sold) * quantity
+        totalRevenue += (item.price * item.quantity);
+      }
     });
 
-    // Check logs for revenue/spend if they contain purchase or sale keywords
-    logs.forEach(log => {
-        if (log.user === currentUser) {
-            const amount = parseFloat(String(log.amountQty).replace(/[^0-9.-]+/g, "")) || 0;
-            const actionLower = log.action.toLowerCase();
-            
-            if (actionLower.includes("sold") || actionLower.includes("sale")) {
-                totalRevenue += amount;
-            } else if (actionLower.includes("bought") || actionLower.includes("purchase")) {
-                totalSpend += amount;
-            }
+    // Calculate actual sales revenue from completed sales in the logs
+    let actualSalesRevenue = 0;
+    logs.forEach((log) => {
+      if (log.user === currentUser && log.action.includes("Item Sold")) {
+        const m = log.amountQty.match(/Total:\s*\$([0-9.]+)/i);
+        if (m) {
+          actualSalesRevenue += parseFloat(m[1]);
         }
+      }
     });
+    totalRevenue += actualSalesRevenue;
 
     // Update DOM elements
     const revEl = document.getElementById("dash-total-revenue");
-    if (revEl) revEl.textContent = `$${totalRevenue.toFixed(2)}`;
+    if (revEl) revEl.textContent = `$${totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
     const spendEl = document.getElementById("dash-total-spend");
-    if (spendEl) spendEl.textContent = `$${totalSpend.toFixed(2)}`;
+    if (spendEl) spendEl.textContent = `$${totalSpend.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
     const saleEl = document.getElementById("dash-items-sale");
     if (saleEl) saleEl.textContent = itemsSale;
@@ -4993,34 +5459,34 @@ document.addEventListener("DOMContentLoaded", () => {
     // Render Recent Activity
     const recentActivityContainer = document.getElementById("dash-recent-activity");
     if (recentActivityContainer) {
-        const userLogs = logs.filter(log => log.user === currentUser).reverse().slice(0, 5);
-        if (userLogs.length === 0) {
-            recentActivityContainer.innerHTML = `<p style="color: rgba(255,255,255,0.6)">No recent activity.</p>`;
-        } else {
-            let html = "";
-            userLogs.forEach(log => {
-                const date = new Date(log.date).toLocaleDateString() + " " + new Date(log.date).toLocaleTimeString();
-                
-                // Color mapping depending on log action type
-                let accentColor = "#4facfe"; // cyan/blue default
-                let logIcon = "📋";
-                const actionLower = log.action.toLowerCase();
-                
-                if (actionLower.includes("purchased") || actionLower.includes("bought") || actionLower.includes("sourced")) {
-                    accentColor = "#2ecc71"; // green for buy
-                    logIcon = "📥";
-                } else if (actionLower.includes("listed") || actionLower.includes("selling") || actionLower.includes("sold")) {
-                    accentColor = "#a855f7"; // purple for sell
-                    logIcon = "📤";
-                } else if (actionLower.includes("profile") || actionLower.includes("updated")) {
-                    accentColor = "#ff9f43"; // orange for profile edits
-                    logIcon = "⚙️";
-                } else if (actionLower.includes("clear") || actionLower.includes("deleted")) {
-                    accentColor = "#e74c3c"; // red for deletions
-                    logIcon = "⚠️";
-                }
+      const userLogs = logs.filter(log => log.user === currentUser).reverse().slice(0, 5);
+      if (userLogs.length === 0) {
+        recentActivityContainer.innerHTML = `<p style="color: rgba(255,255,255,0.6)">No recent activity.</p>`;
+      } else {
+        let html = "";
+        userLogs.forEach(log => {
+          const date = new Date(log.date).toLocaleDateString() + " " + new Date(log.date).toLocaleTimeString();
 
-                html += `
+          // Color mapping depending on log action type
+          let accentColor = "#4facfe"; // cyan/blue default
+          let logIcon = "📋";
+          const actionLower = log.action.toLowerCase();
+
+          if (actionLower.includes("purchased") || actionLower.includes("bought") || actionLower.includes("sourced")) {
+            accentColor = "#2ecc71"; // green for buy
+            logIcon = "📥";
+          } else if (actionLower.includes("listed") || actionLower.includes("selling") || actionLower.includes("sold")) {
+            accentColor = "#a855f7"; // purple for sell
+            logIcon = "📤";
+          } else if (actionLower.includes("profile") || actionLower.includes("updated")) {
+            accentColor = "#ff9f43"; // orange for profile edits
+            logIcon = "⚙️";
+          } else if (actionLower.includes("clear") || actionLower.includes("deleted")) {
+            accentColor = "#e74c3c"; // red for deletions
+            logIcon = "⚠️";
+          }
+
+          html += `
                 <div class="profile-pill-capsule" style="padding: 12px 16px; margin-bottom: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-left: 3px solid ${accentColor}; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(4px)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'; this.style.transform='translateX(0)'">
                     <div>
                         <div style="font-size: 0.85rem; color: white; font-weight: 700; display: flex; align-items: center; gap: 8px;">
@@ -5034,747 +5500,2728 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${date}
                     </div>
                 </div>`;
-            });
-            recentActivityContainer.innerHTML = html;
-        }
+        });
+        recentActivityContainer.innerHTML = html;
+      }
     }
   };
 
   // Initial render if dashboard is active
   if (document.getElementById("dashboard-view") && !document.getElementById("dashboard-view").classList.contains("hidden")) {
-      window.renderDashboard();
+    window.renderDashboard();
   }
 
   // --- Admin Users Rendering ---
-  window.renderAdminUsers = function() {
-      const users = JSON.parse(localStorage.getItem("users")) || {};
-      const tbody = document.getElementById("admin-users-tbody");
-      if (!tbody) return;
-      
-      tbody.innerHTML = "";
-      let hasUsers = false;
+  window.renderAdminUsers = function () {
+    const users = JSON.parse(localStorage.getItem("users")) || {};
+    const tbody = document.getElementById("admin-users-tbody");
+    if (!tbody) return;
 
-      for (const [email, data] of Object.entries(users)) {
-          hasUsers = true;
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-              <td><span style="cursor:pointer; color: #4facfe; text-decoration: underline;" onclick="impersonateUser('${email}')" title="Click to login as this user">${data.name || "N/A"}</span></td>
+    tbody.innerHTML = "";
+    let hasUsers = false;
+
+    for (const [email, data] of Object.entries(users)) {
+      hasUsers = true;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+              <td><span style="cursor:pointer; color: #4facfe; text-decoration: underline;" onclick="window.openUserProfile('${data.name}', '${email}')" title="Click to view profile">${data.name || "N/A"}</span></td>
               <td>${email}</td>
               <td>${data.age || "N/A"}</td>
               <td>${data.dob || "N/A"}</td>
               <td style="color:#00f2fe;font-weight:700;">${data.gcash || "N/A"}</td>
               <td style="font-family: monospace;">${data.password || "N/A"}</td>
+              <td>
+                <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
+                  <button onclick="window.openUserProfile('${data.name}', '${email}')" style="background: rgba(0, 242, 254, 0.15); border: 1px solid rgba(0, 242, 254, 0.3); color: #00f2fe; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(0, 242, 254, 0.3)'" onmouseout="this.style.background='rgba(0, 242, 254, 0.15)'" title="View User Profile">
+                    👁️ View Profile
+                  </button>
+                  <button onclick="window.impersonateUser('${email}')" style="background: rgba(46, 204, 113, 0.15); border: 1px solid rgba(46, 204, 113, 0.3); color: #2ecc71; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(46, 204, 113, 0.3)'" onmouseout="this.style.background='rgba(46, 204, 113, 0.15)'" title="Login as this user">
+                    🔑 Login
+                  </button>
+                </div>
+              </td>
           `;
-          tbody.appendChild(tr);
-      }
+      tbody.appendChild(tr);
+    }
 
-      if (!hasUsers) {
-          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 20px; color: rgba(255,255,255,0.6)">No users registered yet.</td></tr>`;
-      }
+    if (!hasUsers) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 20px; color: rgba(255,255,255,0.6)">No users registered yet.</td></tr>`;
+    }
   };
 
   // --- Admin Impersonate User ---
-  window.impersonateUser = function(email) {
-      if (confirm("Are you sure you want to log in as this user? You will be logged out of the admin session.")) {
-          const users = JSON.parse(localStorage.getItem("users")) || {};
-          if (users[email]) {
-              localStorage.setItem("currentUser", users[email].name);
-              localStorage.setItem("isAdminSession", "false");
-              window.location.href = "dashboard.html";
-          }
+  window.impersonateUser = function (email) {
+    if (confirm("Are you sure you want to log in as this user? You will be logged out of the admin session.")) {
+      const users = JSON.parse(localStorage.getItem("users")) || {};
+      if (users[email]) {
+        localStorage.setItem("currentUser", users[email].name);
+        localStorage.setItem("isAdminSession", "false");
+        window.location.href = "dashboard.html";
       }
+    }
   };
+
+  // --- User Profile Details Modal Handler ---
+  window.openUserProfile = function (username, email) {
+    const modal = document.getElementById("user-profile-modal");
+    if (!modal) return;
+
+    // Fetch user details from DB
+    const users = JSON.parse(localStorage.getItem("users")) || {};
+    let userDetails = null;
+    let foundEmail = email;
+
+    if (email) {
+      userDetails = users[email];
+    } else {
+      // Find by username if email is not passed
+      for (const [e, data] of Object.entries(users)) {
+        if (data.name === username) {
+          userDetails = data;
+          foundEmail = e;
+          break;
+        }
+      }
+    }
+
+    if (!userDetails) {
+      // Fallback if not registered (e.g. System or Admin)
+      userDetails = { name: username, age: "N/A", dob: "N/A", gcash: "N/A" };
+    }
+
+    // Load profile info (bio details)
+    const profileInfo = JSON.parse(localStorage.getItem("profile_info_" + username)) || {
+      fullName: username,
+      gmail: foundEmail || (username.toLowerCase().replace(/\s+/g, "") + "@gmail.com"),
+      phone: "+63 900 000 0000",
+      location: "Manila, Philippines",
+      gcash: userDetails.gcash || "N/A"
+    };
+
+    // Profile Pic
+    const savedProfileImg = localStorage.getItem(`profile_pic_${username}`) || "";
+    const avatarEl = document.getElementById("m-profile-avatar");
+    if (avatarEl) {
+      if (savedProfileImg) {
+        avatarEl.innerHTML = `<img src="${savedProfileImg}" style="width:100%;height:100%;object-fit:cover;" alt="">`;
+      } else {
+        avatarEl.innerHTML = `<span style="font-family:'Outfit',sans-serif;">${username.charAt(0).toUpperCase()}</span>`;
+      }
+    }
+
+    // Set textual details
+    document.getElementById("m-profile-name").textContent = username;
+    document.getElementById("m-profile-email").textContent = profileInfo.gmail || foundEmail || "N/A";
+    document.getElementById("m-profile-gcash").textContent = profileInfo.gcash || userDetails.gcash || "N/A";
+    document.getElementById("m-profile-dob-age").textContent = `${userDetails.dob || "N/A"} (${userDetails.age || "N/A"} y/o)`;
+    document.getElementById("m-profile-location").textContent = profileInfo.location || "Manila, Philippines";
+
+    // Set role badge
+    const isAdmin = username === "Admin Richard" || foundEmail === "admin@gmail.com";
+    document.getElementById("m-profile-role").innerHTML = isAdmin
+      ? `<span style="background:rgba(255,79,79,0.15);color:#ff4f4f;padding:2px 8px;border-radius:20px;font-size:0.68rem;font-weight:700;border:1px solid rgba(255,79,79,0.25);">SYS ADMIN</span>`
+      : `<span style="background:rgba(79,172,254,0.15);color:#00f2fe;padding:2px 8px;border-radius:20px;font-size:0.68rem;font-weight:700;border:1px solid rgba(79,172,254,0.25);">PRO SELLER</span>`;
+
+    // Impersonate button container (if current user is admin and viewing a non-admin user)
+    const currentIsAdmin = localStorage.getItem("isAdminSession") === "true";
+    const impersonateBtnContainer = document.getElementById("m-profile-impersonate-btn-container");
+    if (impersonateBtnContainer) {
+      if (currentIsAdmin && !isAdmin && foundEmail) {
+        impersonateBtnContainer.innerHTML = `
+          <button class="action-btn" onclick="window.impersonateUser('${foundEmail}')" style="padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; background: rgba(79,172,254,0.15); border: 1px solid rgba(79,172,254,0.3); color: #00f2fe; cursor: pointer; outline: none; transition: background 0.2s;" onmouseover="this.style.background='rgba(79,172,254,0.25)'" onmouseout="this.style.background='rgba(79,172,254,0.15)'">
+            🔑 Login As User
+          </button>
+        `;
+      } else {
+        impersonateBtnContainer.innerHTML = "";
+      }
+    }
+
+    // Fetch Vault items (To Keep)
+    const inv = JSON.parse(localStorage.getItem("inventory") || "[]");
+    const myItems = inv.filter((p) => p.owner === username);
+    const vaultItems = myItems.filter((p) => p.purpose === "To Keep" || !p.purpose);
+    const listedItems = myItems.filter((p) => p.purpose === "For Sale");
+
+    // Populate Tab Count Badges
+    document.getElementById("m-profile-tab-inv-cnt").textContent = vaultItems.length;
+    document.getElementById("m-profile-tab-mkt-cnt").textContent = listedItems.length;
+
+    // Build Vault UI List
+    const invContainer = document.getElementById("m-profile-content-inv");
+    if (vaultItems.length === 0) {
+      invContainer.innerHTML = `<div style="padding: 15px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem;">No vault items owned.</div>`;
+    } else {
+      let html = "";
+      vaultItems.forEach((p) => {
+        html += `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; margin-bottom: 6px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px;">
+            <div style="color: white; font-weight: bold; font-size: 0.85rem;">${p.category} ${p.name}</div>
+            <div style="color: #4facfe; font-size: 0.8rem; font-weight: 600;">Qty: ${p.quantity}</div>
+          </div>
+        `;
+      });
+      invContainer.innerHTML = html;
+    }
+
+    // Build Listed UI List
+    const mktContainer = document.getElementById("m-profile-content-market");
+    if (listedItems.length === 0) {
+      mktContainer.innerHTML = `<div style="padding: 15px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem;">No active marketplace listings.</div>`;
+    } else {
+      let html = "";
+      listedItems.forEach((p) => {
+        html += `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; margin-bottom: 6px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px;">
+            <div>
+              <div style="color: white; font-weight: bold; font-size: 0.85rem;">${p.category} ${p.name}</div>
+              <div style="font-size: 0.72rem; color: #2ecc71; margin-top: 2px;">$${parseFloat(p.price).toFixed(2)}</div>
+            </div>
+            <div style="color: #ff9f43; font-size: 0.8rem; font-weight: 600;">Qty: ${p.quantity}</div>
+          </div>
+        `;
+      });
+      mktContainer.innerHTML = html;
+    }
+
+    // Build Session History Logs List
+    const sessionLogs = JSON.parse(localStorage.getItem(`session_history_${username}`)) || [];
+    document.getElementById("m-profile-tab-ses-cnt").textContent = sessionLogs.length;
+
+    const sesContainer = document.getElementById("m-profile-content-sessions");
+    if (sessionLogs.length === 0) {
+      sesContainer.innerHTML = `<div style="padding: 15px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem;">No connection history recorded.</div>`;
+    } else {
+      let html = "";
+      sessionLogs.forEach((log) => {
+        const date = new Date(log.time);
+        const formattedDate = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const formattedTime = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const isLogin = log.type === "Login";
+        const accentColor = isLogin ? "#2ecc71" : "#e74c3c";
+        const logIcon = isLogin ? "🟢" : "🔴";
+        const label = isLogin ? "Login" : "Logout";
+
+        html += `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; margin-bottom: 6px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-left: 3px solid ${accentColor}; border-radius: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem;">
+              <span>${logIcon}</span>
+              <span style="color: white; font-weight: bold;">${label}</span>
+            </div>
+            <div style="font-size: 0.72rem; color: rgba(255,255,255,0.5); text-align: right;">
+              <div>${formattedDate}</div>
+              <div style="color: ${accentColor}; font-family: monospace; font-weight: bold; margin-top: 1px;">${formattedTime}</div>
+            </div>
+          </div>
+        `;
+      });
+      sesContainer.innerHTML = html;
+    }
+
+    // Default to the first tab (inv)
+    window.switchProfileModalTab('inv');
+
+    // Show modal
+    modal.classList.remove("hidden");
+  };
+
+  window.closeUserProfileModal = function () {
+    const modal = document.getElementById("user-profile-modal");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  window.switchProfileModalTab = function (tabName) {
+    const tabs = ["inv", "market", "sessions"];
+    tabs.forEach((t) => {
+      const btn = document.getElementById(`m-profile-tab-${t}`);
+      const content = document.getElementById(`m-profile-content-${t}`);
+      if (t === tabName) {
+        if (btn) {
+          btn.style.color = "#00f2fe";
+          btn.style.borderBottom = "2px solid #00f2fe";
+          btn.style.fontWeight = "bold";
+        }
+        if (content) content.style.display = "block";
+      } else {
+        if (btn) {
+          btn.style.color = "rgba(255,255,255,0.5)";
+          btn.style.borderBottom = "none";
+          btn.style.fontWeight = "normal";
+        }
+        if (content) content.style.display = "none";
+      }
+    });
+  };
+
+  function getStaticIconHtml(cat) {
+    const html = getAnimatedIconHtml(cat);
+    return html
+      .replace(/<animateTransform[^>]*>/gi, '')
+      .replace(/<\/animateTransform>/gi, '')
+      .replace(/<animate[^>]*>/gi, '')
+      .replace(/<\/animate>/gi, '');
+  }
 
   // --- Dynamic Category-specific animated icons ---
   function getAnimatedIconHtml(cat) {
     if (!cat) return getPeripheralIconSvg();
     const c = cat.toLowerCase();
-    
+
     if (c.includes("cpu") || c.includes("processor")) return getCpuIconSvg();
     if (c.includes("gpu") || c.includes("graphic")) return getGpuIconSvg();
     if (c.includes("ram") || c.includes("memory")) return getRamIconSvg();
-    
+
     // Storage subdivisions
     if (c.includes("m.2 nvme ssd") || (c.includes("nvme") && c.includes("m.2"))) return getM2NvmeSsdIconSvg();
     if (c.includes("sata ssd")) return getSataSsdIconSvg();
     if (c.includes("hdd") || c.includes("hard drive")) return getHddIconSvg();
     if (c.includes("ssd")) return getGeneralSsdIconSvg();
     if (c.includes("storage")) return getStorageIconSvg(); // fallback general storage
-    
+
     if (c.includes("motherboard")) return getMotherboardIconSvg();
     if (c.includes("psu") || c.includes("power supply")) return getPsuIconSvg();
     if (c.includes("case")) return getCaseIconSvg();
-    
+
     // Cooling subdivisions
     if (c.includes("cpu cooler")) return getCpuCoolerIconSvg();
+    if (c.includes("case fan") || c.includes("chassis fan") || c.includes("pc fan")) return getCaseFanIconSvg();
     if (c.includes("fan") || c.includes("cooling") || c.includes("cooler")) return getCoolingIconSvg();
-    
+
     if (c.includes("monitor")) return getMonitorIconSvg();
     if (c.includes("keyboard")) return getKeyboardIconSvg();
     if (c.includes("mouse") || c.includes("mice")) return getMouseIconSvg();
-    
+
     // Peripherals
     if (c.includes("headset") || c.includes("headphone")) return getHeadsetIconSvg();
     if (c.includes("speaker")) return getSpeakerIconSvg();
-    
+
     // Accessories / Others
     if (c.includes("network")) return getNetworkDeviceIconSvg();
     if (c.includes("thermal paste")) return getThermalPasteIconSvg();
     if (c.includes("cable") || c.includes("adapter")) return getCableAdapterIconSvg();
-    
+
     return getPeripheralIconSvg();
   }
 
   function getM2NvmeSsdIconSvg() {
-    return `<svg width="120" height="90" viewBox="0 0 120 90" style="filter: drop-shadow(0 0 15px rgba(165, 94, 234, 0.65));">
+    return `<svg width="120" height="90" viewBox="0 0 120 90" style="filter: drop-shadow(0 0 28px rgba(165, 94, 234, 0.85));">
       <defs>
-        <linearGradient id="nvmeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#a55eea" />
-          <stop offset="100%" stop-color="#4b7bec" />
+        <!-- Intense Cyberpunk Violet-Cyan Aura -->
+        <radialGradient id="nvmeCrimsonAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a55eea" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#4b7bec" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Sleek Matt Black PCB Texture -->
+        <linearGradient id="pcbBody" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e1b29" />
+          <stop offset="100%" stop-color="#0b0813" />
         </linearGradient>
-        <linearGradient id="goldPins" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#fed330" />
-          <stop offset="100%" stop-color="#f7b731" />
+        <!-- Premium Gold PCIe Pin Gradients -->
+        <linearGradient id="goldPinsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fbbf24" />
+          <stop offset="100%" stop-color="#d97706" />
+        </linearGradient>
+        <!-- Glowing RGB Heatsink Gradient -->
+        <linearGradient id="rgbHeatsink" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a55eea">
+            <animate attributeName="stop-color" values="#a55eea;#00f2fe;#ec4899;#a55eea" dur="4s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="100%" stop-color="#00f2fe">
+            <animate attributeName="stop-color" values="#00f2fe;#ec4899;#a55eea;#00f2fe" dur="4s" repeatCount="indefinite" />
+          </stop>
         </linearGradient>
       </defs>
-      <rect x="15" y="32" width="90" height="26" rx="3" fill="#0f172a" stroke="url(#nvmeGrad)" stroke-width="2" />
-      <rect x="15" y="38" width="4" height="14" fill="url(#goldPins)" />
-      <rect x="26" y="36" width="16" height="18" rx="1.5" fill="#1e272e" stroke="#a55eea" stroke-width="1" />
-      <rect x="47" y="36" width="16" height="18" rx="1.5" fill="#1e272e" stroke="#a55eea" stroke-width="1" />
-      <rect x="68" y="36" width="14" height="18" rx="1.5" fill="#2d3436" stroke="#4b7bec" stroke-width="1.5" />
-      <rect x="87" y="42" width="6" height="6" rx="3" fill="#20bf6b">
-        <animate attributeName="opacity" values="0.2;1;0.2" dur="0.3s" repeatCount="indefinite" />
-      </rect>
-      <path d="M 22 45 L 98 45" stroke="#a55eea" stroke-width="1.5" stroke-dasharray="10 15" opacity="0.8">
-        <animate attributeName="stroke-dashoffset" values="50;0" dur="1s" repeatCount="indefinite" />
-      </path>
-      <path d="M 22 40 L 98 40" stroke="#00f2fe" stroke-width="1" stroke-dasharray="5 20" opacity="0.6">
-        <animate attributeName="stroke-dashoffset" values="-50;0" dur="0.8s" repeatCount="indefinite" />
-      </path>
+
+      <!-- Background Ambient Workstation Glow -->
+      <circle cx="60" cy="45" r="42" fill="url(#nvmeCrimsonAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- M.2 NVMe SSD Module -->
+      <g transform="translate(0, 5)">
+        <!-- Solid Matte-Black PCB Board -->
+        <rect x="12" y="24" width="96" height="32" rx="4" fill="url(#pcbBody)" stroke="rgba(165, 94, 234, 0.25)" stroke-width="1.5" style="filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55));" />
+        
+        <!-- Individual Gold-Plated PCIe Gen 5.0 Interface Pins (M-Key Slot) -->
+        <g transform="translate(12, 28)">
+          <!-- Main Connector Slot Shield -->
+          <rect x="0" y="0" width="3" height="24" fill="#09070f" />
+          <!-- Symmetrical Pin Array -->
+          <line x1="1.5" y1="2" x2="1.5" y2="4" stroke="url(#goldPinsGrad)" stroke-width="0.8" />
+          <line x1="1.5" y1="6" x2="1.5" y2="8" stroke="url(#goldPinsGrad)" stroke-width="0.8" />
+          <line x1="1.5" y1="10" x2="1.5" y2="12" stroke="url(#goldPinsGrad)" stroke-width="0.8" />
+          <line x1="1.5" y1="14" x2="1.5" y2="16" stroke="url(#goldPinsGrad)" stroke-width="0.8" />
+          <line x1="1.5" y1="18" x2="1.5" y2="20" stroke="url(#goldPinsGrad)" stroke-width="0.8" />
+          <line x1="1.5" y1="22" x2="1.5" y2="24" stroke="url(#goldPinsGrad)" stroke-width="0.8" />
+        </g>
+        
+        <!-- Mounting Notch Cutout Details at Rear -->
+        <path d="M 108,36 A 4,4 0 0,0 108,44" fill="none" stroke="rgba(165,94,234,0.4)" stroke-width="1.8" />
+        <circle cx="106.5" cy="40" r="1.5" fill="#09070f" stroke="rgba(165,94,234,0.5)" stroke-width="0.6" />
+
+        <!-- High-Performance Aluminum Heatsink / Fin Cooler Cover -->
+        <g>
+          <!-- Heavy Armored Heatsink Shield -->
+          <rect x="22" y="27" width="80" height="26" rx="2.5" fill="#181524" stroke="url(#rgbHeatsink)" stroke-width="1.5" style="filter: drop-shadow(0 0 6px rgba(165,94,234,0.3));" />
+          
+          <!-- Geometric Cooling Vent Ridges (Vertical fins) -->
+          <line x1="30" y1="31" x2="30" y2="49" stroke="#00f2fe" stroke-width="1" opacity="0.6" />
+          <line x1="36" y1="31" x2="36" y2="49" stroke="#a55eea" stroke-width="1" opacity="0.6" />
+          <line x1="42" y1="31" x2="42" y2="49" stroke="#00f2fe" stroke-width="1" opacity="0.6" />
+          <line x1="48" y1="31" x2="48" y2="49" stroke="#a55eea" stroke-width="1" opacity="0.6" />
+          <line x1="54" y1="31" x2="54" y2="49" stroke="#00f2fe" stroke-width="1" opacity="0.6" />
+          <line x1="60" y1="31" x2="60" y2="49" stroke="#a55eea" stroke-width="1" opacity="0.6" />
+          <line x1="66" y1="31" x2="66" y2="49" stroke="#00f2fe" stroke-width="1" opacity="0.6" />
+          
+          <!-- High-Speed "NVMe M.2 Gen5" laser engraving -->
+          <rect x="72" y="32" width="26" height="16" rx="1.5" fill="#09070f" stroke="rgba(0,242,254,0.3)" stroke-width="0.8" />
+          <text x="85" y="39" font-family="monospace" font-size="4.2" font-weight="900" fill="#00f2fe" text-anchor="middle" letter-spacing="0.5">
+            NVMe Gen5
+          </text>
+          <text x="85" y="45" font-family="'Courier New', monospace" font-size="3.5" font-weight="bold" fill="#fff" text-anchor="middle">
+            PCIe 5.0 x4
+          </text>
+        </g>
+
+        <!-- Smart microcircuit trace lanes glowing neon pink -->
+        <path d="M 24,30 H 70" stroke="#ec4899" stroke-width="0.6" opacity="0.4" stroke-dasharray="2 4" />
+
+        <!-- Dual Diagnostic Telemetry Indicator LEDs -->
+        <!-- Link Status LED (Constant Cyan) -->
+        <circle cx="100" cy="31" r="1" fill="#00f2fe" style="filter: drop-shadow(0 0 2px #00f2fe);" />
+        <!-- Data Activity LED (Blinking Violet-Magenta) -->
+        <circle cx="100" cy="49" r="1" fill="#ec4899" style="filter: drop-shadow(0 0 3px #ec4899);">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="0.15s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Dynamic bidirectionally flowing data lasers -->
+        <path d="M 28,40 H 70" fill="none" stroke="#a55eea" stroke-width="1.2" stroke-linecap="round">
+          <animate attributeName="stroke-dasharray" values="10,20;20,10" dur="1.2s" repeatCount="indefinite" />
+        </path>
+        <path d="M 28,40 H 70" fill="none" stroke="#00f2fe" stroke-width="0.8" stroke-linecap="round">
+          <animate attributeName="stroke-dasharray" values="5,15;15,5" dur="0.8s" repeatCount="indefinite" />
+        </path>
+      </g>
     </svg>`;
   }
 
   function getSataSsdIconSvg() {
-    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(255, 42, 42, 0.6));">
+    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 26px rgba(239, 68, 68, 0.8));">
       <defs>
-        <linearGradient id="ssdGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ff2a2a" />
-          <stop offset="100%" stop-color="#b33939" />
+        <!-- Hyper-Tech Crimson Aura -->
+        <radialGradient id="ssdCrimsonAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#b91c1c" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Titanium Casing Gradient -->
+        <linearGradient id="ssdChassis" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#374151" />
+          <stop offset="50%" stop-color="#1f2937" />
+          <stop offset="100%" stop-color="#111827" />
+        </linearGradient>
+        <!-- Glowing LED gradient -->
+        <linearGradient id="ssdLedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ef4444" />
+          <stop offset="50%" stop-color="#f97316" />
+          <stop offset="100%" stop-color="#ef4444" />
+        </linearGradient>
+        <!-- Carbon fiber patterns -->
+        <pattern id="ssdCarbon" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#111827" />
+          <path d="M0,4 L4,0 M0,0 L4,4" stroke="#1f2937" stroke-width="0.8" opacity="0.4" />
+        </pattern>
+        <!-- High-speed data laser gradient -->
+        <linearGradient id="dataLaser" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0" />
+          <stop offset="50%" stop-color="#ef4444" stop-opacity="1" />
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <rect x="18" y="15" width="64" height="70" rx="6" fill="#111827" stroke="url(#ssdGrad)" stroke-width="2" />
-      <rect x="24" y="21" width="52" height="58" rx="3" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-      <path d="M 26 30 L 74 30 M 26 34 L 74 34 M 26 38 L 74 38" stroke="rgba(255, 42, 42, 0.15)" stroke-width="2" />
-      <rect x="35" y="44" width="30" height="12" rx="2" fill="#ff2a2a" opacity="0.15" />
-      <text x="50" y="52" font-family="'Outfit', sans-serif" font-size="6.5" font-weight="900" fill="#ff2a2a" text-anchor="middle" letter-spacing="1">SATA III</text>
-      <line x1="28" y1="68" x2="72" y2="68" stroke="#ff2a2a" stroke-width="2" stroke-linecap="round" opacity="0.3" />
-      <line x1="28" y1="68" x2="72" y2="68" stroke="#ff2a2a" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 30">
-        <animate attributeName="stroke-dashoffset" values="40;0" dur="1.2s" repeatCount="indefinite" />
-      </line>
+
+      <!-- Background Ambient Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#ssdCrimsonAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- SATA SSD Outer Casing -->
+      <g>
+        <!-- Brushed Titanium Solid Metal Frame -->
+        <rect x="18" y="10" width="64" height="80" rx="8" fill="url(#ssdChassis)" stroke="#ef4444" stroke-width="2.2" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));" />
+        
+        <!-- Symmetrical Carbon Fiber Inset Panel -->
+        <rect x="22" y="14" width="56" height="72" rx="5" fill="url(#ssdCarbon)" stroke="rgba(239, 68, 68, 0.15)" stroke-width="1.2" />
+
+        <!-- Futuristic Circuit Tech Lines (Top and Bottom borders) -->
+        <path d="M 26,20 H 74 M 26,80 H 74" stroke="rgba(239, 68, 68, 0.25)" stroke-width="0.8" stroke-dasharray="2 3" />
+
+        <!-- Controller Microchip (Exposed central hub) -->
+        <g transform="translate(50, 36)">
+          <!-- Silicon Controller Body -->
+          <rect x="-11" y="-11" width="22" height="22" rx="2" fill="#0f172a" stroke="#ef4444" stroke-width="1.2" style="filter: drop-shadow(0 0 5px rgba(239,68,68,0.5));" />
+          <rect x="-8" y="-8" width="16" height="16" fill="none" stroke="#f97316" stroke-width="0.8" opacity="0.6" />
+          
+          <!-- Golden PCB trace connections radiating outward -->
+          <path d="M-17,-17 L-11,-11 M17,-17 L11,-11 M-17,17 L-11,11 M17,17 L11,11" stroke="#f97316" stroke-width="1" opacity="0.8" />
+          <path d="M 0,-16 V -11 M 0,16 V 11 M -16,0 H -11 M 16,0 H 11" stroke="#ef4444" stroke-width="1" opacity="0.8" />
+          
+          <!-- Core processor status beacon -->
+          <circle cx="0" cy="0" r="2.5" fill="#f97316" style="filter: drop-shadow(0 0 3px #f97316);">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+        </g>
+
+        <!-- Laser Engraved Aluminium Label Badge -->
+        <g transform="translate(50, 66)">
+          <rect x="-22" y="-9" width="44" height="16" rx="2.5" fill="#030712" stroke="url(#ssdLedGrad)" stroke-width="1.2" style="filter: drop-shadow(0 0 4px rgba(239,68,68,0.3));" />
+          
+          <!-- Hyper-speed telemetry labels -->
+          <text x="0" y="-1.5" font-family="'Courier New', monospace" font-size="5.5" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing="1">
+            EVO 2.5"
+          </text>
+          <text x="0" y="4.5" font-family="monospace" font-size="4.2" font-weight="bold" fill="#ef4444" text-anchor="middle" letter-spacing="0.5">
+            SATA III 6Gb/s
+          </text>
+        </g>
+
+        <!-- Dual Diagnostic Telemetry LEDs (Activity lights) -->
+        <!-- Power LED (Solid Cyan/Green) -->
+        <circle cx="28" cy="20" r="1.5" fill="#10b981" style="filter: drop-shadow(0 0 2px #10b981);" />
+        <!-- Data Link Active LED (Blinking Orange-Crimson on write) -->
+        <circle cx="72" cy="20" r="1.5" fill="#ef4444" style="filter: drop-shadow(0 0 3px #ef4444);">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="0.18s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Premium Gold SATA Connection Interface Pins (Bottom cutout) -->
+        <g transform="translate(32, 88)">
+          <!-- SATA Interface cutout groove -->
+          <rect x="-4" y="0" width="44" height="3" fill="#030712" />
+          <!-- Individual gold landing pad lines -->
+          <line x1="0" y1="0" x2="0" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="4" y1="0" x2="4" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="8" y1="0" x2="8" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="12" y1="0" x2="12" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          
+          <line x1="20" y1="0" x2="20" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="24" y1="0" x2="24" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="28" y1="0" x2="28" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="32" y1="0" x2="32" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+          <line x1="36" y1="0" x2="36" y2="2.5" stroke="#f59e0b" stroke-width="1.2" />
+        </g>
+
+        <!-- Radiating Data Signal Wave waves emitting outwards -->
+        <path d="M 28,52 Q 50,45 72,52" fill="none" stroke="url(#dataLaser)" stroke-width="1.5">
+          <animate attributeName="stroke-dashoffset" values="50;0" dur="1s" repeatCount="indefinite" stroke-dasharray="20 30" />
+        </path>
+      </g>
     </svg>`;
   }
 
   function getHddIconSvg() {
-    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(210, 137, 28, 0.6));">
+    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.85));">
       <defs>
-        <radialGradient id="platterBronze" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#d2891c" stop-opacity="0.1" />
-          <stop offset="70%" stop-color="#d2891c" stop-opacity="0.6" />
-          <stop offset="100%" stop-color="#111827" />
+        <!-- High-Intensity Bronze Workstation Aura -->
+        <radialGradient id="hddBronzeAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#d97706" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
         </radialGradient>
+        <!-- Heavy Cast Aluminum Chassis Gradient -->
+        <linearGradient id="hddChassis" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#374151" />
+          <stop offset="50%" stop-color="#1f2937" />
+          <stop offset="100%" stop-color="#111827" />
+        </linearGradient>
+        <!-- High-Speed Platter Metallic Gradients -->
+        <radialGradient id="platterGrad" cx="50%" cy="55%" r="50%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.15" />
+          <stop offset="45%" stop-color="#d97706" stop-opacity="0.8" />
+          <stop offset="90%" stop-color="#fbbf24" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#78350f" stop-opacity="1" />
+        </radialGradient>
+        <!-- Sleek carbon textures -->
+        <pattern id="hddCarbon" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#0f172a" />
+          <path d="M0,4 L4,0" stroke="#1e293b" stroke-width="0.6" opacity="0.3" />
+        </pattern>
       </defs>
-      <rect x="18" y="10" width="64" height="80" rx="6" fill="#111827" stroke="#d2891c" stroke-width="2" />
-      <circle cx="50" cy="55" r="28" fill="url(#platterBronze)" stroke="#d2891c" stroke-width="1.5" />
-      <circle cx="50" cy="55" r="8" fill="#1e272e" stroke="#fff" stroke-width="1.5" />
-      <circle cx="50" cy="55" r="20" fill="none" stroke="#d2891c" stroke-width="0.75" stroke-dasharray="30 20" opacity="0.6">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.5s" repeatCount="indefinite" transform-origin="50 55" />
+
+      <!-- Background Ambient Workstation Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#hddBronzeAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite" />
       </circle>
-      <g transform-origin="28 25">
-        <path d="M 28 25 L 48 48 L 44 49" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
-        <circle cx="48" cy="48" r="1.5" fill="#d2891c" />
-        <animateTransform attributeName="transform" type="rotate" values="-8;15;-8" dur="2.5s" repeatCount="indefinite" />
+
+      <!-- Heavy Industrial Hard Drive Enclosure -->
+      <g>
+        <!-- Cast Metal Plate Chassis Outer Shield -->
+        <rect x="18" y="10" width="64" height="80" rx="8" fill="url(#hddChassis)" stroke="#f59e0b" stroke-width="2.2" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.65));" />
+        
+        <!-- Internal Platter Cavity Substrate -->
+        <rect x="22" y="14" width="56" height="72" rx="4" fill="url(#hddCarbon)" stroke="rgba(245, 158, 11, 0.15)" stroke-width="1.2" />
+
+        <!-- Symmetrical Screws on Outer Plate Corners -->
+        <circle cx="23" cy="15" r="1.8" fill="#6b7280" stroke="#9ca3af" stroke-width="0.5" />
+        <circle cx="77" cy="15" r="1.8" fill="#6b7280" stroke="#9ca3af" stroke-width="0.5" />
+        <circle cx="23" cy="85" r="1.8" fill="#6b7280" stroke="#9ca3af" stroke-width="0.5" />
+        <circle cx="77" cy="85" r="1.8" fill="#6b7280" stroke="#9ca3af" stroke-width="0.5" />
+
+        <!-- Voice Coil Magnet (VCM) Rear Assembly block -->
+        <path d="M 22,18 C 22,28 32,30 32,22 C 32,16 26,14 22,18 Z" fill="#18181b" stroke="#f59e0b" stroke-width="1" />
+        <path d="M 24,19 C 24,25 30,26 30,22 C 30,17 27,15 24,19 Z" fill="#27272a" stroke="rgba(245,158,11,0.5)" stroke-width="0.6" />
+
+        <!-- Dual Stacked High-Velocity Platters (Opposing rotation) -->
+        <!-- Lower Platter (Layered Background Disk) -->
+        <circle cx="48" cy="57" r="27" fill="url(#platterGrad)" stroke="#b45309" stroke-width="1" opacity="0.5" />
+        <circle cx="48" cy="57" r="18" fill="none" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="10 30" opacity="0.3">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="2s" repeatCount="indefinite" transform-origin="48 57" />
+        </circle>
+
+        <!-- Upper Platter (Active foreground disc) -->
+        <circle cx="50" cy="55" r="28" fill="url(#platterGrad)" stroke="#f59e0b" stroke-width="1.8" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));" />
+        <circle cx="50" cy="55" r="9" fill="#18181b" stroke="#fff" stroke-width="1.5" />
+        
+        <!-- High-frequency spindle HUD ring -->
+        <circle cx="50" cy="55" r="22" fill="none" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="40 20" opacity="0.75">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" transform-origin="50 55" />
+        </circle>
+        
+        <!-- Precision Laser Tracks seeking sectors -->
+        <circle cx="50" cy="55" r="15" fill="none" stroke="#fbbf24" stroke-width="0.5" stroke-dasharray="8 12" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="0.8s" repeatCount="indefinite" transform-origin="50 55" />
+        </circle>
+
+        <!-- Actuator Seeking Mechanical Arm Assembly -->
+        <g transform-origin="28 25">
+          <!-- Structural Arm Beam with cutouts -->
+          <path d="M 28,25 L 48,48" fill="none" stroke="#e4e4e7" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M 28,25 L 48,48" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" />
+          
+          <!-- Suspension Tip and read/write slider slider head -->
+          <line x1="48" y1="48" x2="45" y2="49" stroke="#fff" stroke-width="1.2" />
+          
+          <!-- Pulsing Laser Write Spot on platter contact -->
+          <circle cx="48" cy="48" r="1.8" fill="#fbbf24" style="filter: drop-shadow(0 0 3px #fbbf24);">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="0.2s" repeatCount="indefinite" />
+          </circle>
+          
+          <!-- Seek vibration animation sweeps -->
+          <animateTransform attributeName="transform" type="rotate" values="-8;10;1;-4;6;-8" dur="2s" repeatCount="indefinite" />
+        </g>
+        
+        <!-- Actuator Center Pivot bearing hub -->
+        <circle cx="28" cy="25" r="5" fill="#1f2937" stroke="#f59e0b" stroke-width="2.2" />
+        <circle cx="28" cy="25" r="1.5" fill="#fff" />
+
+        <!-- Mechanical branding label badges -->
+        <g transform="translate(50, 75)">
+          <rect x="-18" y="-6" width="36" height="11" rx="2" fill="#09070f" stroke="rgba(245,158,11,0.4)" stroke-width="0.8" />
+          <text x="0" y="2" font-family="monospace" font-size="4.2" font-weight="900" fill="#f59e0b" text-anchor="middle" letter-spacing="0.5">
+            7200 RPM
+          </text>
+        </g>
+
+        <!-- Staggered diagnostic LED telemetry panels -->
+        <!-- Power Link active LED (Green) -->
+        <circle cx="73" cy="18" r="1.5" fill="#10b981" style="filter: drop-shadow(0 0 2px #10b981);" />
+        <!-- Drive writing active LED (Blinking Amber) -->
+        <circle cx="73" cy="23" r="1.5" fill="#f59e0b" style="filter: drop-shadow(0 0 3px #f59e0b);">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="0.22s" repeatCount="indefinite" />
+        </circle>
       </g>
-      <circle cx="28" cy="25" r="4" fill="#111827" stroke="#d2891c" stroke-width="2" />
-      <circle cx="74" cy="18" r="2" fill="#2ecc71">
-        <animate attributeName="opacity" values="0.1;1;0.1" dur="0.5s" repeatCount="indefinite" />
-      </circle>
     </svg>`;
   }
 
   function getGeneralSsdIconSvg() {
-    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(255, 107, 129, 0.6));">
-      <rect x="18" y="15" width="64" height="70" rx="6" fill="#111827" stroke="#ff6b81" stroke-width="2" />
-      <rect x="28" y="25" width="44" height="50" rx="3" fill="none" stroke="rgba(255, 107, 129, 0.25)" stroke-width="1.5" stroke-dasharray="6 4" />
-      <rect x="36" y="36" width="28" height="28" rx="2" fill="#ff6b81" opacity="0.2">
-        <animate attributeName="opacity" values="0.15;0.6;0.15" dur="2s" repeatCount="indefinite" />
-      </rect>
-      <text x="50" y="53" font-family="'Outfit', sans-serif" font-size="7" font-weight="900" fill="#ff6b81" text-anchor="middle" letter-spacing="1">SSD</text>
-      <line x1="30" y1="72" x2="70" y2="72" stroke="#ff6b81" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 15">
-        <animate attributeName="stroke-dashoffset" values="20;0" dur="1s" repeatCount="indefinite" />
-      </line>
+    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 20px rgba(255, 107, 129, 0.75));">
+      <defs>
+        <radialGradient id="generalSsdAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff6b81" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Background Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#generalSsdAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- SSD Solid Enclosure -->
+      <g>
+        <rect x="18" y="15" width="64" height="70" rx="8" fill="#0f172a" stroke="#ff6b81" stroke-width="2.5" />
+        <rect x="28" y="25" width="44" height="50" rx="4" fill="none" stroke="rgba(255, 107, 129, 0.2)" stroke-width="1.5" stroke-dasharray="6 4" />
+        
+        <!-- Glowing NAND core visualizer -->
+        <rect x="36" y="36" width="28" height="28" rx="3" fill="#ff6b81" stroke="#ff6b81" stroke-width="1" opacity="0.2">
+          <animate attributeName="opacity" values="0.15;0.65;0.15" dur="1.8s" repeatCount="indefinite" />
+        </rect>
+        
+        <!-- Stylized "SSD" Text Badge -->
+        <text x="50" y="53" font-family="'Outfit', sans-serif" font-size="7.5" font-weight="900" fill="#ff6b81" text-anchor="middle" letter-spacing="1.2">SSD</text>
+        
+        <!-- Running bottom speed data streams -->
+        <line x1="30" y1="72" x2="70" y2="72" stroke="#ff6b81" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 15">
+          <animate attributeName="stroke-dashoffset" values="20;0" dur="0.9s" repeatCount="indefinite" />
+        </line>
+      </g>
     </svg>`;
   }
 
   function getCpuCoolerIconSvg() {
-    return `<svg width="120" height="120" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(37, 99, 235, 0.7));">
+    return `<svg width="120" height="120" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(37, 99, 235, 0.8));">
       <defs>
-        <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2563eb" />
-          <stop offset="100%" stop-color="#00d2ff" />
+        <!-- Background Ambient Glow -->
+        <radialGradient id="coolerAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#9333ea" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Aluminum Fin Stack Gradient -->
+        <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1e293b" />
+          <stop offset="25%" stop-color="#475569" />
+          <stop offset="50%" stop-color="#64748b" />
+          <stop offset="75%" stop-color="#475569" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </linearGradient>
+        <!-- ARGB Cyber Rainbow Glow -->
+        <linearGradient id="rgbFanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3b82f6" />
+          <stop offset="50%" stop-color="#8b5cf6" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+        <!-- Copper Heatpipes Gradient -->
+        <linearGradient id="copperGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#b45309" />
+          <stop offset="50%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#b45309" />
         </linearGradient>
       </defs>
-      <rect x="15" y="15" width="70" height="70" rx="8" fill="#111827" stroke="#2563eb" stroke-width="2" />
-      <circle cx="50" cy="50" r="24" fill="none" stroke="url(#waterGrad)" stroke-width="2" />
-      <circle cx="50" cy="50" r="20" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="12 6">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" transform-origin="50 50" />
+
+      <!-- Background Ambient Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#coolerAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
-      <g transform-origin="50 50">
-        <circle cx="50" cy="50" r="6" fill="#00d2ff" />
-        <path d="M 50 50 L 38 32 A 8 8 0 0 1 50 20 Z M 50 50 L 62 68 A 8 8 0 0 1 50 80 Z M 50 50 L 32 62 A 8 8 0 0 1 20 50 Z M 50 50 L 68 38 A 8 8 0 0 1 80 50 Z" fill="url(#waterGrad)" opacity="0.8" />
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
+
+      <!-- Rising Heat-Dissipation Airflow Waves -->
+      <g stroke="#3b82f6" fill="none" stroke-width="1.2" stroke-linecap="round" opacity="0.6">
+        <path d="M 30,16 Q 35,6 40,16 T 50,16" stroke-width="0.8">
+          <animate attributeName="d" values="M 30,16 Q 35,6 40,16 T 50,16; M 30,16 Q 35,16 40,16 T 50,16; M 30,16 Q 35,6 40,16 T 50,16" dur="2.5s" repeatCount="indefinite" />
+        </path>
+        <path d="M 60,16 Q 65,6 70,16 T 80,16" stroke-width="0.8">
+          <animate attributeName="d" values="M 60,16 Q 65,16 70,16 T 80,16; M 60,16 Q 65,6 70,16 T 80,16; M 60,16 Q 65,16 70,16 T 80,16" dur="2.5s" begin="0.5s" repeatCount="indefinite" />
+        </path>
       </g>
-      <circle cx="50" cy="50" r="31" fill="none" stroke="#00d2ff" stroke-width="0.75" stroke-dasharray="4 20" opacity="0.7">
-        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="3s" repeatCount="indefinite" transform-origin="50 50" />
-      </circle>
+
+      <!-- High-End Dual-Tower CPU Cooler -->
+      <g>
+        <!-- Heavy Copper Base Block -->
+        <rect x="36" y="82" width="28" height="6" rx="2" fill="url(#copperGrad)" stroke="#78350f" stroke-width="0.8" />
+
+        <!-- Sinuous Heatpipes rising from Base and passing through Heatsink -->
+        <path d="M 40,82 L 40,78 M 46,82 L 46,78 M 54,82 L 54,78 M 60,82 L 60,78" stroke="url(#copperGrad)" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Double-Tower Aluminium Heat Dissipation Fin Stacks -->
+        <!-- Left Tower Fins -->
+        <g>
+          <rect x="20" y="20" width="26" height="58" rx="2" fill="url(#finGrad)" stroke="#334155" stroke-width="0.8" />
+          <!-- Horizontal Fin Lines details -->
+          <line x1="22" y1="26" x2="44" y2="26" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="32" x2="44" y2="32" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="38" x2="44" y2="38" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="44" x2="44" y2="44" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="50" x2="44" y2="50" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="56" x2="44" y2="56" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="62" x2="44" y2="62" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="68" x2="44" y2="68" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="22" y1="74" x2="44" y2="74" stroke="#0f172a" stroke-width="0.6" />
+        </g>
+
+        <!-- Right Tower Fins -->
+        <g>
+          <rect x="54" y="20" width="26" height="58" rx="2" fill="url(#finGrad)" stroke="#334155" stroke-width="0.8" />
+          <!-- Horizontal Fin Lines details -->
+          <line x1="56" y1="26" x2="78" y2="26" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="32" x2="78" y2="32" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="38" x2="78" y2="38" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="44" x2="78" y2="44" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="50" x2="78" y2="50" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="56" x2="78" y2="56" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="62" x2="78" y2="62" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="68" x2="78" y2="68" stroke="#0f172a" stroke-width="0.6" />
+          <line x1="56" y1="74" x2="78" y2="74" stroke="#0f172a" stroke-width="0.6" />
+        </g>
+
+        <!-- Copper Heatpipe Top Nipple Tips extending out of the top plates -->
+        <circle cx="26" cy="18" r="1.8" fill="url(#copperGrad)" stroke="#78350f" stroke-width="0.5" />
+        <circle cx="38" cy="18" r="1.8" fill="url(#copperGrad)" stroke="#78350f" stroke-width="0.5" />
+        <circle cx="62" cy="18" r="1.8" fill="url(#copperGrad)" stroke="#78350f" stroke-width="0.5" />
+        <circle cx="74" cy="18" r="1.8" fill="url(#copperGrad)" stroke="#78350f" stroke-width="0.5" />
+
+        <!-- Middle Mounted Addressable ARGB Fan (Pulsing ARGB glowing frames) -->
+        <rect x="42" y="22" width="16" height="54" rx="3" fill="#0f172a" stroke="url(#rgbFanGrad)" stroke-width="1.8" style="filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.6));" />
+        
+        <!-- Active Spinning ARGB Front Fan Assembly -->
+        <g transform="translate(50, 49) scale(0.68)">
+          <!-- Fan Housing Outer Circle Glow -->
+          <circle cx="0" cy="0" r="32" fill="none" stroke="url(#rgbFanGrad)" stroke-width="2.5" style="filter: drop-shadow(0 0 8px #3b82f6);">
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+          
+          <!-- Inner Core Center cap -->
+          <circle cx="0" cy="0" r="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+          
+          <!-- Rotating Fan Blades Group -->
+          <g>
+            <path d="M 0 0 L -8 -26 A 10 10 0 0 1 8 -26 Z" fill="url(#rgbFanGrad)" opacity="0.85" />
+            <path d="M 0 0 L 8 26 A 10 10 0 0 1 -8 26 Z" fill="url(#rgbFanGrad)" opacity="0.85" />
+            <path d="M 0 0 L -26 8 A 10 10 0 0 1 -26 -8 Z" fill="url(#rgbFanGrad)" opacity="0.85" />
+            <path d="M 0 0 L 26 -8 A 10 10 0 0 1 26 8 Z" fill="url(#rgbFanGrad)" opacity="0.85" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.5s" repeatCount="indefinite" />
+          </g>
+        </g>
+      </g>
     </svg>`;
   }
 
   function getSpeakerIconSvg() {
-    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(163, 230, 53, 0.75));">
-      <rect x="22" y="10" width="56" height="80" rx="8" fill="#111827" stroke="#a3e635" stroke-width="2.5" />
-      <circle cx="50" cy="30" r="10" fill="#1e293b" stroke="#a3e635" stroke-width="1.5" />
-      <circle cx="50" cy="30" r="4" fill="#a3e635" />
-      <g transform-origin="50 64">
-        <circle cx="50" cy="64" r="20" fill="#1e293b" stroke="#a3e635" stroke-width="2" />
-        <circle cx="50" cy="64" r="14" fill="none" stroke="#a3e635" stroke-width="1.5" stroke-dasharray="6 4" />
-        <circle cx="50" cy="64" r="6" fill="#a3e635" />
-        <animateTransform attributeName="transform" type="scale" values="0.96;1.05;0.96" dur="0.6s" repeatCount="indefinite" />
+    return `<svg width="115" height="110" viewBox="0 0 110 100" style="filter: drop-shadow(0 0 25px rgba(163, 230, 53, 0.8));">
+      <defs>
+        <!-- Background glow aura -->
+        <radialGradient id="spkGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a3e635" stop-opacity="0.35" />
+          <stop offset="70%" stop-color="#10b981" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Cabinet casing texture gradient -->
+        <linearGradient id="cabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="50%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <!-- Neon green accent flow -->
+        <linearGradient id="neonGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#a3e635" />
+          <stop offset="100%" stop-color="#10b981" />
+        </linearGradient>
+        <!-- Silk dome tweeter metal gradient -->
+        <radialGradient id="tweeterGrad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="40%" stop-color="#a3e635" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </radialGradient>
+      </defs>
+
+      <!-- Background Ambient Glow -->
+      <circle cx="55" cy="50" r="45" fill="url(#spkGlow)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Blasting Curved Sound Waves (Left) -->
+      <g stroke="#a3e635" fill="none" stroke-width="1.5" stroke-linecap="round" opacity="0">
+        <path d="M 15 35 Q 5 50 15 65" />
+        <path d="M 8 25 Q -5 50 8 75" stroke-width="1" opacity="0.6" />
+        <animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="0s" repeatCount="indefinite" />
+        <animateTransform attributeName="transform" type="translate" values="0,0; -6,0; 0,0" dur="1.2s" begin="0s" repeatCount="indefinite" />
       </g>
-      <path d="M 12 35 Q 6 50 12 65 M 6 25 Q -4 50 6 75" fill="none" stroke="#a3e635" stroke-width="1.5" stroke-linecap="round" opacity="0">
-        <animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="0.0s" repeatCount="indefinite" />
-        <animate attributeName="transform" values="translate(0,0); translate(-5,0); translate(0,0)" dur="1.2s" begin="0.0s" repeatCount="indefinite" />
-      </path>
-      <path d="M 88 35 Q 94 50 88 65 M 94 25 Q 104 50 94 75" fill="none" stroke="#a3e635" stroke-width="1.5" stroke-linecap="round" opacity="0">
+
+      <!-- Blasting Curved Sound Waves (Right) -->
+      <g stroke="#a3e635" fill="none" stroke-width="1.5" stroke-linecap="round" opacity="0">
+        <path d="M 95 35 Q 105 50 95 65" />
+        <path d="M 102 25 Q 115 50 102 75" stroke-width="1" opacity="0.6" />
         <animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="0.2s" repeatCount="indefinite" />
-        <animate attributeName="transform" values="translate(0,0); translate(5,0); translate(0,0)" dur="1.2s" begin="0.2s" repeatCount="indefinite" />
-      </path>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 6,0; 0,0" dur="1.2s" begin="0.2s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Dual Bookshelf Gaming Speakers (Left & Right Stereos) -->
+      <!-- Left Speaker Cabinet (Slightly angled/backwards) -->
+      <g transform="translate(18, 12) scale(0.9)">
+        <!-- Cabinet Base Frame -->
+        <rect x="0" y="0" width="36" height="76" rx="6" fill="url(#cabGrad)" stroke="#a3e635" stroke-width="1.5" />
+        <!-- Tweeter Ring -->
+        <circle cx="18" cy="22" r="8" fill="#0f172a" stroke="rgba(163, 230, 53, 0.4)" stroke-width="1" />
+        <circle cx="18" cy="22" r="3.5" fill="url(#tweeterGrad)" />
+        <!-- Woofer Active Beat Cone -->
+        <g transform-origin="18 52">
+          <circle cx="18" cy="52" r="14" fill="#0f172a" stroke="url(#neonGreen)" stroke-width="1.5" />
+          <circle cx="18" cy="52" r="10" fill="none" stroke="#a3e635" stroke-width="0.8" stroke-dasharray="4 2" opacity="0.8" />
+          <circle cx="18" cy="52" r="4.5" fill="#a3e635" />
+          <animateTransform attributeName="transform" type="scale" values="0.96;1.05;0.96" dur="0.6s" begin="0.1s" repeatCount="indefinite" />
+        </g>
+        <!-- Bass port grill -->
+        <rect x="13" y="68" width="10" height="3" rx="1.5" fill="#020617" stroke="#a3e635" stroke-width="0.5" />
+      </g>
+
+      <!-- Right Speaker Cabinet (Main Foreground unit) -->
+      <g transform="translate(56, 8)">
+        <!-- Cabinet Base Frame with drop shadow -->
+        <rect x="0" y="0" width="38" height="80" rx="6" fill="url(#cabGrad)" stroke="#a3e635" stroke-width="2" style="filter: drop-shadow(0 0 10px rgba(163, 230, 53, 0.4));" />
+        <!-- Glowing vertical neon bezel stripe on both sides -->
+        <line x1="3" y1="8" x2="3" y2="72" stroke="url(#neonGreen)" stroke-width="0.8" opacity="0.7" />
+        <line x1="35" y1="8" x2="35" y2="72" stroke="url(#neonGreen)" stroke-width="0.8" opacity="0.7" />
+
+        <!-- Silk Dome Tweeter -->
+        <circle cx="19" cy="24" r="9" fill="#0f172a" stroke="url(#neonGreen)" stroke-width="1" />
+        <circle cx="19" cy="24" r="4" fill="url(#tweeterGrad)" style="filter: drop-shadow(0 0 4px #a3e635);" />
+
+        <!-- Active dynamic woofer thumping to sound beats -->
+        <g transform-origin="19 55">
+          <circle cx="19" cy="55" r="15" fill="#0f172a" stroke="url(#neonGreen)" stroke-width="1.8" />
+          <circle cx="19" cy="55" r="11" fill="none" stroke="#a3e635" stroke-width="1" stroke-dasharray="5 3" opacity="0.9" />
+          <circle cx="19" cy="55" r="5" fill="#fff" style="filter: drop-shadow(0 0 5px #a3e635);" />
+          <animateTransform attributeName="transform" type="scale" values="0.95;1.06;0.95" dur="0.6s" repeatCount="indefinite" />
+        </g>
+        <!-- Glowing LED status dot -->
+        <circle cx="19" cy="8" r="1" fill="#00f2fe">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" />
+        </circle>
+        <!-- Bass port tube -->
+        <circle cx="19" cy="72" r="3" fill="#020617" stroke="#a3e635" stroke-width="0.8" />
+      </g>
     </svg>`;
   }
 
   function getHeadsetIconSvg() {
-    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(244, 63, 94, 0.7));">
+    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(244, 63, 94, 0.85));">
       <defs>
-        <linearGradient id="headsetRGB" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f43f5e" />
-          <stop offset="100%" stop-color="#a855f7" />
+        <!-- Ambient Underglow -->
+        <radialGradient id="headsetAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#a855f7" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Anodized Metal and Carbon Gradients -->
+        <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1e293b" />
+          <stop offset="30%" stop-color="#475569" />
+          <stop offset="50%" stop-color="#64748b" />
+          <stop offset="70%" stop-color="#475569" />
+          <stop offset="100%" stop-color="#1e293b" />
         </linearGradient>
+        <linearGradient id="cyberRGB" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f43f5e" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#00f2fe" />
+        </linearGradient>
+        <radialGradient id="earcupGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="70%" stop-color="#0f172a" />
+          <stop offset="100%" stop-color="#020617" />
+        </radialGradient>
       </defs>
-      <path d="M 22 55 A 30 30 0 0 1 78 55" fill="none" stroke="url(#headsetRGB)" stroke-width="4.5" stroke-linecap="round" />
-      <path d="M 22 55 A 30 30 0 0 1 78 55" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 15" stroke-linecap="round">
-        <animate attributeName="stroke-dashoffset" values="40;0" dur="2.5s" repeatCount="indefinite" />
-      </path>
-      <g transform="translate(14, 45)">
-        <rect x="0" y="0" width="12" height="24" rx="6" fill="#111827" stroke="#f43f5e" stroke-width="2" />
-        <circle cx="6" cy="12" r="3" fill="#f43f5e">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" />
-        </circle>
-      </g>
-      <g transform="translate(74, 45)">
-        <rect x="0" y="0" width="12" height="24" rx="6" fill="#111827" stroke="#f43f5e" stroke-width="2" />
-        <circle cx="6" cy="12" r="3" fill="#f43f5e">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" />
-        </circle>
-      </g>
-      <path d="M 22 62 Q 22 78 38 78" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" />
-      <circle cx="38" cy="78" r="2.5" fill="#00f2fe">
-        <animate attributeName="opacity" values="0.2;1;0.2" dur="0.5s" repeatCount="indefinite" />
+
+      <!-- Background Ambient Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#headsetAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
+
+      <!-- Pulsing Digital Audio Waves radiating outwards from earpads -->
+      <circle cx="16" cy="55" r="8" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0">
+        <animate attributeName="r" values="8;26" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="84" cy="55" r="8" fill="none" stroke="#00f2fe" stroke-width="1" opacity="0">
+        <animate attributeName="r" values="8;26" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Rotating Futuristic Tech HUD circles behind the Headset -->
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#a855f7" stroke-width="0.6" stroke-dasharray="2 12" opacity="0.4">
+        <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="15s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#00f2fe" stroke-width="0.6" stroke-dasharray="10 6 2 4" opacity="0.3">
+        <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="10s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Headset Core Group with micro-vibration animations for music beat -->
+      <g>
+        <!-- High-fidelity Double-Arch Steel Suspension Headband -->
+        <path d="M 22 55 A 30 30 0 0 1 78 55" fill="none" stroke="url(#bandGrad)" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 24 53 A 28 28 0 0 1 76 53" fill="none" stroke="url(#cyberRGB)" stroke-width="1.2" opacity="0.8" />
+        
+        <!-- Premium Stitched Leather Pad Cushion below headband -->
+        <path d="M 27 54 A 25 25 0 0 1 73 54" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+        
+        <!-- Telescoping Steel Adjusters with graduation lines -->
+        <g>
+          <!-- Left Adjuster -->
+          <line x1="20" y1="52" x2="20" y2="60" stroke="#94a3b8" stroke-width="2.5" />
+          <line x1="18" y1="56" x2="22" y2="56" stroke="url(#cyberRGB)" stroke-width="0.8" />
+          <line x1="18" y1="58" x2="22" y2="58" stroke="url(#cyberRGB)" stroke-width="0.8" />
+          <!-- Right Adjuster -->
+          <line x1="80" y1="52" x2="80" y2="60" stroke="#94a3b8" stroke-width="2.5" />
+          <line x1="78" y1="56" x2="82" y2="56" stroke="url(#cyberRGB)" stroke-width="0.8" />
+          <line x1="78" y1="58" x2="82" y2="58" stroke="url(#cyberRGB)" stroke-width="0.8" />
+        </g>
+
+        <!-- Left Ear Cup Module -->
+        <g transform="translate(11, 44)">
+          <!-- Outer Octagonal Earcup Housing -->
+          <polygon points="0,8 4,0 12,0 16,8 16,22 12,30 4,30 0,22" fill="url(#earcupGrad)" stroke="url(#cyberRGB)" stroke-width="1.5" style="filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.4));" />
+          <!-- Deep Leather Cushion Earpad -->
+          <rect x="-3" y="2" width="6" height="26" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
+          <!-- Neon Glowing Halo Infinity Ring on Outer Plate -->
+          <circle cx="8" cy="15" r="5" fill="none" stroke="#f43f5e" stroke-width="1.2" style="filter: drop-shadow(0 0 5px #f43f5e);">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+          <!-- Center metal accent mesh -->
+          <circle cx="8" cy="15" r="2.5" fill="#334155" />
+        </g>
+
+        <!-- Right Ear Cup Module -->
+        <g transform="translate(73, 44)">
+          <!-- Outer Octagonal Earcup Housing -->
+          <polygon points="0,8 4,0 12,0 16,8 16,22 12,30 4,30 0,22" fill="url(#earcupGrad)" stroke="url(#cyberRGB)" stroke-width="1.5" style="filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.4));" />
+          <!-- Deep Leather Cushion Earpad -->
+          <rect x="13" y="2" width="6" height="26" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
+          <!-- Neon Glowing Halo Infinity Ring on Outer Plate -->
+          <circle cx="8" cy="15" r="5" fill="none" stroke="#00f2fe" stroke-width="1.2" style="filter: drop-shadow(0 0 5px #00f2fe);">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+          <!-- Center metal accent mesh -->
+          <circle cx="8" cy="15" r="2.5" fill="#334155" />
+        </g>
+
+        <!-- High-fidelity Microphone Arm & Capsule -->
+        <g>
+          <!-- Flexible Boom Arm Conduit -->
+          <path d="M 22 66 Q 23 83 40 83" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 22 66 Q 23 83 40 83" fill="none" stroke="#00f2fe" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" values="20;0" dur="1.2s" repeatCount="indefinite" />
+          </path>
+          <!-- Joint Cap Rivet -->
+          <circle cx="21" cy="65" r="2.5" fill="#475569" stroke="#94a3b8" stroke-width="0.8" />
+          <!-- Gaming Microphone Capsule Head with Windscreen -->
+          <rect x="38" y="79" width="10" height="8" rx="2" fill="#0f172a" stroke="url(#cyberRGB)" stroke-width="1.2" />
+          <rect x="40" y="81" width="6" height="4" rx="1" fill="#1e293b" />
+          <!-- Pulsing Audio Input Status LED -->
+          <circle cx="45" cy="83" r="1.2" fill="#00f2fe" style="filter: drop-shadow(0 0 4px #00f2fe);">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" repeatCount="indefinite" />
+          </circle>
+        </g>
+
+        <!-- Active Audio Equalizer Visualizer Bars Underneath the Headset -->
+        <g fill="url(#cyberRGB)" opacity="0.85">
+          <rect x="32" y="93" width="2" height="4" rx="1">
+            <animate attributeName="height" values="4;10;4" dur="0.8s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;87;93" dur="0.8s" repeatCount="indefinite" />
+          </rect>
+          <rect x="37" y="93" width="2" height="6" rx="1">
+            <animate attributeName="height" values="6;16;6" dur="0.6s" begin="0.2s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;83;93" dur="0.6s" begin="0.2s" repeatCount="indefinite" />
+          </rect>
+          <rect x="42" y="93" width="2" height="9" rx="1">
+            <animate attributeName="height" values="9;22;9" dur="0.7s" begin="0.1s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;80;93" dur="0.7s" begin="0.1s" repeatCount="indefinite" />
+          </rect>
+          <rect x="47" y="93" width="2" height="11" rx="1">
+            <animate attributeName="height" values="11;26;11" dur="0.5s" begin="0.3s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;78;93" dur="0.5s" begin="0.3s" repeatCount="indefinite" />
+          </rect>
+          <rect x="52" y="93" width="2" height="9" rx="1">
+            <animate attributeName="height" values="9;22;9" dur="0.7s" begin="0.4s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;80;93" dur="0.7s" begin="0.4s" repeatCount="indefinite" />
+          </rect>
+          <rect x="57" y="93" width="2" height="6" rx="1">
+            <animate attributeName="height" values="6;16;6" dur="0.6s" begin="0.1s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;83;93" dur="0.6s" begin="0.1s" repeatCount="indefinite" />
+          </rect>
+          <rect x="62" y="93" width="2" height="4" rx="1">
+            <animate attributeName="height" values="4;10;4" dur="0.8s" begin="0.5s" repeatCount="indefinite" />
+            <animate attributeName="y" values="93;87;93" dur="0.8s" begin="0.5s" repeatCount="indefinite" />
+          </rect>
+        </g>
+        
+        <!-- Micro-vibration heartbeat beat transform for active bass response -->
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-1.5; 0,0; 0,0.8; 0,0" dur="0.8s" repeatCount="indefinite" />
+      </g>
     </svg>`;
   }
 
   function getNetworkDeviceIconSvg() {
-    return `<svg width="120" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.7));">
-      <rect x="20" y="60" width="60" height="18" rx="4" fill="#111827" stroke="#00e5ff" stroke-width="2.5" />
-      <circle cx="30" cy="69" r="1.8" fill="#2ecc71"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.4s" repeatCount="indefinite" /></circle>
-      <circle cx="38" cy="69" r="1.8" fill="#2ecc71"><animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite" /></circle>
-      <circle cx="46" cy="69" r="1.8" fill="#00e5ff"><animate attributeName="opacity" values="0.1;1;0.1" dur="0.3s" repeatCount="indefinite" /></circle>
-      <circle cx="54" cy="69" r="1.8" fill="#00e5ff"><animate attributeName="opacity" values="1;0.1;1" dur="0.5s" repeatCount="indefinite" /></circle>
-      <line x1="28" y1="60" x2="20" y2="30" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" />
-      <line x1="72" y1="60" x2="80" y2="30" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" />
-      <line x1="50" y1="60" x2="50" y2="24" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" />
-      <g stroke="#00e5ff" fill="none" stroke-linecap="round" opacity="0.8">
-        <path d="M 44 16 A 8 8 0 0 1 56 16" stroke-width="1.5">
-          <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0s" repeatCount="indefinite" />
+    return `<svg width="125" height="115" viewBox="0 0 110 100" style="filter: drop-shadow(0 0 25px rgba(6, 182, 212, 0.85));">
+      <defs>
+        <!-- Cool Cyan & Blue Aura -->
+        <radialGradient id="netAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Stealth Anodized Casing -->
+        <linearGradient id="stealthBody" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#475569" />
+          <stop offset="50%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#090d16" />
+        </linearGradient>
+        <!-- Neon Fiber-optic Blue -->
+        <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00f2fe" />
+          <stop offset="100%" stop-color="#4facfe" />
+        </linearGradient>
+      </defs>
+
+      <!-- Background Ambient Glow -->
+      <circle cx="55" cy="50" r="45" fill="url(#netAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Dynamic Expanding Wireless WiFi 7 Signal Wave Ripples (Tri-Band Staggered) -->
+      <g stroke="#00f2fe" fill="none" stroke-linecap="round" opacity="0.8">
+        <!-- 2.4GHz Wave -->
+        <path d="M 44,18 A 12,12 0 0,1 66,18" stroke-width="1.5" style="filter: drop-shadow(0 0 4px #00f2fe);">
+          <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0s" repeatCount="indefinite" />
+          <animate attributeName="d" values="M 46,18 A 10,10 0 0,1 64,18; M 40,14 A 16,16 0 0,1 70,14; M 46,18 A 10,10 0 0,1 64,18" dur="1.8s" repeatCount="indefinite" />
         </path>
-        <path d="M 39 12 A 15 15 0 0 1 61 12" stroke-width="1.5">
-          <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.3s" repeatCount="indefinite" />
+        <!-- 5GHz Wave -->
+        <path d="M 37,12 A 20,20 0 0,1 73,12" stroke-width="1.8" style="filter: drop-shadow(0 0 5px #00f2fe);">
+          <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.4s" repeatCount="indefinite" />
+          <animate attributeName="d" values="M 39,12 A 18,18 0 0,1 71,12; M 31,6 A 26,26 0 0,1 79,6; M 39,12 A 18,18 0 0,1 71,12" dur="1.8s" begin="0.4s" repeatCount="indefinite" />
         </path>
-        <path d="M 34 8 A 22 22 0 0 1 66 8" stroke-width="1.5">
-          <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.6s" repeatCount="indefinite" />
+        <!-- 6GHz Wave -->
+        <path d="M 30,6 A 28,28 0 0,1 80,6" stroke-width="2" style="filter: drop-shadow(0 0 6px #4facfe);" opacity="0.6">
+          <animate attributeName="opacity" values="0;0.7;0" dur="1.8s" begin="0.8s" repeatCount="indefinite" />
         </path>
+      </g>
+
+      <!-- Premium Geometric Router Hardware Base & Antennas -->
+      <g>
+        <!-- Tri-Band High-Gain Tactical Antennas (Angled Cybernetic Masts) -->
+        <!-- Center Primary Antenna -->
+        <line x1="55" y1="58" x2="55" y2="22" stroke="url(#stealthBody)" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="55" y1="56" x2="55" y2="24" stroke="#00f2fe" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1.5s" repeatCount="indefinite" />
+        </line>
+        
+        <!-- Left Wing Primary Antenna (Angled outward) -->
+        <line x1="28" y1="62" x2="16" y2="28" stroke="url(#stealthBody)" stroke-width="4" stroke-linecap="round" />
+        <line x1="28" y1="60" x2="17" y2="30" stroke="#00f2fe" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+
+        <!-- Left Secondary Antenna (Sharply angled) -->
+        <line x1="18" y1="68" x2="4" y2="44" stroke="url(#stealthBody)" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="18" y1="66" x2="5" y2="46" stroke="#4facfe" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+
+        <!-- Right Wing Primary Antenna (Angled outward) -->
+        <line x1="82" y1="62" x2="94" y2="28" stroke="url(#stealthBody)" stroke-width="4" stroke-linecap="round" />
+        <line x1="82" y1="60" x2="93" y2="30" stroke="#00f2fe" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+
+        <!-- Right Secondary Antenna (Sharply angled) -->
+        <line x1="92" y1="68" x2="106" y2="44" stroke="url(#stealthBody)" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="92" y1="66" x2="105" y2="46" stroke="#4facfe" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+
+        <!-- Router Body: Multi-faceted Stealth Geometric Chassis -->
+        <!-- Front Underlayer Shadow -->
+        <polygon points="16,84 94,84 86,58 24,58" fill="#020617" />
+        <!-- Main Chassis Shield -->
+        <polygon points="18,80 92,80 84,58 26,58" fill="url(#stealthBody)" stroke="#1e293b" stroke-width="1.8" />
+        
+        <!-- High-Tech Central glowing Chevron Accent Line -->
+        <polygon points="50,58 60,58 55,68" fill="url(#neonCyan)" style="filter: drop-shadow(0 0 5px #00f2fe);" />
+        
+        <!-- micro ventilation grids detailing on side panels -->
+        <line x1="28" y1="64" x2="38" y2="64" stroke="#1e293b" stroke-width="1.2" />
+        <line x1="29" y1="68" x2="36" y2="68" stroke="#1e293b" stroke-width="1.2" />
+        <line x1="72" y1="64" x2="82" y2="64" stroke="#1e293b" stroke-width="1.2" />
+        <line x1="74" y1="68" x2="81" y2="68" stroke="#1e293b" stroke-width="1.2" />
+
+        <!-- Front Active Status LED Dashboard Indicator Bar -->
+        <g transform="translate(33, 74)">
+          <!-- Indicator 1 (Active Internet - Green) -->
+          <circle cx="6" cy="0" r="1.5" fill="#10b981" style="filter: drop-shadow(0 0 3px #10b981);">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="0.9s" repeatCount="indefinite" />
+          </circle>
+          <!-- Indicator 2 (2.4G Channel - Blue) -->
+          <circle cx="16" cy="0" r="1.5" fill="#00f2fe">
+            <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.2s" repeatCount="indefinite" />
+          </circle>
+          <!-- Indicator 3 (5G Channel - Blue) -->
+          <circle cx="26" cy="0" r="1.5" fill="#00f2fe">
+            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="1.2s" repeatCount="indefinite" />
+          </circle>
+          <!-- Indicator 4 (6G Channel - Purple) -->
+          <circle cx="36" cy="0" r="1.5" fill="#a855f7">
+            <animate attributeName="opacity" values="0.1;0.9;0.1" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+          <!-- Indicator 5 (WPS Activity - Orange) -->
+          <circle cx="46" cy="0" r="1.2" fill="#f59e0b">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="0.6s" repeatCount="indefinite" />
+          </circle>
+        </g>
       </g>
     </svg>`;
   }
 
   function getThermalPasteIconSvg() {
-    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(165, 243, 252, 0.7));">
+    return `<svg width="115" height="115" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(34, 211, 238, 0.85));">
       <defs>
-        <linearGradient id="syringeBody" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#e2e8f0" />
-          <stop offset="100%" stop-color="#94a3b8" />
+        <!-- Cool Ice Cyan Glow -->
+        <radialGradient id="pasteAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#06b6d4" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Metallic Chrome Plunger Plunger -->
+        <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#cbd5e1" />
+          <stop offset="40%" stop-color="#f8fafc" />
+          <stop offset="70%" stop-color="#64748b" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </linearGradient>
+        <!-- Shiny Silver Liquid Compound -->
+        <linearGradient id="pasteComp" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#67e8f9" />
+          <stop offset="50%" stop-color="#e0f7fa" />
+          <stop offset="100%" stop-color="#0891b2" />
+        </linearGradient>
+        <!-- CPU IHS Copper/Gold accents -->
+        <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#b45309" />
         </linearGradient>
       </defs>
-      <rect x="30" y="70" width="40" height="12" rx="2" fill="#1e293b" stroke="#a5f3fc" stroke-width="1.5" />
-      <rect x="38" y="74" width="24" height="4" fill="#a5f3fc" opacity="0.3" />
-      <g transform="rotate(-35, 45, 40)">
-        <rect x="42" y="10" width="16" height="42" rx="2" fill="url(#syringeBody)" stroke="#a5f3fc" stroke-width="1.5" />
-        <rect x="47" y="-2" width="6" height="12" fill="#64748b" />
-        <rect x="43" y="-6" width="14" height="4" rx="1" fill="#475569" />
-        <line x1="42" y1="20" x2="48" y2="20" stroke="#475569" stroke-width="1" />
-        <line x1="42" y1="28" x2="48" y2="28" stroke="#475569" stroke-width="1" />
-        <line x1="42" y1="36" x2="48" y2="36" stroke="#475569" stroke-width="1" />
-        <line x1="42" y1="44" x2="48" y2="44" stroke="#475569" stroke-width="1" />
-        <rect x="44" y="24" width="12" height="26" fill="#cbd5e1" opacity="0.8">
+
+      <!-- Ambient Glow Background -->
+      <circle cx="50" cy="50" r="45" fill="url(#pasteAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Isometric CPU IHS Socket in the background -->
+      <g transform="translate(18, 55)">
+        <!-- CPU Outer Mounting Bracket -->
+        <rect x="0" y="10" width="64" height="20" rx="3" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+        <!-- CPU Copper/Gold Triangle Indicator -->
+        <polygon points="4,12 8,12 6,15" fill="url(#goldAcc)" />
+        
+        <!-- CPU Integrated Heat Spreader (IHS) Silver Cover Plate -->
+        <rect x="12" y="5" width="40" height="15" rx="2" fill="url(#chromeGrad)" stroke="#64748b" stroke-width="1" />
+        <line x1="18" y1="12" x2="46" y2="12" stroke="rgba(34, 211, 238, 0.4)" stroke-width="0.8" stroke-dasharray="2 4" />
+        
+        <!-- Droplet of glowing high-performance liquid metal compound already applied -->
+        <circle cx="32" cy="5" r="4" fill="url(#pasteComp)" stroke="#22d3ee" stroke-width="0.8" style="filter: drop-shadow(0 0 5px #22d3ee);">
+          <animate attributeName="r" values="3.5;4.8;3.5" dur="1.6s" repeatCount="indefinite" />
+        </circle>
+        <!-- Radiating heat dissipation telemetry circles -->
+        <ellipse cx="32" cy="5" rx="8" ry="2.5" fill="none" stroke="#22d3ee" stroke-width="0.6" opacity="0">
+          <animate attributeName="rx" values="8;24" dur="2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite" />
+        </ellipse>
+      </g>
+
+      <!-- Angled Pro-Grade Syringe Applier (Applied at 38 degrees) -->
+      <g transform="rotate(-38, 48, 38)">
+        <!-- Plunger shaft & Finger Handles -->
+        <!-- Top Finger Ring Bar -->
+        <rect x="42" y="-10" width="16" height="4" rx="1.5" fill="url(#chromeGrad)" stroke="#334155" stroke-width="0.8" />
+        <!-- Plunger Stem Shaft -->
+        <rect x="48" y="-6" width="4" height="24" fill="url(#chromeGrad)" />
+        
+        <!-- Syringe Main Body (Thick Glass Cylinder) -->
+        <rect x="41" y="14" width="18" height="40" rx="3" fill="rgba(30, 41, 59, 0.75)" stroke="#22d3ee" stroke-width="1.8" />
+        
+        <!-- Volumetric Ruler Graduation Ticks on glass barrel -->
+        <line x1="43" y1="20" x2="48" y2="20" stroke="#0891b2" stroke-width="0.8" />
+        <line x1="43" y1="26" x2="46" y2="26" stroke="#0891b2" stroke-width="0.8" />
+        <line x1="43" y1="32" x2="48" y2="32" stroke="#0891b2" stroke-width="0.8" />
+        <line x1="43" y1="38" x2="46" y2="38" stroke="#0891b2" stroke-width="0.8" />
+        <line x1="43" y1="44" x2="48" y2="44" stroke="#0891b2" stroke-width="0.8" />
+        
+        <!-- Internal Plunger Rubber Seal Head (Moving dynamically) -->
+        <rect x="43" y="18" width="14" height="6" rx="1" fill="#475569" stroke="#1e293b" stroke-width="0.5">
+          <animate attributeName="y" values="18;26;18" dur="3s" repeatCount="indefinite" />
+        </rect>
+        
+        <!-- High-Performance Thermal Paste Gel inside Syringe (Volume shifts) -->
+        <rect x="43" y="24" width="14" height="26" fill="url(#pasteComp)" opacity="0.9">
           <animate attributeName="height" values="26;18;26" dur="3s" repeatCount="indefinite" />
           <animate attributeName="y" values="24;32;24" dur="3s" repeatCount="indefinite" />
         </rect>
-        <path d="M 47 52 L 53 52 L 50 62 Z" fill="#94a3b8" stroke="#a5f3fc" stroke-width="1" />
+        
+        <!-- Precision Application Needle Tip -->
+        <path d="M 47 54 L 53 54 L 51 64 L 49 64 Z" fill="url(#chromeGrad)" stroke="#334155" stroke-width="0.8" />
+        
+        <!-- Oozing Liquid Metal teardrop at the tip -->
+        <circle cx="50" cy="65" r="2" fill="#fff" style="filter: drop-shadow(0 0 3px #22d3ee);">
+          <animate attributeName="r" values="1.5;3;1.5" dur="1.5s" repeatCount="indefinite" />
+        </circle>
       </g>
-      <circle cx="50" cy="63" r="3.5" fill="#a5f3fc" style="filter: drop-shadow(0 0 4px #a5f3fc);">
-        <animate attributeName="cy" values="60;67;60" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="r" values="3.5;4.5;3.5" dur="2s" repeatCount="indefinite" />
-      </circle>
     </svg>`;
   }
 
   function getCableAdapterIconSvg() {
-    return `<svg width="110" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(255, 170, 68, 0.7));">
+    return `<svg width="125" height="110" viewBox="0 0 110 100" style="filter: drop-shadow(0 0 25px rgba(249, 115, 22, 0.85));">
       <defs>
-        <linearGradient id="plugGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffaa44" />
-          <stop offset="100%" stop-color="#ff7a00" />
+        <!-- Warm Orange Ambient Glow -->
+        <radialGradient id="cableAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Gold plating pin gradient -->
+        <linearGradient id="goldPlating" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbbf24" />
+          <stop offset="50%" stop-color="#fef08a" />
+          <stop offset="100%" stop-color="#d97706" />
+        </linearGradient>
+        <!-- CNC Anodized Gunmetal Casing -->
+        <linearGradient id="metalCasing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#475569" />
+          <stop offset="50%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <!-- Neon Fire data stream -->
+        <linearGradient id="fireStream" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ef4444" />
+          <stop offset="50%" stop-color="#f97316" />
+          <stop offset="100%" stop-color="#eab308" />
         </linearGradient>
       </defs>
-      <g transform="translate(10, 36)">
-        <rect x="0" y="6" width="22" height="16" rx="3" fill="#111827" stroke="url(#plugGrad)" stroke-width="2" />
-        <rect x="22" y="9" width="6" height="3" fill="#e2e8f0" />
-        <rect x="22" y="16" width="6" height="3" fill="#e2e8f0" />
-        <path d="M 0 14 Q -10 14 -12 28" fill="none" stroke="#ffaa44" stroke-width="3" />
-      </g>
-      <g transform="translate(68, 36)">
-        <rect x="0" y="6" width="22" height="16" rx="3" fill="#111827" stroke="url(#plugGrad)" stroke-width="2" />
-        <path d="M 22 14 Q 32 14 34 -2" fill="none" stroke="#ffaa44" stroke-width="3" />
-      </g>
-      <path d="M 38 44 Q 50 32 50 44 T 62 44" fill="none" stroke="#ffaa44" stroke-width="2.5" stroke-linecap="round">
-        <animate attributeName="stroke-dasharray" values="5,15;15,5;5,15" dur="0.8s" repeatCount="indefinite" />
-      </path>
-      <circle cx="50" cy="44" r="2.5" fill="#fff" style="filter: drop-shadow(0 0 6px #ffaa44);">
-        <animate attributeName="opacity" values="0.2;1;0.2" dur="0.4s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="scale" values="0.8;1.3;0.8" dur="0.4s" repeatCount="indefinite" transform-origin="50 44" />
+
+      <!-- Ambient Glow Background -->
+      <circle cx="55" cy="50" r="45" fill="url(#cableAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
+
+      <!-- Digital Tech Interface Rings in background -->
+      <circle cx="55" cy="50" r="40" fill="none" stroke="#f97316" stroke-width="0.6" stroke-dasharray="2 12" opacity="0.35">
+        <animateTransform attributeName="transform" type="rotate" from="0 55 50" to="360 55 50" dur="15s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Braided Cable Path with Neon flow -->
+      <!-- High-thickness carbon sleeved braided cable bridging USB-C to adapter block -->
+      <path d="M 28 62 C 38 78 72 78 82 62" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+      <path d="M 28 62 C 38 78 72 78 82 62" fill="none" stroke="#475569" stroke-width="5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.8" />
+      
+      <!-- Inside-cable active data flow signal line -->
+      <path d="M 28 62 C 38 78 72 78 82 62" fill="none" stroke="url(#fireStream)" stroke-width="1.8" stroke-dasharray="4 12" stroke-linecap="round">
+        <animate attributeName="stroke-dashoffset" values="24;0" dur="1.2s" repeatCount="indefinite" />
+      </path>
+
+      <!-- Left Side: USB-C Male Connector Head -->
+      <g transform="translate(11, 40) rotate(-22 10 10)">
+        <!-- Rubber strain relief boot -->
+        <rect x="14" y="6" width="6" height="8" fill="#334155" rx="1.5" />
+        <rect x="18" y="7" width="4" height="6" fill="#1e293b" rx="1" />
+        
+        <!-- CNC Gunmetal Outer Shell -->
+        <rect x="0" y="3" width="15" height="14" rx="2" fill="url(#metalCasing)" stroke="#f97316" stroke-width="1" />
+        <line x1="4" y1="10" x2="11" y2="10" stroke="#f97316" stroke-width="0.8" opacity="0.7" />
+
+        <!-- High-precision USB-C plug barrel -->
+        <rect x="-8" y="5" width="8" height="10" rx="1.8" fill="#94a3b8" stroke="#475569" stroke-width="0.5" />
+        <!-- Gold plated pins inside -->
+        <rect x="-7" y="6.8" width="2" height="1" rx="0.3" fill="url(#goldPlating)" />
+        <rect x="-7" y="9.2" width="2" height="1" rx="0.3" fill="url(#goldPlating)" />
+        <rect x="-7" y="11.6" width="2" height="1" rx="0.3" fill="url(#goldPlating)" />
+      </g>
+
+      <!-- Right Side: DisplayPort/HDMI Female Hub Adapter Block -->
+      <g transform="translate(76, 38) rotate(15 10 10)">
+        <!-- Rubber strain relief boot -->
+        <rect x="-6" y="7" width="7" height="10" rx="1.5" fill="#334155" />
+        <!-- Premium Aluminum Casing Hub -->
+        <rect x="0" y="2" width="24" height="20" rx="4" fill="url(#metalCasing)" stroke="#f59e0b" stroke-width="1.5" style="filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4));" />
+        <!-- Inner female connection port opening -->
+        <rect x="16" y="6" width="8" height="12" rx="1.5" fill="#020617" stroke="#475569" stroke-width="0.8" />
+        <line x1="20" y1="9" x2="20" y2="15" stroke="url(#goldPlating)" stroke-width="0.8" />
+
+        <!-- Smart telemetry active connection LED -->
+        <circle cx="8" cy="7" r="1.2" fill="#10b981" style="filter: drop-shadow(0 0 3px #10b981);">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      <!-- Interactive glowing connection telemetry lines crossing the center bridge -->
+      <g stroke="url(#fireStream)" stroke-width="0.8" fill="none" opacity="0.6">
+        <path d="M 45 42 Q 55 32 65 42" stroke-dasharray="2 6">
+          <animate attributeName="stroke-dashoffset" values="16;0" dur="0.8s" repeatCount="indefinite" />
+        </path>
+      </g>
     </svg>`;
   }
 
   function getCpuIconSvg() {
-    return `<svg width="120" height="120" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.6));">
+    return `<svg width="120" height="120" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(6, 182, 212, 0.85));">
       <defs>
-        <linearGradient id="cpuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <!-- Deep Cyan Tech Ambient Aura -->
+        <radialGradient id="cpuAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Silicon Processor Die Gradient -->
+        <linearGradient id="dieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#00f2fe" />
-          <stop offset="100%" stop-color="#4facfe" />
+          <stop offset="50%" stop-color="#8b5cf6" />
+          <stop offset="100%" stop-color="#ec4899" />
         </linearGradient>
-        <filter id="cpuGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="3" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <!-- Anodized Nickel Metal IHS -->
+        <linearGradient id="ihsMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#64748b" />
+          <stop offset="30%" stop-color="#e2e8f0" />
+          <stop offset="50%" stop-color="#cbd5e1" />
+          <stop offset="85%" stop-color="#475569" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </linearGradient>
+        <!-- Gold contact pads -->
+        <linearGradient id="goldCap" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbbf24" />
+          <stop offset="50%" stop-color="#fef08a" />
+          <stop offset="100%" stop-color="#d97706" />
+        </linearGradient>
       </defs>
-      <g stroke="#4facfe" stroke-width="1.5" opacity="0.8">
-        <path d="M20,10 V15 M30,10 V15 M40,10 V15 M50,10 V15 M60,10 V15 M70,10 V15 M80,10 V15" />
-        <path d="M20,85 V90 M30,85 V90 M40,85 V90 M50,85 V90 M60,85 V90 M70,85 V90 M80,85 V90" />
-        <path d="M10,20 H15 M10,30 H15 M10,40 H15 M10,50 H15 M10,60 H15 M10,70 H15 M10,80 H15" />
-        <path d="M85,20 H90 M85,30 H90 M85,40 H90 M85,50 H90 M85,60 H90 M85,70 H90 M85,80 H90" />
-      </g>
-      <rect x="15" y="15" width="70" height="70" rx="8" fill="#111827" stroke="url(#cpuGrad)" stroke-width="2.5" />
-      <circle cx="50" cy="50" r="28" fill="none" stroke="#00f2fe" stroke-width="1" stroke-dasharray="6 4" opacity="0.4">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite" transform-origin="50 50" />
-      </circle>
-      <rect x="28" y="28" width="44" height="44" rx="4" fill="#1e293b" stroke="#00f2fe" stroke-width="2" />
-      <rect x="36" y="36" width="28" height="28" rx="2" fill="url(#cpuGrad)" filter="url(#cpuGlow)">
+
+      <!-- Background Ambient Aura -->
+      <circle cx="50" cy="50" r="45" fill="url(#cpuAura)">
         <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
-      </rect>
-      <circle cx="50" cy="50" r="3" fill="#fff" />
+      </circle>
+
+      <!-- Holographic HUD Telemetry Grid -->
+      <g stroke="#00f2fe" fill="none" opacity="0.4">
+        <!-- Outer Rotating HUD Circle -->
+        <circle cx="50" cy="50" r="42" stroke-width="0.8" stroke-dasharray="6 14 3 6">
+          <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="12s" repeatCount="indefinite" />
+        </circle>
+        <!-- Inner HUD Circle -->
+        <circle cx="50" cy="50" r="37.5" stroke-width="0.6" stroke-dasharray="2 10">
+          <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="8s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      <!-- Gold Plated PCB Substrate Connector Pins around the edge -->
+      <g stroke="url(#goldCap)" stroke-width="1.8" opacity="0.9">
+        <!-- Top and Bottom Pin Rows -->
+        <path d="M18,9 V12 M26,9 V12 M34,9 V12 M42,9 V12 M50,9 V12 M58,9 V12 M66,9 V12 M74,9 V12 M82,9 V12" />
+        <path d="M18,88 V91 M26,88 V91 M34,88 V91 M42,88 V91 M50,88 V91 M58,88 V91 M66,88 V91 M74,88 V91 M82,88 V91" />
+        <!-- Left and Right Pin Rows -->
+        <path d="M9,18 H12 M9,26 H12 M9,34 H12 M9,42 H12 M9,50 H12 M9,58 H12 M9,66 H12 M9,74 H12 M9,82 H12" />
+        <path d="M88,18 H91 M88,26 H91 M88,34 H91 M88,42 H91 M88,50 H91 M88,58 H91 M88,66 H91 M88,74 H91 M88,82 H91" />
+      </g>
+
+      <!-- Main Silicon CPU substrate and IHS Cover -->
+      <g transform-origin="50 50">
+        <!-- Heavy Green/Slate Fibrous PCB Board -->
+        <rect x="13" y="13" width="74" height="74" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="2.5" />
+        
+        <!-- Gold Micro Capacitors soldered directly on the substrate corners -->
+        <rect x="18" y="18" width="4" height="3" rx="0.5" fill="url(#goldCap)" />
+        <rect x="18" y="79" width="4" height="3" rx="0.5" fill="url(#goldCap)" />
+        <rect x="78" y="18" width="4" height="3" rx="0.5" fill="url(#goldCap)" />
+        <rect x="78" y="79" width="4" height="3" rx="0.5" fill="url(#goldCap)" />
+
+        <!-- Anodized Nickel Metal Integrated Heat Spreader (IHS) Cover -->
+        <polygon points="24,24 76,24 81,30 81,70 76,76 24,76 19,70 19,30" fill="url(#ihsMetal)" stroke="#475569" stroke-width="1.2" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));" />
+
+        <!-- Laser-Etched Technical Channels on the IHS plate -->
+        <rect x="28" y="28" width="44" height="44" rx="2" fill="none" stroke="#64748b" stroke-width="0.8" opacity="0.6" />
+        <line x1="24" y1="50" x2="32" y2="50" stroke="#64748b" stroke-width="0.8" opacity="0.5" />
+        <line x1="68" y1="50" x2="76" y2="50" stroke="#64748b" stroke-width="0.8" opacity="0.5" />
+
+        <!-- Central High-Tech Silicon Die Processor Core (Exposed glowing die) -->
+        <rect x="35" y="35" width="30" height="30" rx="3" fill="#020617" stroke="url(#dieGrad)" stroke-width="1.8" />
+        
+        <!-- Micro Processing Matrix Grid dots inside the die -->
+        <g opacity="0.85">
+          <rect x="40" y="40" width="20" height="20" rx="1.5" fill="url(#dieGrad)">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+          </rect>
+          <!-- Rotating fiber optic indicator lines -->
+          <circle cx="50" cy="50" r="6" fill="none" stroke="#fff" stroke-dasharray="2 4" stroke-width="1">
+            <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="50" cy="50" r="2.5" fill="#fff" />
+        </g>
+        
+        <!-- Subtle pulsing breath scale transform -->
+        <animateTransform attributeName="transform" type="scale" values="0.97;1.015;0.97" dur="2.2s" repeatCount="indefinite" />
+      </g>
     </svg>`;
   }
 
   function getGpuIconSvg() {
-    return `<svg width="140" height="90" viewBox="0 0 140 90" style="filter: drop-shadow(0 0 15px rgba(46, 204, 113, 0.5));">
+    return `<svg width="140" height="90" viewBox="0 0 140 90" style="filter: drop-shadow(0 0 25px rgba(34, 197, 94, 0.85));">
       <defs>
-        <linearGradient id="gpuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#2ecc71" />
-          <stop offset="100%" stop-color="#1abc9c" />
+        <!-- Intense Neon Green Tech Aura -->
+        <radialGradient id="gpuAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.38" />
+          <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Anodized Stealth Gunmetal Shroud -->
+        <linearGradient id="shroudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e293b" />
+          <stop offset="40%" stop-color="#0f172a" />
+          <stop offset="100%" stop-color="#020617" />
         </linearGradient>
-        <linearGradient id="rgbBar" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#ff007f">
-            <animate attributeName="stop-color" values="#ff007f;#00f2fe;#2ecc71;#ff007f" dur="4s" repeatCount="indefinite" />
+        <!-- Brushed Aluminium Metal Bracket -->
+        <linearGradient id="bracketMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#94a3b8" />
+          <stop offset="50%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+        <!-- Fluid RGB LED Lightbar Sweep -->
+        <linearGradient id="gpuArgb" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22c55e">
+            <animate attributeName="stop-color" values="#22c55e;#06b6d4;#d946ef;#22c55e" dur="4s" repeatCount="indefinite" />
           </stop>
-          <stop offset="50%" stop-color="#00f2fe">
-            <animate attributeName="stop-color" values="#00f2fe;#2ecc71;#ff007f;#00f2fe" dur="4s" repeatCount="indefinite" />
+          <stop offset="50%" stop-color="#06b6d4">
+            <animate attributeName="stop-color" values="#06b6d4;#d946ef;#22c55e;#06b6d4" dur="4s" repeatCount="indefinite" />
           </stop>
-          <stop offset="100%" stop-color="#2ecc71">
-            <animate attributeName="stop-color" values="#2ecc71;#ff007f;#00f2fe;#2ecc71" dur="4s" repeatCount="indefinite" />
+          <stop offset="100%" stop-color="#d946ef">
+            <animate attributeName="stop-color" values="#d946ef;#22c55e;#06b6d4;#d946ef" dur="4s" repeatCount="indefinite" />
           </stop>
+        </linearGradient>
+        <!-- Fan blade gradient -->
+        <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#475569" opacity="0.9" />
+          <stop offset="100%" stop-color="#0f172a" opacity="0.95" />
         </linearGradient>
       </defs>
-      <rect x="10" y="20" width="120" height="52" rx="6" fill="#0f172a" stroke="url(#gpuGrad)" stroke-width="2" />
-      <rect x="25" y="72" width="70" height="4" fill="#f1c40f" stroke="#f39c12" stroke-width="0.5" />
-      <line x1="10" y1="28" x2="10" y2="64" stroke="#7f8c8d" stroke-width="3" />
-      <g transform="translate(42, 46)">
-        <circle cx="0" cy="0" r="20" fill="none" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.6">
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="4s" repeatCount="indefinite" />
-        </circle>
-        <circle cx="0" cy="0" r="6" fill="#1e293b" stroke="#2ecc71" stroke-width="1.5" />
-        <g transform-origin="0 0">
-          <path d="M-2,-16 L2,-16 L4,0 L-4,0 Z M-16,-2 L-16,2 L0,4 L0,-4 Z M2,16 L-2,16 L-4,0 L4,0 Z M16,2 L16,-2 L0,-4 L0,4 Z" fill="#2ecc71" opacity="0.8" />
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
-        </g>
+
+      <!-- Background Ambient Workstation Glow -->
+      <circle cx="70" cy="45" r="45" fill="url(#gpuAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Sci-Fi HUD Framing telemetry paths -->
+      <path d="M 6,15 L 2,15 L 2,75 L 6,75" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.35" />
+      <path d="M 134,15 L 138,15 L 138,75 L 134,75" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.35" />
+
+      <!-- Active data rendering pulse waves behind card -->
+      <g stroke="#22c55e" stroke-width="0.8" fill="none" opacity="0.3">
+        <path d="M 12,20 Q 30,12 60,20 T 128,20">
+          <animate attributeName="stroke-dashoffset" values="30;0" dur="1.5s" repeatCount="indefinite" />
+        </path>
       </g>
-      <g transform="translate(98, 46)">
-        <circle cx="0" cy="0" r="20" fill="none" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.6">
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="4s" repeatCount="indefinite" />
-        </circle>
-        <circle cx="0" cy="0" r="6" fill="#1e293b" stroke="#2ecc71" stroke-width="1.5" />
-        <g transform-origin="0 0">
-          <path d="M-2,-16 L2,-16 L4,0 L-4,0 Z M-16,-2 L-16,2 L0,4 L0,-4 Z M2,16 L-2,16 L-4,0 L4,0 Z M16,2 L16,-2 L0,-4 L0,4 Z" fill="#2ecc71" opacity="0.8" />
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
+
+      <!-- Main Graphics Card Body -->
+      <g>
+        <!-- Golden PCIe Express 5.0 Fingers -->
+        <rect x="26" y="73" width="88" height="4.5" fill="#eab308" stroke="#ca8a04" stroke-width="0.6" stroke-dasharray="1.2 0.6" />
+        <rect x="18" y="73" width="6" height="4.5" fill="#eab308" stroke="#ca8a04" stroke-width="0.6" />
+
+        <!-- Double-width steel back bracket -->
+        <rect x="8" y="20" width="3.5" height="50" rx="0.5" fill="url(#bracketMetal)" stroke="#334155" stroke-width="0.5" />
+        
+        <!-- Premium Shroud Armor Outer Chassis -->
+        <rect x="10" y="16" width="120" height="56" rx="8" fill="url(#shroudGrad)" stroke="url(#gpuArgb)" stroke-width="2.2" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55));" />
+
+        <!-- Cyberpunk Accent Stripes & Ventilation Details -->
+        <polygon points="12,25 24,19 32,25" fill="#334155" opacity="0.3" />
+        <polygon points="128,63 116,69 108,63" fill="#334155" opacity="0.3" />
+
+        <!-- Top Addressable Neon RGB LED strip -->
+        <rect x="22" y="20.5" width="96" height="3" rx="1.5" fill="url(#gpuArgb)" style="filter: drop-shadow(0 0 5px rgba(64, 229, 94, 0.8));">
+          <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" />
+        </rect>
+
+        <!-- Dynamic Holographic Logo plate on right -->
+        <text x="114" y="32" fill="#06b6d4" font-family="sans-serif" font-size="4.5" font-weight="bold" letter-spacing="0.5" style="filter: drop-shadow(0 0 3px #06b6d4);">
+          RTX
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+        </text>
+
+        <!-- 3 x Active Turbo Fan Units with Physics-conforming rotations -->
+        
+        <!-- Left Fan Unit (cx:36, cy:47) - Rotates Clockwise -->
+        <g transform="translate(36, 47)">
+          <!-- Fan outer ring track -->
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#22c55e" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.5" />
+          <circle cx="0" cy="0" r="4.2" fill="#0f172a" stroke="#06b6d4" stroke-width="1" />
+          <g transform-origin="0 0">
+            <!-- 9 aerodynamic fan blades -->
+            <path d="M-1.8,-12 L1.8,-12 L2.5,0 L-2.5,0 Z M-12,-1.8 L-12,1.8 L0,2.5 L0,-2.5 Z M1.8,12 L-1.8,12 L-2.5,0 L2.5,0 Z M12,1.8 L12,-1.8 L0,-2.5 L0,2.5 Z" fill="url(#bladeGrad)" />
+            <path d="M-7.5,-7.5 L-6,-9 L0,0 Z M7.5,7.5 L6,9 L0,0 Z M-7.5,7.5 L-9,6 L0,0 Z M7.5,-7.5 L9,-6 L0,0 Z" fill="url(#bladeGrad)" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.6s" repeatCount="indefinite" />
+          </g>
         </g>
+
+        <!-- Center Fan Unit (cx:70, cy:47) - Rotates Counter-Clockwise -->
+        <g transform="translate(70, 47)">
+          <!-- Fan outer ring track -->
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#06b6d4" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.5" />
+          <circle cx="0" cy="0" r="4.2" fill="#0f172a" stroke="#22c55e" stroke-width="1" />
+          <g transform-origin="0 0">
+            <path d="M-1.8,-12 L1.8,-12 L2.5,0 L-2.5,0 Z M-12,-1.8 L-12,1.8 L0,2.5 L0,-2.5 Z M1.8,12 L-1.8,12 L-2.5,0 L2.5,0 Z M12,1.8 L12,-1.8 L0,-2.5 L0,2.5 Z" fill="url(#bladeGrad)" />
+            <path d="M-7.5,-7.5 L-6,-9 L0,0 Z M7.5,7.5 L6,9 L0,0 Z M-7.5,7.5 L-9,6 L0,0 Z M7.5,-7.5 L9,-6 L0,0 Z" fill="url(#bladeGrad)" />
+            <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="0.6s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+        <!-- Right Fan Unit (cx:104, cy:47) - Rotates Clockwise -->
+        <g transform="translate(104, 47)">
+          <!-- Fan outer ring track -->
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#22c55e" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.5" />
+          <circle cx="0" cy="0" r="4.2" fill="#0f172a" stroke="#06b6d4" stroke-width="1" />
+          <g transform-origin="0 0">
+            <path d="M-1.8,-12 L1.8,-12 L2.5,0 L-2.5,0 Z M-12,-1.8 L-12,1.8 L0,2.5 L0,-2.5 Z M1.8,12 L-1.8,12 L-2.5,0 L2.5,0 Z M12,1.8 L12,-1.8 L0,-2.5 L0,2.5 Z" fill="url(#bladeGrad)" />
+            <path d="M-7.5,-7.5 L-6,-9 L0,0 Z M7.5,7.5 L6,9 L0,0 Z M-7.5,7.5 L-9,6 L0,0 Z M7.5,-7.5 L9,-6 L0,0 Z" fill="url(#bladeGrad)" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.6s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+        <!-- diagnostic connection telemetry light -->
+        <circle cx="118" cy="20.5" r="1" fill="#22c55e" style="filter: drop-shadow(0 0 2px #22c55e);">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Premium Dual 16-Pin Power inputs with wires connected -->
+        <rect x="76" y="12" width="8" height="4.5" fill="#1e293b" stroke="#475569" stroke-width="0.5" />
+        <rect x="86" y="12" width="8" height="4.5" fill="#1e293b" stroke="#475569" stroke-width="0.5" />
+        <line x1="80" y1="12" x2="80" y2="8" stroke="#ca8a04" stroke-width="0.7" />
+        <line x1="90" y1="12" x2="90" y2="8" stroke="#ca8a04" stroke-width="0.7" />
       </g>
-      <rect x="25" y="24" width="90" height="4" rx="2" fill="url(#rgbBar)" />
     </svg>`;
   }
 
   function getRamIconSvg() {
-    return `<svg width="130" height="60" viewBox="0 0 130 60" style="filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.65));">
+    return `<svg width="130" height="65" viewBox="0 0 130 65" style="filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.85));">
       <defs>
-        <linearGradient id="ramBody" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#111827" />
-          <stop offset="100%" stop-color="#1e293b" />
+        <!-- High-frequency Ultraviolet Aura -->
+        <radialGradient id="ramAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Anodized Carbon Slate Heat Shield -->
+        <linearGradient id="heatShield" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="50%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#090d16" />
         </linearGradient>
-        <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#ff007f">
-            <animate attributeName="stop-color" values="#ff007f;#00f2fe;#9b59b6;#ff007f" dur="4s" repeatCount="indefinite" />
+        <!-- Premium Dual-Tone brushed metal accent -->
+        <linearGradient id="brushedAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#64748b" />
+          <stop offset="50%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+        <!-- Hyper DDR5 High-speed gold contact pins -->
+        <linearGradient id="ddr5Gold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#eab308" />
+          <stop offset="50%" stop-color="#fef08a" />
+          <stop offset="100%" stop-color="#ca8a04" />
+        </linearGradient>
+        <!-- Fluid Multi-Color Addressable RGB Light Flow -->
+        <linearGradient id="argbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ec4899">
+            <animate attributeName="stop-color" values="#ec4899;#3b82f6;#10b981;#a855f7;#ec4899" dur="4s" repeatCount="indefinite" />
           </stop>
-          <stop offset="33%" stop-color="#00f2fe">
-            <animate attributeName="stop-color" values="#00f2fe;#9b59b6;#ff007f;#00f2fe" dur="4s" repeatCount="indefinite" />
+          <stop offset="50%" stop-color="#3b82f6">
+            <animate attributeName="stop-color" values="#3b82f6;#10b981;#a855f7;#ec4899;#3b82f6" dur="4s" repeatCount="indefinite" />
           </stop>
-          <stop offset="66%" stop-color="#9b59b6">
-            <animate attributeName="stop-color" values="#9b59b6;#ff007f;#00f2fe;#9b59b6" dur="4s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="100%" stop-color="#ff007f">
-            <animate attributeName="stop-color" values="#ff007f;#00f2fe;#9b59b6;#ff007f" dur="4s" repeatCount="indefinite" />
+          <stop offset="100%" stop-color="#a855f7">
+            <animate attributeName="stop-color" values="#a855f7;#ec4899;#3b82f6;#10b981;#a855f7" dur="4s" repeatCount="indefinite" />
           </stop>
         </linearGradient>
       </defs>
-      <g transform="translate(10, 15)">
-        <rect x="0" y="8" width="100" height="28" rx="2" fill="url(#ramBody)" stroke="#9b59b6" stroke-width="1.5" />
-        <rect x="5" y="0" width="90" height="8" rx="2" fill="url(#rgbFlow)" />
-        <path d="M 15,14 H 25 M 35,14 H 45 M 55,14 H 65 M 75,14 H 85" stroke="#9b59b6" stroke-width="1.5" opacity="0.6" />
-        <line x1="0" y1="36" x2="100" y2="36" stroke="#f1c40f" stroke-width="2.5" stroke-dasharray="3 2" />
+
+      <!-- Background Ambient Glow -->
+      <circle cx="65" cy="32" r="35" fill="url(#ramAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- High-Frequency Data Telemetry Particles rising up from trace lanes -->
+      <g fill="#ec4899" opacity="0.8">
+        <circle cx="28" cy="45" r="0.8">
+          <animate attributeName="cy" values="45;12" dur="1.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="62" cy="42" r="1">
+          <animate attributeName="cy" values="42;8" dur="2s" begin="0.4s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.9;0" dur="2s" begin="0.4s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="98" cy="46" r="0.8">
+          <animate attributeName="cy" values="46;14" dur="1.5s" begin="0.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.9;0" dur="1.5s" begin="0.8s" repeatCount="indefinite" />
+        </circle>
       </g>
-      <g transform="translate(20, 5)">
-        <rect x="0" y="8" width="100" height="28" rx="2" fill="url(#ramBody)" stroke="#00f2fe" stroke-width="1.5" style="filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.4));" />
-        <rect x="5" y="0" width="90" height="8" rx="2" fill="url(#rgbFlow)" />
-        <path d="M 15,14 H 25 M 35,14 H 45 M 55,14 H 65 M 75,14 H 85" stroke="#00f2fe" stroke-width="1.5" opacity="0.6" />
-        <line x1="0" y1="36" x2="100" y2="36" stroke="#f1c40f" stroke-width="2.5" stroke-dasharray="3 2" />
+
+      <!-- High-Performance Quad-Channel Staggered DDR5 RAM Kit -->
+      <!-- Staggered Memory Module 3 (Background - Deepest) -->
+      <g transform="translate(6, 12)" opacity="0.4">
+        <rect x="10" y="10" width="94" height="26" rx="2" fill="url(#heatShield)" stroke="#475569" stroke-width="0.8" />
+        <rect x="13" y="6" width="88" height="5" rx="1.5" fill="url(#argbFlow)" />
+      </g>
+
+      <!-- Staggered Memory Module 2 (Background - Middle) -->
+      <g transform="translate(14, 18)" opacity="0.6">
+        <rect x="10" y="10" width="94" height="26" rx="2" fill="url(#heatShield)" stroke="#475569" stroke-width="0.8" />
+        <rect x="13" y="6" width="88" height="5" rx="1.5" fill="url(#argbFlow)" />
+      </g>
+
+      <!-- Primary Foremost Memory Module 1 (Highest Fidelity Detail) -->
+      <g transform="translate(22, 24)">
+        <!-- Green/Black Base PCB edge showing on bottom -->
+        <rect x="10" y="27" width="94" height="6" rx="1" fill="#0f172a" stroke="#1e293b" stroke-width="0.6" />
+        
+        <!-- Gold DDR5 Landing Socket Pin Tracks -->
+        <line x1="12" y1="31" x2="102" y2="31" stroke="url(#ddr5Gold)" stroke-width="1.8" stroke-dasharray="1.2 0.8" />
+
+        <!-- Anodized Slate Carbon Heatspreader Body -->
+        <rect x="10" y="5" width="94" height="23" rx="2.5" fill="url(#heatShield)" stroke="#475569" stroke-width="0.8" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55));" />
+
+        <!-- Dual-Tone Brushed Aluminum Accent Armor Plate -->
+        <polygon points="18,12 86,12 92,23 24,23" fill="url(#brushedAccent)" opacity="0.18" />
+        
+        <!-- Symmetrical micro heatsink ventilation fins -->
+        <g stroke="#1e293b" stroke-width="1" opacity="0.8">
+          <line x1="26" y1="9" x2="26" y2="20" />
+          <line x1="32" y1="9" x2="32" y2="20" />
+          <line x1="38" y1="9" x2="38" y2="20" />
+          <line x1="76" y1="9" x2="76" y2="20" />
+          <line x1="82" y1="9" x2="82" y2="20" />
+          <line x1="88" y1="9" x2="88" y2="20" />
+        </g>
+        
+        <!-- High-End Fluid ARGB Lightbar spanning the top edge -->
+        <rect x="13" y="1.5" width="88" height="4.5" rx="1.8" fill="url(#argbFlow)" style="filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.8));">
+          <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" />
+        </rect>
+        
+        <!-- Laser-cut structural crosshairs on lightbar -->
+        <rect x="42" y="1" width="30" height="2" rx="0.5" fill="rgba(255,255,255,0.3)" />
       </g>
     </svg>`;
   }
 
   function getStorageIconSvg() {
-    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(241, 196, 15, 0.6));">
+    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.85));">
       <defs>
-        <radialGradient id="platterGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#7f8c8d" />
-          <stop offset="70%" stop-color="#bdc3c7" />
-          <stop offset="100%" stop-color="#34495e" />
+        <!-- High-Intensity Gold Ambient Aura -->
+        <radialGradient id="extGoldAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#d97706" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
         </radialGradient>
+        <!-- Rugged Armor Slate Casing Gradient -->
+        <linearGradient id="extChassis" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#374151" />
+          <stop offset="50%" stop-color="#1f2937" />
+          <stop offset="100%" stop-color="#111827" />
+        </linearGradient>
+        <!-- Intense LED light bar gradient -->
+        <linearGradient id="ledBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbbf24" />
+          <stop offset="50%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#fbbf24" />
+        </linearGradient>
+        <!-- Diagonal rib pattern for rubberized grip -->
+        <pattern id="ribPattern" width="6" height="6" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="6" x2="6" y2="0" stroke="#090d16" stroke-width="1.8" opacity="0.65" />
+        </pattern>
+        <!-- Volumetric laser gradient -->
+        <linearGradient id="extLaser" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0" />
+          <stop offset="50%" stop-color="#fbbf24" stop-opacity="1" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </linearGradient>
       </defs>
-      <rect x="15" y="10" width="70" height="80" rx="6" fill="#111827" stroke="#f1c40f" stroke-width="2" />
-      <circle cx="50" cy="55" r="28" fill="url(#platterGrad)" stroke="#f1c40f" stroke-width="1" />
-      <circle cx="50" cy="55" r="6" fill="#2c3e50" stroke="#fff" stroke-width="1.5" />
-      <circle cx="50" cy="55" r="20" fill="none" stroke="#fff" stroke-width="0.75" stroke-dasharray="40 10" opacity="0.6">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" transform-origin="50 55" />
+
+      <!-- Background Ambient Workstation Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#extGoldAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
-      <circle cx="28" cy="25" r="4.5" fill="#f1c40f" />
-      <g transform-origin="28 25">
-        <path d="M28,25 L50,48 L46,49" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
-        <circle cx="50" cy="48" r="1.5" fill="#f1c40f" />
-        <animateTransform attributeName="transform" type="rotate" values="-5;18;-5" dur="3s" repeatCount="indefinite" />
+
+      <!-- External Portable SSD Module -->
+      <g>
+        <!-- Sinuous, Braided Host USB-C Cable exiting from bottom -->
+        <path d="M 50,86 Q 42,94 30,94 T 12,85" fill="none" stroke="#4b5563" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+        <path d="M 50,86 Q 42,94 30,94 T 12,85" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 3" stroke-linecap="round" opacity="0.5">
+          <animate attributeName="stroke-dashoffset" values="10;0" dur="1s" repeatCount="indefinite" />
+        </path>
+
+        <!-- Anodized Carabiner / Lanyard Loop Hole (Upper Left) -->
+        <circle cx="28" cy="22" r="6" fill="#111827" stroke="#fbbf24" stroke-width="1.8" style="filter: drop-shadow(0 0 4px rgba(251,191,36,0.5));" />
+        <circle cx="28" cy="22" r="3" fill="#090d16" />
+
+        <!-- Ruggedized Armor Casing Main Body -->
+        <rect x="22" y="12" width="56" height="74" rx="10" fill="url(#extChassis)" stroke="#fbbf24" stroke-width="2.2" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.65));" />
+        
+        <!-- Rubberized Grip Friction Traction Inset Panel -->
+        <rect x="26" y="16" width="48" height="66" rx="8" fill="url(#ribPattern)" stroke="rgba(251, 191, 36, 0.15)" stroke-width="1.2" />
+
+        <!-- Smart OLED Telemetry Screen (Exposed Center-Right) -->
+        <g transform="translate(50, 36)">
+          <rect x="-18" y="-9" width="36" height="18" rx="2" fill="#090d16" stroke="rgba(251,191,36,0.3)" stroke-width="0.8" />
+          <text x="0" y="-2" font-family="monospace" font-size="4.5" font-weight="900" fill="#fbbf24" text-anchor="middle" letter-spacing="0.5">
+            USB 3.2
+          </text>
+          <text x="0" y="5" font-family="'Courier New', monospace" font-size="3.5" font-weight="bold" fill="#fff" text-anchor="middle">
+            10 Gb/s
+          </text>
+          <!-- Tiny diagnostic sine wave ripple inside OLED -->
+          <path d="M -14,2 Q -10,0 -6,2 T 2,2 T 10,2" fill="none" stroke="#fbbf24" stroke-width="0.5" opacity="0.6">
+            <animate attributeName="d" values="
+              M -14,2 Q -10,0 -6,2 T 2,2 T 10,2;
+              M -14,2 Q -10,4 -6,2 T 2,2 T 10,2;
+              M -14,2 Q -10,0 -6,2 T 2,2 T 10,2" dur="1s" repeatCount="indefinite" />
+          </path>
+        </g>
+
+        <!-- Vertical Neon Venting Grilles (Illuminated Core Cooling) -->
+        <line x1="32" y1="52" x2="32" y2="72" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+        </line>
+        <line x1="68" y1="52" x2="68" y2="72" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" opacity="0.8" style="animation-delay: 0.75s">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+        </line>
+
+        <!-- High-Intensity Active Data Telemetry Light Bar (Pulsing Amber) -->
+        <g transform="translate(50, 78)">
+          <rect x="-16" y="-1.5" width="32" height="3" rx="1" fill="url(#ledBarGrad)" style="filter: drop-shadow(0 0 4px #fbbf24);" />
+          <circle cx="0" cy="0" r="1" fill="#fff">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="0.25s" repeatCount="indefinite" />
+          </circle>
+        </g>
+
+        <!-- Dual Diagnostic System LEDs -->
+        <!-- Link Status LED (Constant Green) -->
+        <circle cx="68" cy="22" r="1.2" fill="#10b981" style="filter: drop-shadow(0 0 2px #10b981);" />
+        <!-- Data Link busy LED (Blinking Orange-Crimson) -->
+        <circle cx="68" cy="27" r="1.2" fill="#ef4444" style="filter: drop-shadow(0 0 2px #ef4444);">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="0.18s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Premium Gold-plated USB-C Input Socket (Bottom cutout interface) -->
+        <rect x="42" y="84" width="16" height="4" rx="1.5" fill="#09070f" stroke="#fbbf24" stroke-width="0.8" />
+        <line x1="45" y1="86" x2="55" y2="86" stroke="#fbbf24" stroke-width="0.6" />
+
+        <!-- Volumetric Laser Waves emitting outwards in background -->
+        <path d="M 30,50 Q 50,56 70,50" fill="none" stroke="url(#extLaser)" stroke-width="1.5">
+          <animate attributeName="stroke-dashoffset" values="40;0" dur="1.2s" repeatCount="indefinite" stroke-dasharray="15 25" />
+        </path>
       </g>
-      <circle cx="77" cy="18" r="2" fill="#2ecc71">
-        <animate attributeName="opacity" values="0.2;1;0.2" dur="0.4s" repeatCount="indefinite" />
-      </circle>
     </svg>`;
   }
 
   function getMotherboardIconSvg() {
-    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(26, 188, 156, 0.6));">
-      <rect x="10" y="10" width="80" height="80" rx="6" fill="#0f172a" stroke="#1abc9c" stroke-width="2" />
-      <rect x="35" y="25" width="30" height="30" rx="3" fill="#1e293b" stroke="#1abc9c" stroke-width="1.5" />
-      <rect x="42" y="32" width="16" height="16" fill="none" stroke="#1abc9c" stroke-dasharray="2 1" />
-      <line x1="72" y1="20" x2="72" y2="60" stroke="#1e293b" stroke-width="2" />
-      <line x1="76" y1="20" x2="76" y2="60" stroke="#1e293b" stroke-width="2" />
-      <line x1="72" y1="22" x2="72" y2="58" stroke="#1abc9c" stroke-width="1" opacity="0.8">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
-      </line>
-      <line x1="76" y1="22" x2="76" y2="58" stroke="#1abc9c" stroke-width="1" opacity="0.8">
-        <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite" />
-      </line>
-      <rect x="20" y="66" width="45" height="5" rx="1" fill="#1e293b" stroke="#1abc9c" stroke-width="1" />
-      <rect x="20" y="78" width="45" height="5" rx="1" fill="#1e293b" stroke="#1abc9c" stroke-width="1" />
-      <line x1="22" y1="68" x2="63" y2="68" stroke="#1abc9c" stroke-width="0.75" />
-      <path d="M35,40 H20 V55 H30" fill="none" stroke="#1abc9c" stroke-width="1" stroke-dasharray="4 4">
-        <animate attributeName="stroke-dashoffset" values="20;0" dur="2s" repeatCount="indefinite" />
-      </path>
-      <rect x="70" y="68" width="14" height="14" rx="2" fill="#1abc9c" opacity="0.8">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite" />
-      </rect>
+    return `<svg width="115" height="115" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(20, 184, 166, 0.85));">
+      <defs>
+        <!-- Cool Teal/Cyan Ambient Glow -->
+        <radialGradient id="mbAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#0d9488" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Anodized Carbon Heatsinks -->
+        <linearGradient id="heatsinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="60%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <!-- Armored Steel PCIe Slot -->
+        <linearGradient id="armoredSteel" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#cbd5e1" />
+          <stop offset="50%" stop-color="#94a3b8" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+        <!-- Addressable RGB Light Strip -->
+        <linearGradient id="argbStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#14b8a6" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+      </defs>
+
+      <!-- Background Ambient Aura -->
+      <circle cx="50" cy="50" r="45" fill="url(#mbAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Technological HUD Matrix -->
+      <circle cx="50" cy="50" r="43" fill="none" stroke="#14b8a6" stroke-dasharray="4 14" stroke-width="0.8" opacity="0.3">
+        <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Main PCB Structure -->
+      <g>
+        <!-- Deep Black/Charcoal Base PCB Board -->
+        <rect x="10" y="10" width="80" height="80" rx="8" fill="#0b0f19" stroke="#14b8a6" stroke-width="2.2" />
+        
+        <!-- Gold trace circuit lines running across the board -->
+        <path d="M 15,20 H 26 V 35 H 32" fill="none" stroke="#eab308" stroke-width="0.7" opacity="0.5" stroke-dasharray="2 3" />
+        <path d="M 62,35 H 55 V 15" fill="none" stroke="#eab308" stroke-width="0.7" opacity="0.5" />
+        <path d="M 35,58 H 15 V 72 H 22" fill="none" stroke="#14b8a6" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7">
+          <animate attributeName="stroke-dashoffset" values="24;0" dur="2s" repeatCount="indefinite" />
+        </path>
+
+        <!-- Heavy Anodized VRM Heat Sinks (Cooling top/left of CPU socket) -->
+        <!-- Top VRM Heatsink -->
+        <rect x="25" y="14" width="36" height="8" fill="url(#heatsinkGrad)" stroke="#475569" stroke-width="0.8" />
+        <line x1="28" y1="18" x2="58" y2="18" stroke="#14b8a6" stroke-width="1.2" style="filter: drop-shadow(0 0 3px #14b8a6);" />
+        <!-- Left VRM Heatsink with Rear I/O Armor -->
+        <polygon points="14,14 23,14 23,46 14,46" fill="url(#heatsinkGrad)" stroke="#475569" stroke-width="0.8" />
+        <line x1="18" y1="18" x2="18" y2="42" stroke="#a855f7" stroke-width="1.2" opacity="0.8" />
+
+        <!-- High-Performance CPU LGA Socket Area -->
+        <rect x="28" y="25" width="26" height="26" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+        <!-- Socket Load Plate details -->
+        <rect x="32" y="29" width="18" height="18" fill="none" stroke="#14b8a6" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.7" />
+        <!-- Core diagnostic node indicator LED -->
+        <circle cx="41" cy="38" r="1.8" fill="#fff" style="filter: drop-shadow(0 0 3px #14b8a6);">
+          <animate attributeName="r" values="1.2;2.5;1.2" dur="1s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- 4 x High-Density RAM DIMM Slots -->
+        <!-- Slot Bases -->
+        <rect x="58" y="16" width="3" height="38" rx="0.5" fill="#1e293b" />
+        <rect x="62" y="16" width="3" height="38" rx="0.5" fill="#1e293b" />
+        <rect x="66" y="16" width="3" height="38" rx="0.5" fill="#1e293b" />
+        <rect x="70" y="16" width="3" height="38" rx="0.5" fill="#1e293b" />
+        <!-- Dual-Channel Active Telemetry Glowing Bars (Slots 2 & 4 active) -->
+        <line x1="63.5" y1="18" x2="63.5" y2="52" stroke="#14b8a6" stroke-width="1" opacity="0.9">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1.2s" repeatCount="indefinite" />
+        </line>
+        <line x1="71.5" y1="18" x2="71.5" y2="52" stroke="#14b8a6" stroke-width="1" opacity="0.9">
+          <animate attributeName="opacity" values="1;0.4;1" dur="1.2s" begin="0.3s" repeatCount="indefinite" />
+        </line>
+
+        <!-- Armored Metal PCIe 5.0 x16 Primary Slot -->
+        <rect x="18" y="58" width="46" height="5" rx="1" fill="url(#armoredSteel)" stroke="#94a3b8" stroke-width="0.8" />
+        <line x1="20" y1="60.5" x2="62" y2="60.5" stroke="#fff" stroke-width="0.8" stroke-dasharray="3 6">
+          <animate attributeName="stroke-dashoffset" values="18;0" dur="1.2s" repeatCount="indefinite" />
+        </line>
+        
+        <!-- Secondary PCIe Slot -->
+        <rect x="18" y="74" width="46" height="4" rx="1" fill="#1e293b" stroke="#475569" stroke-width="0.8" />
+
+        <!-- Premium Southbridge PCH Chipset Cover (Cyber Armor) -->
+        <polygon points="68,60 84,60 84,82 72,82 68,76" fill="url(#heatsinkGrad)" stroke="#475569" stroke-width="1.2" />
+        <!-- Glowing Cyber PCH Emblem -->
+        <polygon points="73,66 79,66 76,72" fill="url(#argbStrip)" style="filter: drop-shadow(0 0 4px #14b8a6);" />
+        
+        <!-- Audio Shielding Trace Channel Line (Separated audio PCB section) -->
+        <path d="M 12,50 Q 15,55 12,68 T 12,86" fill="none" stroke="#eab308" stroke-width="1" style="filter: drop-shadow(0 0 3px #eab308);" opacity="0.85">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite" />
+        </path>
+        
+        <!-- Diagnostic Debug LED display showing active values -->
+        <rect x="74" y="11" width="6" height="4" rx="0.5" fill="#020617" />
+        <text x="77" y="14" fill="#ef4444" font-family="monospace" font-size="3" text-anchor="middle" font-weight="bold">
+          A0
+        </text>
+      </g>
     </svg>`;
   }
 
   function getPsuIconSvg() {
-    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(230, 126, 34, 0.6));">
-      <rect x="15" y="15" width="70" height="70" rx="8" fill="#111827" stroke="#e67e22" stroke-width="3.5" />
-      <circle cx="50" cy="50" r="26" fill="none" stroke="#e67e22" stroke-width="1.5" />
-      <g transform-origin="50 50">
-        <g fill="#e67e22" opacity="0.75">
-          <circle cx="50" cy="50" r="6" />
-          <path d="M 50 50 L 32 30 A 12 12 0 0 1 50 18 Z M 50 50 L 68 70 A 12 12 0 0 1 50 82 Z M 50 50 L 30 68 A 12 12 0 0 1 18 50 Z M 50 50 L 70 32 A 12 12 0 0 1 82 50 Z" />
-        </g>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite" />
+    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(249, 115, 22, 0.85));">
+      <defs>
+        <!-- Amber Cyber Ambient Aura -->
+        <radialGradient id="psuAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0.38" />
+          <stop offset="65%" stop-color="#ef4444" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Steel-black textured metal chassis -->
+        <linearGradient id="psuBody" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="50%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#090d16" />
+        </linearGradient>
+        <!-- Honeycomb venting pattern -->
+        <pattern id="honeycomb" width="6" height="10.4" patternUnits="userSpaceOnUse" patternTransform="scale(0.8)">
+          <path d="M 3 0 L 6 1.7 L 6 5.2 L 3 6.9 L 0 5.2 L 0 1.7 Z" fill="none" stroke="#475569" stroke-width="0.6" opacity="0.4" />
+        </pattern>
+        <!-- ARGB rainbow ring gradient -->
+        <linearGradient id="psuRgb" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f97316">
+            <animate attributeName="stop-color" values="#f97316;#ef4444;#3b82f6;#f97316" dur="3s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="50%" stop-color="#3b82f6">
+            <animate attributeName="stop-color" values="#3b82f6;#f97316;#ef4444;#3b82f6" dur="3s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="100%" stop-color="#ef4444">
+            <animate attributeName="stop-color" values="#ef4444;#3b82f6;#f97316;#ef4444" dur="3s" repeatCount="indefinite" />
+          </stop>
+        </linearGradient>
+        <!-- High-voltage gold gradient -->
+        <linearGradient id="voltageGold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fbbf24" />
+          <stop offset="100%" stop-color="#d97706" />
+        </linearGradient>
+      </defs>
+
+      <!-- Background Ambient Workstation Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#psuAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- modular sleeved power cables emerging from backside -->
+      <g stroke="url(#voltageGold)" stroke-width="1.8" fill="none" opacity="0.65">
+        <path d="M 82,75 C 88,77 92,84 96,86">
+          <animate attributeName="stroke-dashoffset" values="20;0" dur="1s" repeatCount="indefinite" stroke-dasharray="3 4" />
+        </path>
+        <path d="M 82,78 C 89,82 91,89 94,94">
+          <animate attributeName="stroke-dashoffset" values="20;0" dur="1.2s" begin="0.2s" repeatCount="indefinite" stroke-dasharray="3 4" />
+        </path>
+        <path d="M 82,71 C 86,72 90,75 95,76">
+          <animate attributeName="stroke-dashoffset" values="20;0" dur="0.8s" begin="0.4s" repeatCount="indefinite" stroke-dasharray="3 4" />
+        </path>
       </g>
-      <path d="M 53,38 L 41,52 H 49 L 45,65 L 59,48 H 51 Z" fill="#f1c40f" style="filter: drop-shadow(0 0 5px #f1c40f);">
-        <animate attributeName="opacity" values="0.4;1;0.4" dur="0.8s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="scale" values="0.95;1.1;0.95" dur="0.8s" repeatCount="indefinite" transform-origin="50 50" />
-      </path>
+
+      <!-- PSU Metal Case -->
+      <g>
+        <!-- Heavy Steel-black Outer Chassis -->
+        <rect x="14" y="14" width="72" height="72" rx="8" fill="url(#psuBody)" stroke="#f97316" stroke-width="2.2" style="filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55));" />
+        
+        <!-- Honeycomb venting mesh texture -->
+        <rect x="18" y="18" width="64" height="64" rx="6" fill="url(#honeycomb)" />
+
+        <!-- Addressable RGB outer fan frame track -->
+        <circle cx="50" cy="50" r="28" fill="none" stroke="url(#psuRgb)" stroke-width="1.2" style="filter: drop-shadow(0 0 5px rgba(249,115,22,0.8));" />
+
+        <!-- Active Cooling Fan (Spinning) -->
+        <g transform-origin="50 50">
+          <g fill="#1e293b" opacity="0.88" stroke="#f97316" stroke-width="0.6">
+            <!-- Central metallic cap -->
+            <circle cx="50" cy="50" r="7" fill="url(#psuBody)" stroke="url(#psuRgb)" stroke-width="1.5" />
+            <!-- High-airflow sweeping fan blades -->
+            <path d="M 50,50 L 34,32 A 12,12 0 0,1 50,20 Z" />
+            <path d="M 50,50 L 66,68 A 12,12 0 0,1 50,80 Z" />
+            <path d="M 50,50 L 32,66 A 12,12 0 0,1 20,50 Z" />
+            <path d="M 50,50 L 68,34 A 12,12 0 0,1 80,50 Z" />
+          </g>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" />
+        </g>
+
+        <!-- Smart OLED Wattage Real-time Telemetry Panel -->
+        <rect x="22" y="22" width="20" height="9" rx="1.5" fill="#020617" stroke="#475569" stroke-width="0.8" />
+        <text x="32" y="28.5" fill="#22c55e" font-family="monospace" font-size="5" font-weight="bold" text-anchor="middle" style="filter: drop-shadow(0 0 2px #22c55e);">
+          850W
+          <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" />
+        </text>
+
+        <!-- Rocker Power Toggle Switch -->
+        <rect x="66" y="21" width="10" height="11" rx="1" fill="#090d16" stroke="#475569" stroke-width="0.8" />
+        <line x1="71" y1="21.5" x2="71" y2="31.5" stroke="#f97316" stroke-width="1.2" />
+        <!-- On Indicator status dot -->
+        <circle cx="71" cy="24" r="1" fill="#ef4444" />
+        <circle cx="71" cy="28.5" r="1.2" fill="#22c55e" style="filter: drop-shadow(0 0 2px #22c55e);">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Power Status indicator LED -->
+        <circle cx="21" cy="79" r="1.5" fill="#22c55e" style="filter: drop-shadow(0 0 3px #22c55e);">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="0.5s" repeatCount="indefinite" />
+        </circle>
+      </g>
     </svg>`;
   }
 
   function getCaseIconSvg() {
-    return `<svg width="100" height="110" viewBox="0 0 100 110" style="filter: drop-shadow(0 0 15px rgba(230, 126, 34, 0.65));">
+    return `<svg width="100" height="110" viewBox="0 0 100 110" style="filter: drop-shadow(0 0 28px rgba(249, 115, 22, 0.8));">
       <defs>
+        <!-- Intense Sunset Amber Tech Aura -->
+        <radialGradient id="caseAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#ef4444" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Premium Dual-Tone Chasis Outer Frame -->
         <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#e67e22" />
-          <stop offset="100%" stop-color="#d35400" />
+          <stop offset="0%" stop-color="#f97316" />
+          <stop offset="100%" stop-color="#ef4444" />
         </linearGradient>
+        <!-- Addressable Neon RGB light streams -->
         <linearGradient id="rgbIntake" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff007f" />
-          <stop offset="50%" stop-color="#00f2fe" />
-          <stop offset="100%" stop-color="#2ecc71" />
+          <stop offset="0%" stop-color="#f97316">
+            <animate attributeName="stop-color" values="#f97316;#06b6d4;#d946ef;#f97316" dur="4s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="50%" stop-color="#06b6d4">
+            <animate attributeName="stop-color" values="#06b6d4;#d946ef;#f97316;#06b6d4" dur="4s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="100%" stop-color="#d946ef">
+            <animate attributeName="stop-color" values="#d946ef;#f97316;#06b6d4;#d946ef" dur="4s" repeatCount="indefinite" />
+          </stop>
         </linearGradient>
       </defs>
-      <rect x="25" y="96" width="10" height="6" fill="#7f8c8d" />
-      <rect x="65" y="96" width="10" height="6" fill="#7f8c8d" />
-      <rect x="20" y="10" width="60" height="88" rx="6" fill="#111827" stroke="url(#chassisGrad)" stroke-width="2.5" />
-      <rect x="26" y="16" width="40" height="76" rx="2" fill="rgba(0, 242, 254, 0.08)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
-      <g transform="translate(71, 30)">
-        <circle cx="0" cy="0" r="10" fill="none" stroke="url(#rgbIntake)" stroke-width="1.5">
-          <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+
+      <!-- Background Ambient Workstation Glow -->
+      <circle cx="50" cy="55" r="45" fill="url(#caseAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- CNC Anodized Support Feet/Stands with carbon grip pads -->
+      <rect x="24" y="97" width="12" height="6.5" rx="1.8" fill="#1e293b" stroke="#f97316" stroke-width="0.8" />
+      <rect x="64" y="97" width="12" height="6.5" rx="1.8" fill="#1e293b" stroke="#f97316" stroke-width="0.8" />
+      <rect x="27" y="101" width="6" height="2.5" fill="#090d16" />
+      <rect x="67" y="101" width="6" height="2.5" fill="#090d16" />
+
+      <!-- Main Case Enclosure -->
+      <g>
+        <!-- Heavy steel dual-frame chassis outer border -->
+        <rect x="18" y="8" width="64" height="90" rx="7" fill="#090d16" stroke="url(#chassisGrad)" stroke-width="2.5" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));" />
+        
+        <!-- Cyberpunk bezel ventilation slits (Front) -->
+        <line x1="77" y1="16" x2="77" y2="90" stroke="#f97316" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.6" />
+
+        <!-- Interior Component Matrix (Behind Glass) -->
+        
+        <!-- Motherboard & CPU block background block -->
+        <rect x="23" y="18" width="36" height="42" fill="#1e293b" opacity="0.3" rx="2" />
+        
+        <!-- RGB AIO Liquid Pump Block (Active glow) -->
+        <circle cx="38" cy="34" r="5" fill="#020617" stroke="#06b6d4" stroke-width="1.2" style="filter: drop-shadow(0 0 3px #06b6d4);" />
+        <circle cx="38" cy="34" r="2.5" fill="#06b6d4">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1s" repeatCount="indefinite" />
         </circle>
-        <line x1="-7" y1="-7" x2="7" y2="7" stroke="#fff" stroke-width="1" opacity="0.6">
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
-        </line>
-      </g>
-      <g transform="translate(71, 58)">
-        <circle cx="0" cy="0" r="10" fill="none" stroke="url(#rgbIntake)" stroke-width="1.5">
-          <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite" />
+
+        <!-- Vertical Mount Dual-Slot Graphics Card Visualizer -->
+        <rect x="24" y="58" width="38" height="15" rx="2" fill="#1e293b" stroke="url(#rgbIntake)" stroke-width="1.2" opacity="0.9" />
+        <!-- GPU Glowing fan shapes -->
+        <circle cx="33" cy="65.5" r="4.5" fill="none" stroke="#f97316" stroke-width="0.6" stroke-dasharray="2 2" />
+        <circle cx="45" cy="65.5" r="4.5" fill="none" stroke="#06b6d4" stroke-width="0.6" stroke-dasharray="2 2" />
+        <circle cx="57" cy="65.5" r="4.5" fill="none" stroke="#f97316" stroke-width="0.6" stroke-dasharray="2 2" />
+
+        <!-- High-fidelity Water Loop Braided tubing paths (Cyan/Blue) -->
+        <path d="M 38,34 Q 52,24 50,48 T 40,70" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.85">
+          <animate attributeName="stroke-dasharray" values="24,6;6,24;24,6" dur="2.5s" repeatCount="indefinite" />
+        </path>
+        <path d="M 38,34 Q 56,20 54,44 T 44,66" fill="none" stroke="#d946ef" stroke-width="1.2" opacity="0.6">
+          <animate attributeName="stroke-dasharray" values="18,6;6,18;18,6" dur="2s" repeatCount="indefinite" />
+        </path>
+
+        <!-- Interior Fan 1 (RGB Ring Top Back) -->
+        <g transform="translate(26, 26)">
+          <circle cx="0" cy="0" r="8" fill="none" stroke="url(#rgbIntake)" stroke-width="1.2" />
+          <g transform-origin="0 0">
+            <!-- Sweeping fan blades -->
+            <path d="M-1.2,-7 L1.2,-7 L1.8,0 L-1.8,0 Z M-7,-1.2 L-7,1.2 L0,1.8 L0,-1.8 Z M1.2,7 L-1.2,7 L-1.8,0 L1.8,0 Z M7,1.2 L7,-1.2 L0,-1.8 L0,1.8 Z" fill="#06b6d4" opacity="0.8" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+        <!-- Interior Fan 2 (RGB Ring Lower Back) -->
+        <g transform="translate(26, 46)">
+          <circle cx="0" cy="0" r="8" fill="none" stroke="url(#rgbIntake)" stroke-width="1.2" />
+          <g transform-origin="0 0">
+            <path d="M-1.2,-7 L1.2,-7 L1.8,0 L-1.8,0 Z M-7,-1.2 L-7,1.2 L0,1.8 L0,-1.8 Z M1.2,7 L-1.2,7 L-1.8,0 L1.8,0 Z M7,1.2 L7,-1.2 L0,-1.8 L0,1.8 Z" fill="#d946ef" opacity="0.8" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+        <!-- 3 x Front Intake Active Fans drawing telemetry winds -->
+        
+        <!-- Top Front Fan (cx:72, cy:26) -->
+        <g transform="translate(72, 26)">
+          <circle cx="0" cy="0" r="8" fill="none" stroke="url(#rgbIntake)" stroke-width="1.2" opacity="0.75" />
+          <g transform-origin="0 0">
+            <path d="M-1.2,-7 L1.2,-7 L1.8,0 L-1.8,0 Z M-7,-1.2 L-7,1.2 L0,1.8 L0,-1.8 Z M1.2,7 L-1.2,7 L-1.8,0 L1.8,0 Z M7,1.2 L7,-1.2 L0,-1.8 L0,1.8 Z" fill="url(#rgbIntake)" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.9s" repeatCount="indefinite" />
+          </g>
+        </g>
+        
+        <!-- Middle Front Fan (cx:72, cy:52) -->
+        <g transform="translate(72, 52)">
+          <circle cx="0" cy="0" r="8" fill="none" stroke="url(#rgbIntake)" stroke-width="1.2" opacity="0.75" />
+          <g transform-origin="0 0">
+            <path d="M-1.2,-7 L1.2,-7 L1.8,0 L-1.8,0 Z M-7,-1.2 L-7,1.2 L0,1.8 L0,-1.8 Z M1.2,7 L-1.2,7 L-1.8,0 L1.8,0 Z M7,1.2 L7,-1.2 L0,-1.8 L0,1.8 Z" fill="url(#rgbIntake)" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+        <!-- Bottom Front Fan (cx:72, cy:78) -->
+        <g transform="translate(72, 78)">
+          <circle cx="0" cy="0" r="8" fill="none" stroke="url(#rgbIntake)" stroke-width="1.2" opacity="0.75" />
+          <g transform-origin="0 0">
+            <path d="M-1.2,-7 L1.2,-7 L1.8,0 L-1.8,0 Z M-7,-1.2 L-7,1.2 L0,1.8 L0,-1.8 Z M1.2,7 L-1.2,7 L-1.8,0 L1.8,0 Z M7,1.2 L7,-1.2 L0,-1.8 L0,1.8 Z" fill="url(#rgbIntake)" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+        <!-- Premium Beveled Tempered Glass Window highlighting the build -->
+        <rect x="22" y="14" width="44" height="78" rx="4" fill="rgba(6, 182, 212, 0.05)" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1" style="filter: drop-shadow(0 0 10px rgba(6,182,212,0.15));" />
+        
+        <!-- Glass reflections / glare highlights -->
+        <polygon points="23,15 48,15 32,91 23,91" fill="rgba(255, 255, 255, 0.03)" />
+        <polygon points="56,15 65,15 54,91 45,91" fill="rgba(255, 255, 255, 0.02)" />
+
+        <!-- Front panel Addressable RGB strip (Bezel accent) -->
+        <path d="M 78,12 L 78,92" fill="none" stroke="url(#rgbIntake)" stroke-width="1.8" stroke-linecap="round" style="filter: drop-shadow(0 0 4px rgba(249,115,22,0.8));" />
+
+        <!-- Front IO Smart telemetry LED indicators -->
+        <circle cx="50" cy="11.5" r="1" fill="#22c55e" style="filter: drop-shadow(0 0 2px #22c55e);">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="0.8s" repeatCount="indefinite" />
         </circle>
-        <line x1="-7" y1="-7" x2="7" y2="7" stroke="#fff" stroke-width="1" opacity="0.6">
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
-        </line>
+        <circle cx="54" cy="11.5" r="0.8" fill="#06b6d4" />
       </g>
-      <g transform="translate(71, 86)">
-        <circle cx="0" cy="0" r="10" fill="none" stroke="url(#rgbIntake)" stroke-width="1.5">
-          <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
-        </circle>
-        <line x1="-7" y1="-7" x2="7" y2="7" stroke="#fff" stroke-width="1" opacity="0.6">
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite" />
-        </line>
-      </g>
-      <path d="M 35,30 Q 55,20 45,55 T 35,80" fill="none" stroke="#00f2fe" stroke-width="2" opacity="0.8">
-        <animate attributeName="stroke-dasharray" values="50,10;10,50;50,10" dur="2.5s" repeatCount="indefinite" />
-      </path>
     </svg>`;
   }
 
   function getCoolingIconSvg() {
-    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(52, 152, 219, 0.7));">
+    return `<svg width="110" height="110" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(0, 242, 254, 0.8));">
       <defs>
-        <linearGradient id="coolRing1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#3498db" />
-          <stop offset="100%" stop-color="#00f2fe" />
+        <!-- Background Ambient Aura -->
+        <radialGradient id="coolAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.3" />
+          <stop offset="60%" stop-color="#3498db" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- CNC Pump Casing Gradient -->
+        <radialGradient id="pumpBodyGrad" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="60%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#090d16" />
+        </radialGradient>
+        <!-- Addressable RGB Light Flow -->
+        <linearGradient id="coolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00f2fe" />
+          <stop offset="50%" stop-color="#3498db" />
+          <stop offset="100%" stop-color="#9b59b6" />
         </linearGradient>
-        <linearGradient id="coolRing2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ff007f" />
-          <stop offset="100%" stop-color="#3498db" />
+        <!-- Braided Tube Hose Gradients -->
+        <linearGradient id="hoseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0f172a" />
+          <stop offset="50%" stop-color="#475569" />
+          <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
       </defs>
-      <rect x="15" y="15" width="70" height="70" rx="14" fill="#0f172a" stroke="#3498db" stroke-width="2.5" />
-      <rect x="42" y="8" width="6" height="8" rx="1" fill="#7f8c8d" />
-      <rect x="52" y="8" width="6" height="8" rx="1" fill="#7f8c8d" />
-      <circle cx="50" cy="50" r="26" fill="none" stroke="url(#coolRing1)" stroke-width="2.5" opacity="0.8">
-        <animate attributeName="r" values="24;26;24" dur="2s" repeatCount="indefinite" />
+
+      <!-- Background Ambient Aura -->
+      <circle cx="50" cy="50" r="45" fill="url(#coolAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
-      <circle cx="50" cy="50" r="18" fill="none" stroke="url(#coolRing2)" stroke-width="2" opacity="0.6">
-        <animate attributeName="r" values="18;16;18" dur="2s" repeatCount="indefinite" />
+
+      <!-- Sleek Liquid Cooler Pump block & Braided Tubes -->
+      <g>
+        <!-- Liquid cooling thick black braided tubes extending to the side -->
+        <!-- Upper Tube -->
+        <path d="M 82 40 C 92 40 98 48 98 60 C 98 72 90 80 82 80" fill="none" stroke="url(#hoseGrad)" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 82 40 C 92 40 98 48 98 60 C 98 72 90 80 82 80" fill="none" stroke="#3498db" stroke-width="1.2" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" values="24;0" dur="1.5s" repeatCount="indefinite" />
+        </path>
+        <!-- Lower Tube -->
+        <path d="M 82 46 C 88 46 92 52 92 60 C 92 68 88 74 82 74" fill="none" stroke="url(#hoseGrad)" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Anodized Metallic Radiator Fitting Joints -->
+        <rect x="76" y="37" width="8" height="6" rx="1.5" fill="#475569" stroke="#3498db" stroke-width="0.8" />
+        <rect x="76" y="43" width="8" height="6" rx="1.5" fill="#475569" stroke="#3498db" stroke-width="0.8" />
+        
+        <!-- Outer CNC Pump Block Chassis Housing -->
+        <rect x="18" y="18" width="64" height="64" rx="16" fill="url(#pumpBodyGrad)" stroke="#1e293b" stroke-width="3" style="filter: drop-shadow(0 0 12px rgba(52, 152, 219, 0.4));" />
+        
+        <!-- Addressable RGB (ARGB) Halo Ring Frame -->
+        <rect x="22" y="22" width="56" height="56" rx="12" fill="none" stroke="url(#coolGrad)" stroke-width="2" style="filter: drop-shadow(0 0 6px #00f2fe);">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" />
+        </rect>
+
+        <!-- Dynamic Circular Liquid Vortex Chamber -->
+        <circle cx="50" cy="50" r="18" fill="#020617" stroke="#3498db" stroke-width="1.2" />
+
+        <!-- Rotating Infinity-Mirror Hologram Rings inside Chamber -->
+        <g transform-origin="50 50">
+          <circle cx="50" cy="50" r="14" fill="none" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="8 12" opacity="0.8">
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="50" cy="50" r="10" fill="none" stroke="#9b59b6" stroke-width="1.2" stroke-dasharray="4 8" opacity="0.6">
+            <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="3s" repeatCount="indefinite" />
+          </circle>
+        </g>
+        
+        <!-- Smart Holographic Digital Temperature Indicator Readout -->
+        <g transform="translate(50, 53)">
+          <!-- Glowing active digital telemetry text -->
+          <text x="0" y="0" font-family="'Outfit', 'Inter', monospace" font-size="6.8" font-weight="bold" fill="#00f2fe" text-anchor="middle" letter-spacing="0.2" style="filter: drop-shadow(0 0 4px #00f2fe); font-family: monospace;">
+            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.2s" repeatCount="indefinite" />
+            38°C
+          </text>
+          <!-- Active status indicator dot -->
+          <circle cx="10" cy="-6" r="0.8" fill="#2ecc71">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" repeatCount="indefinite" />
+          </circle>
+        </g>
+      </g>
+    </svg>`;
+  }
+
+  function getCaseFanIconSvg() {
+    return `<svg width="115" height="115" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.8));">
+      <defs>
+        <!-- Background Ambient Glow -->
+        <radialGradient id="fanAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Addressable RGB Cyber Gradient -->
+        <linearGradient id="argbRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3b82f6" />
+          <stop offset="40%" stop-color="#8b5cf6" />
+          <stop offset="70%" stop-color="#ec4899" />
+          <stop offset="100%" stop-color="#06b6d4" />
+        </linearGradient>
+        <!-- Fan Blade Frosty Translucent Gradient -->
+        <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(59, 130, 246, 0.8)" />
+          <stop offset="50%" stop-color="rgba(139, 92, 246, 0.4)" />
+          <stop offset="100%" stop-color="rgba(236, 72, 153, 0.1)" />
+        </linearGradient>
+      </defs>
+
+      <!-- Background Ambient Glow -->
+      <circle cx="50" cy="50" r="45" fill="url(#fanAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
       </circle>
-      <circle cx="50" cy="50" r="10" fill="none" stroke="url(#coolRing1)" stroke-width="1.5" opacity="0.4">
-        <animate attributeName="r" values="8;11;8" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="50" cy="50" r="5" fill="#00f2fe">
-        <animate attributeName="opacity" values="0.4;1;0.4" dur="1s" repeatCount="indefinite" />
-      </circle>
+
+      <!-- Outer Case Fan Frame Chassis -->
+      <g>
+        <!-- Square structural casing -->
+        <rect x="12" y="12" width="76" height="76" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="2.5" />
+        
+        <!-- Corner mounting screw holes with anti-vibration rubber pads -->
+        <!-- Top Left -->
+        <rect x="15" y="15" width="8" height="8" rx="2" fill="#334155" />
+        <circle cx="19" cy="19" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
+        <!-- Top Right -->
+        <rect x="77" y="15" width="8" height="8" rx="2" fill="#334155" />
+        <circle cx="81" cy="19" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
+        <!-- Bottom Left -->
+        <rect x="15" y="77" width="8" height="8" rx="2" fill="#334155" />
+        <circle cx="19" cy="81" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
+        <!-- Bottom Right -->
+        <rect x="77" y="77" width="8" height="8" rx="2" fill="#334155" />
+        <circle cx="81" cy="81" r="2.2" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.8" />
+
+        <!-- Interior circular chamber cutout -->
+        <circle cx="50" cy="50" r="35" fill="#020617" stroke="#1e293b" stroke-width="1.8" />
+
+        <!-- Outer ARGB Ring Track (Pulsing Glow Halo) -->
+        <circle cx="50" cy="50" r="33.5" fill="none" stroke="url(#argbRainbow)" stroke-width="2" style="filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.7));">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Dynamic High-Velocity Airflow Spinning Blade Assembly -->
+        <g transform-origin="50 50">
+          <!-- Fan Center Hub Cap -->
+          <circle cx="50" cy="50" r="10" fill="#1e293b" stroke="url(#argbRainbow)" stroke-width="1.2" style="filter: drop-shadow(0 0 4px #8b5cf6);" />
+          <circle cx="50" cy="50" r="6" fill="#020617" />
+
+          <!-- Sickle-shaped Frosty Blades -->
+          <g>
+            <path d="M 50 40 C 44 20 22 24 24 38 C 24 44 38 48 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
+            <path d="M 50 60 C 56 80 78 76 76 62 C 76 56 62 52 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
+            <path d="M 40 50 C 20 56 24 78 38 76 C 44 76 48 62 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
+            <path d="M 60 50 C 80 44 76 22 62 24 C 56 24 52 38 50 50 Z" fill="url(#bladeGrad)" opacity="0.85" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" />
+          </g>
+        </g>
+        
+        <!-- Subtle dynamic speed wind sweeps inside the ring -->
+        <circle cx="50" cy="50" r="28" fill="none" stroke="#00f2fe" stroke-width="0.8" stroke-dasharray="8 40" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="2s" repeatCount="indefinite" transform-origin="50 50" />
+        </circle>
+      </g>
     </svg>`;
   }
 
   function getMonitorIconSvg() {
-    return `<svg width="130" height="100" viewBox="0 0 130 100" style="filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.55));">
+    return `<svg width="130" height="100" viewBox="0 0 130 100" style="filter: drop-shadow(0 0 28px rgba(0, 242, 254, 0.85));">
       <defs>
-        <linearGradient id="standGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#fff" />
-          <stop offset="100%" stop-color="#7f8c8d" />
+        <!-- Intense Cyberpunk Ambilight Backlight Glow -->
+        <radialGradient id="monitorAmbiGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.38" />
+          <stop offset="60%" stop-color="#9b59b6" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Sleek Brushed Aluminum Stand -->
+        <linearGradient id="heavyStand" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#64748b" />
+          <stop offset="50%" stop-color="#334155" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </linearGradient>
+        <!-- Deep Space Cyber Screen Contrast -->
+        <linearGradient id="cyberScreenContrast" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#020617" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <!-- Addressable RGB accent gradient for bezel -->
+        <linearGradient id="argbMonitorBezel" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00f2fe">
+            <animate attributeName="stop-color" values="#00f2fe;#ec4899;#a55eea;#00f2fe" dur="4s" repeatCount="indefinite" />
+          </stop>
+          <stop offset="100%" stop-color="#ec4899">
+            <animate attributeName="stop-color" values="#ec4899;#a55eea;#00f2fe;#ec4899" dur="4s" repeatCount="indefinite" />
+          </stop>
         </linearGradient>
       </defs>
-      <path d="M 55,62 L 40,86 L 90,86 L 75,62 Z" fill="url(#standGrad)" />
-      <rect x="5" y="14" width="120" height="50" rx="6" fill="#111827" stroke="#fff" stroke-width="2.5" />
-      <rect x="8" y="17" width="114" height="44" rx="3" fill="#0f172a" />
-      <path d="M 12 39 Q 25 15 38 39 T 64 39 T 90 39 T 116 39" fill="none" stroke="#00f2fe" stroke-width="2.5">
-        <animate attributeName="d" values="M 12 39 Q 25 15 38 39 T 64 39 T 90 39 T 116 39; M 12 39 Q 25 60 38 39 T 64 39 T 90 39 T 116 39; M 12 39 Q 25 15 38 39 T 64 39 T 90 39 T 116 39" dur="2s" repeatCount="indefinite" />
-      </path>
-      <line x1="8" y1="39" x2="122" y2="39" stroke="#fff" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.3" />
-      <g fill="#2ecc71" opacity="0.8">
-        <rect x="94" y="48" width="4" height="8" rx="0.5">
-          <animate attributeName="height" values="8;2;8" dur="0.8s" repeatCount="indefinite" />
-        </rect>
-        <rect x="100" y="48" width="4" height="8" rx="0.5">
-          <animate attributeName="height" values="4;10;4" dur="1s" repeatCount="indefinite" />
-        </rect>
-        <rect x="106" y="48" width="4" height="8" rx="0.5">
-          <animate attributeName="height" values="10;5;10" dur="0.6s" repeatCount="indefinite" />
-        </rect>
+
+      <!-- Background Ambient Backlight Glow -->
+      <rect x="5" y="8" width="120" height="60" rx="30" fill="url(#monitorAmbiGlow)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </rect>
+
+      <!-- Advanced Dual-Joint Ergonomic Base Stand -->
+      <g>
+        <!-- Stand Pillar Column -->
+        <path d="M 65,56 L 55,84 L 75,84 Z" fill="url(#heavyStand)" stroke="#1e293b" stroke-width="1.2" />
+        <path d="M 65,56 L 62,84 H 68 Z" fill="rgba(255,255,255,0.08)" />
+        
+        <!-- Angular CNC Machined Support Feet -->
+        <path d="M 30,88 L 65,83 L 100,88 L 65,85 Z" fill="#0f172a" stroke="#00f2fe" stroke-width="1.8" style="filter: drop-shadow(0 0 6px rgba(0,242,254,0.6));" />
+        <line x1="65" y1="83" x2="65" y2="88" stroke="#00f2fe" stroke-width="0.8" opacity="0.8" />
+      </g>
+      
+      <!-- 1000R Super Ultrawide Curved Monitor Shell -->
+      <g>
+        <!-- Premium Steel Curved Bezel Case -->
+        <path d="M 5,16 C 35,8 95,8 125,16 L 125,56 C 95,64 35,64 5,56 Z" fill="#1e293b" stroke="url(#argbMonitorBezel)" stroke-width="2.2" style="filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));" />
+        
+        <!-- Active OLED Screen Substrate Matrix -->
+        <path d="M 7,18 C 36,11 94,11 123,18 L 123,53 C 94,60 36,60 7,53 Z" fill="url(#cyberScreenContrast)" />
+
+        <!-- Grid Matrix Alignment Markers (Holographic Overlay) -->
+        <path d="M 7,34 C 36,29 94,29 123,34 M 7,40 C 36,35 94,35 123,40" fill="none" stroke="rgba(0, 242, 254, 0.08)" stroke-width="0.6" stroke-dasharray="2 4" />
+        <line x1="35" y1="15" x2="35" y2="57" stroke="rgba(0, 242, 254, 0.05)" stroke-width="0.6" stroke-dasharray="2 4" />
+        <line x1="95" y1="15" x2="95" y2="57" stroke="rgba(0, 242, 254, 0.05)" stroke-width="0.6" stroke-dasharray="2 4" />
+
+        <!-- High-Performance Interactive Neon Wallpaper Waves -->
+        <!-- Neon Cyan High-Speed Wave -->
+        <path d="M 12,35 Q 32,15 48,35 T 84,35 T 118,35" fill="none" stroke="#00f2fe" stroke-width="2.2" stroke-linecap="round" opacity="0.9" style="filter: drop-shadow(0 0 4px #00f2fe);">
+          <animate attributeName="d" values="
+            M 12,35 Q 32,15 48,35 T 84,35 T 118,35; 
+            M 12,35 Q 32,50 48,35 T 84,35 T 118,35; 
+            M 12,35 Q 32,15 48,35 T 84,35 T 118,35" 
+            dur="1.8s" repeatCount="indefinite" />
+        </path>
+
+        <!-- Hot Pink High-Frequency Wave -->
+        <path d="M 12,35 Q 32,48 50,35 T 88,35 T 118,35" fill="none" stroke="#ec4899" stroke-width="1.5" stroke-linecap="round" opacity="0.7" style="filter: drop-shadow(0 0 3px #ec4899);">
+          <animate attributeName="d" values="
+            M 12,35 Q 32,48 50,35 T 88,35 T 118,35; 
+            M 12,35 Q 32,8 50,35 T 88,35 T 118,35; 
+            M 12,35 Q 32,48 50,35 T 88,35 T 118,35" 
+            dur="2.4s" repeatCount="indefinite" />
+        </path>
+
+        <!-- Floating UI HUD Crosshair Core (Center Sight) -->
+        <g transform="translate(65, 34)" opacity="0.8">
+          <circle cx="0" cy="0" r="3" fill="none" stroke="#00f2fe" stroke-width="0.8" />
+          <line x1="-5" y1="0" x2="-2" y2="0" stroke="#00f2fe" stroke-width="0.8" />
+          <line x1="2" y1="0" x2="5" y2="0" stroke="#00f2fe" stroke-width="0.8" />
+          <line x1="0" y1="-5" x2="0" y2="-2" stroke="#00f2fe" stroke-width="0.8" />
+          <line x1="0" y1="2" x2="0" y2="5" stroke="#00f2fe" stroke-width="0.8" />
+        </g>
+
+        <!-- Multi-Channel Dynamic Equalizer Towers (Telemetry displays) -->
+        <g fill="#10b981" opacity="0.9" style="filter: drop-shadow(0 0 2px #10b981);">
+          <rect x="98" y="42" width="2.2" height="7" rx="0.6">
+            <animate attributeName="height" values="7;2;7" dur="0.7s" repeatCount="indefinite" />
+          </rect>
+          <rect x="102" y="42" width="2.2" height="9" rx="0.6" fill="#00f2fe">
+            <animate attributeName="height" values="3;10;3" dur="1s" repeatCount="indefinite" />
+          </rect>
+          <rect x="106" y="42" width="2.2" height="8" rx="0.6" fill="#ec4899">
+            <animate attributeName="height" values="8;4;8" dur="0.5s" repeatCount="indefinite" />
+          </rect>
+          <rect x="110" y="42" width="2.2" height="6" rx="0.6">
+            <animate attributeName="height" values="2;8;2" dur="0.9s" repeatCount="indefinite" />
+          </rect>
+        </g>
+
+        <!-- Dynamic telemetry indicators (Left corner) -->
+        <g opacity="0.7">
+          <text x="14" y="24" font-family="monospace" font-size="4" font-weight="bold" fill="#00f2fe">
+            240Hz
+          </text>
+          <text x="14" y="29" font-family="monospace" font-size="3" fill="#fff" opacity="0.8">
+            OLED 32:9
+          </text>
+        </g>
+
+        <!-- Active Breathing Status LED Center Bezel Indicator -->
+        <circle cx="65" cy="59.5" r="1.5" fill="#00f2fe" style="filter: drop-shadow(0 0 3px #00f2fe);">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite" />
+        </circle>
       </g>
     </svg>`;
   }
 
   function getKeyboardIconSvg() {
-    return `<svg width="130" height="70" viewBox="0 0 130 70" style="filter: drop-shadow(0 0 15px rgba(231, 76, 60, 0.6));">
+    return `<svg width="130" height="70" viewBox="0 0 130 70" style="filter: drop-shadow(0 0 25px rgba(255, 0, 127, 0.75));">
       <defs>
-        <linearGradient id="kbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ff007f" />
-          <stop offset="100%" stop-color="#e74c3c" />
+        <!-- Ambient Underglow -->
+        <radialGradient id="kbAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff007f" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#00f2fe" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Keyboard CNC Case Gradient -->
+        <linearGradient id="kbCaseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2c3e50" />
+          <stop offset="50%" stop-color="#1a252f" />
+          <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
+        <!-- Premium Brass Accent Weight -->
+        <linearGradient id="brassWeight" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fed330" />
+          <stop offset="50%" stop-color="#f7b731" />
+          <stop offset="100%" stop-color="#fed330" />
+        </linearGradient>
+        <!-- Keycaps Gradients -->
+        <linearGradient id="magentaKey" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ff007f" />
+          <stop offset="100%" stop-color="#c1005b" />
+        </linearGradient>
+        <linearGradient id="cyanKey" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00f2fe" />
+          <stop offset="100%" stop-color="#00a8ff" />
+        </linearGradient>
+        <linearGradient id="darkKey" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2d3748" />
+          <stop offset="100%" stop-color="#1a202c" />
+        </linearGradient>
+        <!-- Metal Knob Gradient -->
+        <radialGradient id="knobGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="60%" stop-color="#4a5568" />
+          <stop offset="100%" stop-color="#1a202c" />
+        </radialGradient>
       </defs>
-      <rect x="5" y="16" width="120" height="38" rx="5" fill="#1e293b" stroke="url(#kbGrad)" stroke-width="2.5" />
-      <g fill="#e74c3c" opacity="0.85">
-        <rect x="12" y="22" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.0s" repeatCount="indefinite" />
+
+      <!-- Background Ambient Aura Underglow -->
+      <rect x="2" y="8" width="126" height="54" rx="27" fill="url(#kbAura)">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite" />
+      </rect>
+
+      <!-- Premium Mechanical Keyboard Case -->
+      <g>
+        <!-- CNC Anodized Aluminum Outer Frame -->
+        <rect x="5" y="12" width="120" height="46" rx="6" fill="url(#kbCaseGrad)" stroke="#ff007f" stroke-width="2" style="filter: drop-shadow(0 0 10px rgba(255, 0, 127, 0.4));" />
+        
+        <!-- Brass Weight strip highlight at the top border -->
+        <rect x="15" y="10" width="100" height="2" rx="1" fill="url(#brassWeight)" opacity="0.9" />
+
+        <!-- Keycaps Matrix layout -->
+        
+        <!-- Row 1: Esc, Function Keys, Knob -->
+        <!-- Escape Key -->
+        <rect x="10" y="17" width="8" height="6" rx="1.5" fill="url(#magentaKey)" stroke="#fff" stroke-width="0.3" />
+        
+        <!-- Top row number keys -->
+        <rect x="20" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="28" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="36" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="44" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="52" y="17" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="60" y="17" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="68" y="17" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="76" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="84" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="92" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="100" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Backspace Key -->
+        <rect x="108" y="17" width="12" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+
+        <!-- Row 2: Tab, QWERTY, Enter -->
+        <!-- Tab Key -->
+        <rect x="10" y="25" width="10" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- QWERTY alphas -->
+        <rect x="22" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="30" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="38" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="46" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="54" y="25" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="62" y="25" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="70" y="25" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="78" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="86" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="94" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="102" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Custom Enter Key -->
+        <rect x="110" y="25" width="10" height="6" rx="1.5" fill="url(#magentaKey)" stroke="#fff" stroke-width="0.3" />
+
+        <!-- Row 3: Caps, ASDF, Space / Shifts -->
+        <!-- Caps Lock Key -->
+        <rect x="10" y="33" width="12" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- ASDF alphas -->
+        <rect x="24" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="32" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="40" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="48" y="33" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="56" y="33" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="64" y="33" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="72" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="80" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="88" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <rect x="96" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Shift Right -->
+        <rect x="104" y="33" width="16" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+
+        <!-- Row 4: Bottom row / spacebar -->
+        <!-- Ctrl Left -->
+        <rect x="10" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Win Left -->
+        <rect x="20" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Alt Left -->
+        <rect x="30" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        
+        <!-- Glowing Spacebar with dynamic breathing breathing animation -->
+        <rect x="40" y="41" width="50" height="6" rx="1.5" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.4" style="filter: drop-shadow(0 0 6px #00f2fe);">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
         </rect>
-        <rect x="26" y="22" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.1s" repeatCount="indefinite" />
-        </rect>
-        <rect x="40" y="22" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.2s" repeatCount="indefinite" />
-        </rect>
-        <rect x="54" y="22" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.3s" repeatCount="indefinite" />
-        </rect>
-        <rect x="68" y="22" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.4s" repeatCount="indefinite" />
-        </rect>
-        <rect x="82" y="22" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.5s" repeatCount="indefinite" />
-        </rect>
-        <rect x="96" y="22" width="22" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.6s" repeatCount="indefinite" />
-        </rect>
-        <rect x="12" y="34" width="16" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.1s" repeatCount="indefinite" />
-        </rect>
-        <rect x="32" y="34" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.2s" repeatCount="indefinite" />
-        </rect>
-        <rect x="46" y="34" width="38" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.3s" repeatCount="indefinite" />
-        </rect>
-        <rect x="88" y="34" width="10" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.4s" repeatCount="indefinite" />
-        </rect>
-        <rect x="102" y="34" width="16" height="8" rx="1.5">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" begin="0.5s" repeatCount="indefinite" />
-        </rect>
+
+        <!-- Alt Right -->
+        <rect x="92" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- FN Key -->
+        <rect x="102" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Ctrl Right -->
+        <rect x="112" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+
+        <!-- Rotary CNC Metal Volume Encoder Knob at top right -->
+        <g transform="translate(114, 6)">
+          <circle cx="5" cy="5" r="4.5" fill="url(#knobGrad)" stroke="#ff007f" stroke-width="0.8" style="filter: drop-shadow(0 0 4px #ff007f);" />
+          <line x1="5" y1="5" x2="5" y2="1.5" stroke="#fff" stroke-width="0.6" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite" transform-origin="5 5" />
+          </line>
+        </g>
+        
+        <!-- Subtle power / connection indicators -->
+        <g>
+          <circle cx="8" cy="8" r="1" fill="#00f2fe">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="12" cy="8" r="1" fill="#ff007f">
+            <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite" />
+          </circle>
+        </g>
       </g>
     </svg>`;
   }
 
   function getMouseIconSvg() {
-    return `<svg width="80" height="110" viewBox="0 0 80 110" style="filter: drop-shadow(0 0 15px rgba(241, 196, 15, 0.6));">
-      <rect x="18" y="15" width="44" height="80" rx="22" fill="#1e293b" stroke="#f1c40f" stroke-width="3" />
-      <line x1="40" y1="15" x2="40" y2="48" stroke="#f1c40f" stroke-width="2.5" />
-      <path d="M 18,48 Q 40,56 62,48" fill="none" stroke="#f1c40f" stroke-width="1.5" />
-      <rect x="37" y="24" width="6" height="14" rx="3" fill="#fff" style="filter: drop-shadow(0 0 6px #f1c40f);">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite" />
-      </rect>
-      <polygon points="40,68 46,78 34,78" fill="#f1c40f">
-        <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="scale" values="0.9;1.15;0.9" dur="2s" repeatCount="indefinite" transform-origin="40 73" />
-      </polygon>
+    return `<svg width="80" height="110" viewBox="0 0 80 110" style="filter: drop-shadow(0 0 25px rgba(241, 196, 15, 0.8));">
+      <defs>
+        <!-- Background glow -->
+        <radialGradient id="mouseAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f1c40f" stop-opacity="0.35" />
+          <stop offset="70%" stop-color="#e67e22" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <!-- Dark shell gradient -->
+        <linearGradient id="mouseShell" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2d3748" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <!-- RGB neon tracks -->
+        <linearGradient id="neonTrack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f1c40f" />
+          <stop offset="100%" stop-color="#e67e22" />
+        </linearGradient>
+      </defs>
+
+      <!-- Ambient Underglow -->
+      <circle cx="40" cy="55" r="40" fill="url(#mouseAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Ultra-Premium Ergonomic Gaming Mouse Shell -->
+      <g>
+        <!-- Left Wing Thumb Rest Extension -->
+        <path d="M 12 65 Q 10 75 14 85 L 24 92 Z" fill="#1a202c" stroke="#f1c40f" stroke-width="1.2" opacity="0.9" />
+        <!-- Right Wing Flare -->
+        <path d="M 68 65 Q 70 75 66 85 L 56 92 Z" fill="#1a202c" stroke="#f1c40f" stroke-width="1.2" opacity="0.9" />
+        
+        <!-- Main Mouse Chassis Base -->
+        <rect x="18" y="15" width="44" height="80" rx="22" fill="url(#mouseShell)" stroke="url(#neonTrack)" stroke-width="2.2" />
+
+        <!-- Left & Right Split-Trigger Clickers -->
+        <!-- Left click trigger -->
+        <path d="M 19 36 L 19 19 C 24 16 32 15 39 15 L 39 48 Q 28 48 19 36" fill="#1a202c" stroke="#f1c40f" stroke-width="0.8" />
+        <!-- Right click trigger -->
+        <path d="M 61 36 L 61 19 C 56 16 48 15 41 15 L 41 48 Q 52 48 61 36" fill="#1a202c" stroke="#f1c40f" stroke-width="0.8" />
+
+        <!-- Center Tech Divider Path -->
+        <line x1="40" y1="15" x2="40" y2="48" stroke="#f1c40f" stroke-width="1" opacity="0.8" />
+        
+        <!-- Dynamic Glowing Side Strips (Light bars) -->
+        <path d="M 17 52 Q 22 75 24 88" fill="none" stroke="#f1c40f" stroke-width="1.8" style="filter: drop-shadow(0 0 5px #f1c40f);">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite" />
+        </path>
+        <path d="M 63 52 Q 58 75 56 88" fill="none" stroke="#f1c40f" stroke-width="1.8" style="filter: drop-shadow(0 0 5px #f1c40f);">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite" />
+        </path>
+
+        <!-- Glowing Knurled Metallic Scroll Wheel -->
+        <g>
+          <rect x="37" y="22" width="6" height="15" rx="3" fill="#0f172a" stroke="#f1c40f" stroke-width="1.2" />
+          <rect x="39" y="24" width="2" height="11" fill="#fff" style="filter: drop-shadow(0 0 6px #f1c40f);">
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="1.2s" repeatCount="indefinite" />
+          </rect>
+        </g>
+
+        <!-- Honeycomb breathing thermal mesh on palm rest -->
+        <g opacity="0.25">
+          <polygon points="36,65 40,62 44,65 44,70 40,73 36,70" fill="#f1c40f" />
+          <polygon points="30,72 34,69 38,72 38,77 34,80 30,77" fill="#f1c40f" />
+          <polygon points="42,72 46,69 50,72 50,77 46,80 42,77" fill="#f1c40f" />
+        </g>
+        
+        <!-- Cybernetic Winged Brand Logo (Pulsating) -->
+        <polygon points="40,76 47,84 33,84" fill="url(#neonTrack)" style="filter: drop-shadow(0 0 6px #f1c40f);">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
+          <animateTransform attributeName="transform" type="scale" values="0.9;1.15;0.9" dur="2s" repeatCount="indefinite" transform-origin="40 80" />
+        </polygon>
+      </g>
     </svg>`;
   }
 
   function getPeripheralIconSvg() {
-    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.7));">
+    return `<svg width="100" height="100" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 25px rgba(155, 89, 182, 0.75));">
       <defs>
         <linearGradient id="periGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#9b59b6" />
           <stop offset="100%" stop-color="#3498db" />
         </linearGradient>
+        <radialGradient id="periAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#9b59b6" stop-opacity="0.3" />
+          <stop offset="80%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
       </defs>
-      <circle cx="50" cy="50" r="38" fill="none" stroke="#9b59b6" stroke-width="1" stroke-dasharray="8 6" opacity="0.5">
+
+      <!-- Background Pulse Aura -->
+      <circle cx="50" cy="50" r="45" fill="url(#periAura)">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Rotating Outer HUD Track -->
+      <circle cx="50" cy="50" r="38" fill="none" stroke="#9b59b6" stroke-width="1.2" stroke-dasharray="8 6" opacity="0.5">
         <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" transform-origin="50 50" />
       </circle>
-      <circle cx="50" cy="50" r="32" fill="none" stroke="#3498db" stroke-width="1" stroke-dasharray="4 8" opacity="0.5">
+      <circle cx="50" cy="50" r="32" fill="none" stroke="#3498db" stroke-width="1.2" stroke-dasharray="4 8" opacity="0.5">
         <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite" transform-origin="50 50" />
       </circle>
-      <polygon points="50,22 74,36 74,64 50,78 26,64 26,36" fill="url(#periGrad)" stroke="#fff" stroke-width="1.5">
-        <animate attributeName="opacity" values="0.75;1;0.75" dur="3s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2s" repeatCount="indefinite" />
-      </polygon>
-      <circle cx="50" cy="50" r="4" fill="#fff">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2s" repeatCount="indefinite" />
-      </circle>
+
+      <!-- Holographic Sci-Fi Core Hexagon -->
+      <g>
+        <polygon points="50,22 74,36 74,64 50,78 26,64 26,36" fill="url(#periGrad)" stroke="#fff" stroke-width="1.8">
+          <animate attributeName="opacity" values="0.75;1;0.75" dur="3s" repeatCount="indefinite" />
+          <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2s" repeatCount="indefinite" />
+        </polygon>
+        <circle cx="50" cy="50" r="4" fill="#fff">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2s" repeatCount="indefinite" />
+        </circle>
+      </g>
     </svg>`;
   }
 
   // --- Password Reset Handler from Settings ---
-  window.handleSettingChangePassword = function(event) {
+  window.handleSettingChangePassword = function (event) {
     if (event) event.preventDefault();
     const usernameInput = document.getElementById("setting-pwd-username").value.trim();
     const newPwd = document.getElementById("setting-pwd-new").value.trim();
-    
+
     if (!usernameInput || !newPwd) {
       alert("⚠️ Mangyaring ilagay ang Username/ID at ang iyong New Password.");
       return;
     }
-    
+
     const users = JSON.parse(localStorage.getItem("users") || "{}");
     let foundEmail = null;
     const lowerInput = usernameInput.toLowerCase();
-    
+
     for (const email in users) {
       const u = users[email];
       const uPrefix = email.split("@")[0].toLowerCase();
-      
+
       if (email.toLowerCase() === lowerInput) {
         foundEmail = email;
         break;
@@ -5792,7 +8239,7 @@ document.addEventListener("DOMContentLoaded", () => {
         break;
       }
     }
-    
+
     // Fallback: Check if it's the current user's active session public ID
     if (!foundEmail) {
       const currentPublicId = localStorage.getItem("userPublicId");
@@ -5806,7 +8253,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     }
-    
+
     // Check if it's Admin Richard
     if (!foundEmail && (lowerInput === "richard" || lowerInput === "admin richard")) {
       localStorage.setItem("admin_password", newPwd);
@@ -5815,7 +8262,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (form) form.reset();
       return;
     }
-    
+
     if (foundEmail) {
       users[foundEmail].password = newPwd;
       localStorage.setItem("users", JSON.stringify(users));
@@ -5827,4 +8274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+
+
 });
+
