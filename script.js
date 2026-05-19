@@ -327,37 +327,40 @@ document.addEventListener("DOMContentLoaded", () => {
       navLinks.forEach((n) => n.classList.remove("active"));
       link.classList.add("active");
 
+      // Render the content FIRST before displaying the section
+      // This prevents the "double spawn" or flashing animation glitch
+      if (targetId === "dashboard-view") {
+        if (typeof window.renderDashboard === "function") window.renderDashboard();
+      }
+      if (targetId === "inventory-view") {
+        renderInventory();
+      }
+      if (targetId === "user-inventory-view") {
+        if (typeof window.renderUserInventory === "function") window.renderUserInventory();
+      }
+      if (targetId === "market-view") {
+        renderMarket();
+      }
+      if (targetId === "profile-view") {
+        renderProfile();
+      }
+      if (targetId === "admin-users-view") {
+        if (typeof window.renderAdminUsers === "function") window.renderAdminUsers();
+      }
+      if (targetId === "admin-store-view") {
+        if (typeof window.renderAdminStore === "function") window.renderAdminStore();
+      }
+
       viewSections.forEach((section) => {
         section.classList.remove("active");
         section.classList.add("hidden");
       });
-      document.getElementById(targetId).classList.remove("hidden");
-      document.getElementById(targetId).classList.add("active");
-
-      // Defer heavy rendering to let tab transition play at 60fps
-      setTimeout(() => {
-        if (targetId === "dashboard-view") {
-          if (typeof window.renderDashboard === "function") window.renderDashboard();
-        }
-        if (targetId === "inventory-view") {
-          renderInventory();
-        }
-        if (targetId === "user-inventory-view") {
-          if (typeof window.renderUserInventory === "function") window.renderUserInventory();
-        }
-        if (targetId === "market-view") {
-          renderMarket();
-        }
-        if (targetId === "profile-view") {
-          renderProfile();
-        }
-        if (targetId === "admin-users-view") {
-          if (typeof window.renderAdminUsers === "function") window.renderAdminUsers();
-        }
-        if (targetId === "admin-store-view") {
-          if (typeof window.renderAdminStore === "function") window.renderAdminStore();
-        }
-      }, 50);
+      
+      // Use requestAnimationFrame to ensure DOM is updated before adding animation classes
+      requestAnimationFrame(() => {
+        document.getElementById(targetId).classList.remove("hidden");
+        document.getElementById(targetId).classList.add("active");
+      });
     });
   });
 
@@ -2199,6 +2202,11 @@ document.addEventListener("DOMContentLoaded", () => {
             </span>
           </div>
         </div>
+        <div class="mkt-card-icon-container" style="height: 110px; display: flex; justify-content: center; align-items: center; background: rgba(0, 0, 0, 0.18); border-radius: 12px; margin: 12px 0; border: 1px solid rgba(255, 255, 255, 0.05); position: relative; overflow: hidden;">
+          <div class="mkt-card-icon-wrapper">
+            ${getStaticIconHtml(enriched.category)}
+          </div>
+        </div>
         
         <h3 class="mkt-card-title font-bold" title="${enriched.name}">${enriched.category} ${enriched.name} (Qty: ${enriched.quantity})</h3>
         
@@ -3160,7 +3168,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
 
-        /* 1. 3D Perspective card configurations & tilting */
+        /* 1. Premium Glassmorphic Card Configurations */
         .profile-identity-card {
           transform-style: preserve-3d;
           perspective: 1000px;
@@ -3175,26 +3183,51 @@ document.addEventListener("DOMContentLoaded", () => {
         .profile-stat-card {
           transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           animation: profileCardEntrance 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.15)) !important;
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
         }
         .profile-stat-card:hover {
           transform: translateY(-8px) scale(1.025);
           box-shadow: 0 18px 35px rgba(0, 242, 254, 0.18) !important;
         }
-        .profile-details-card {
+        .profile-details-card, .profile-history-card {
           transform-style: preserve-3d;
           perspective: 1000px;
-          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           animation: profileCardEntrance 0.88s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.2)) !important;
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+          border-radius: 18px !important;
+          position: relative;
+          overflow: hidden;
         }
+        
+        .profile-details-card::before, .profile-history-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 50%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+          transform: skewX(-20deg);
+          transition: 0.5s;
+          z-index: 0;
+        }
+
+        .profile-details-card:hover::before, .profile-history-card:hover::before {
+          left: 150%;
+        }
+
         .profile-details-card:hover {
           border-color: rgba(168, 85, 247, 0.45) !important;
-          box-shadow: 0 30px 60px rgba(168, 85, 247, 0.22) !important;
+          box-shadow: 0 25px 60px rgba(168, 85, 247, 0.22) !important;
           transform: translateY(-4px) rotateX(1deg) rotateY(-0.5deg);
         }
-        .profile-history-card {
-          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-          animation: profileCardEntrance 0.98s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
+        
         .profile-history-card:hover {
           border-color: rgba(0, 242, 254, 0.35) !important;
           box-shadow: 0 25px 50px rgba(0, 242, 254, 0.18) !important;
@@ -3205,10 +3238,28 @@ document.addEventListener("DOMContentLoaded", () => {
           opacity: 0;
         }
 
-        /* 2. Glass-Pill Capsule Shimmer Scanline styling */
+        /* 2. Premium Pill Capsule / Settings Row styling */
         .profile-pill-capsule {
           position: relative;
           overflow: hidden;
+          background: rgba(255, 255, 255, 0.02) !important;
+          border: 1px solid rgba(255, 255, 255, 0.05) !important;
+          border-radius: 12px !important;
+          padding: 14px 18px !important;
+          font-weight: 700 !important;
+          font-size: 0.95rem !important;
+          color: white !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: 12px !important;
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .profile-pill-capsule:hover {
+          transform: translateX(6px);
+          background: rgba(255, 255, 255, 0.04) !important;
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
         }
         .profile-pill-capsule::before {
           content: "";
@@ -5426,26 +5477,19 @@ document.addEventListener("DOMContentLoaded", () => {
         // If costPrice is not defined, fallback to price as an estimate
         totalSpend += ((item.costPrice || item.price) * item.quantity);
         
-        // Total Revenue = price (potential revenue if sold) * quantity
+        // Potential Revenue = price (potential revenue if sold) * quantity
         totalRevenue += (item.price * item.quantity);
       }
     });
 
-    // Calculate actual sales revenue from completed sales in the logs
-    let actualSalesRevenue = 0;
-    logs.forEach((log) => {
-      if (log.user === currentUser && log.action.includes("Item Sold")) {
-        const m = log.amountQty.match(/Total:\s*\$([0-9.]+)/i);
-        if (m) {
-          actualSalesRevenue += parseFloat(m[1]);
-        }
-      }
-    });
-    totalRevenue += actualSalesRevenue;
+    let estProfit = totalRevenue - totalSpend;
 
     // Update DOM elements
-    const revEl = document.getElementById("dash-total-revenue");
-    if (revEl) revEl.textContent = `$${totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const profitEl = document.getElementById("dash-total-profit");
+    if (profitEl) profitEl.textContent = `$${estProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    const spentDetailEl = document.getElementById("dash-spent-detail");
+    if (spentDetailEl) spentDetailEl.textContent = `$${totalSpend.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
     const spendEl = document.getElementById("dash-total-spend");
     if (spendEl) spendEl.textContent = `$${totalSpend.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -7960,153 +8004,180 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function getKeyboardIconSvg() {
-    return `<svg width="130" height="70" viewBox="0 0 130 70" style="filter: drop-shadow(0 0 25px rgba(255, 0, 127, 0.75));">
+    return `<svg width="130" height="80" viewBox="0 0 130 80" style="filter: drop-shadow(0 5px 15px rgba(0, 242, 254, 0.5));">
       <defs>
-        <!-- Ambient Underglow -->
-        <radialGradient id="kbAura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ff007f" stop-opacity="0.35" />
-          <stop offset="60%" stop-color="#00f2fe" stop-opacity="0.1" />
-          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        <!-- Intense Cyber Glow -->
+        <radialGradient id="kbGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.7"/>
+          <stop offset="50%" stop-color="#a855f7" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0"/>
         </radialGradient>
-        <!-- Keyboard CNC Case Gradient -->
-        <linearGradient id="kbCaseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#2c3e50" />
-          <stop offset="50%" stop-color="#1a252f" />
-          <stop offset="100%" stop-color="#0f172a" />
+        
+        <!-- White/Silver Aluminum Chassis -->
+        <linearGradient id="kbChassis" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#e2e8f0"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
         </linearGradient>
-        <!-- Premium Brass Accent Weight -->
-        <linearGradient id="brassWeight" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#fed330" />
-          <stop offset="50%" stop-color="#f7b731" />
-          <stop offset="100%" stop-color="#fed330" />
+
+        <!-- Dynamic RGB Strip -->
+        <linearGradient id="rgbStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00f2fe">
+            <animate attributeName="stop-color" values="#00f2fe;#f43f5e;#a855f7;#00f2fe" dur="2s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="50%" stop-color="#f43f5e">
+            <animate attributeName="stop-color" values="#f43f5e;#a855f7;#00f2fe;#f43f5e" dur="2s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="100%" stop-color="#a855f7">
+            <animate attributeName="stop-color" values="#a855f7;#00f2fe;#f43f5e;#a855f7" dur="2s" repeatCount="indefinite"/>
+          </stop>
         </linearGradient>
-        <!-- Keycaps Gradients -->
-        <linearGradient id="magentaKey" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ff007f" />
-          <stop offset="100%" stop-color="#c1005b" />
+
+        <!-- White Alpha Keys -->
+        <linearGradient id="keyBase" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#64748b"/>
+          <stop offset="100%" stop-color="#475569"/>
         </linearGradient>
-        <linearGradient id="cyanKey" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#00f2fe" />
-          <stop offset="100%" stop-color="#00a8ff" />
+        <linearGradient id="keyTop" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#f1f5f9"/>
         </linearGradient>
-        <linearGradient id="darkKey" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#2d3748" />
-          <stop offset="100%" stop-color="#1a202c" />
+        
+        <!-- Neon Pink/Magenta Accent Keys -->
+        <linearGradient id="accentKeyBase" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#be123c"/>
+          <stop offset="100%" stop-color="#881337"/>
         </linearGradient>
-        <!-- Metal Knob Gradient -->
-        <radialGradient id="knobGrad" cx="40%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="60%" stop-color="#4a5568" />
-          <stop offset="100%" stop-color="#1a202c" />
-        </radialGradient>
+        <linearGradient id="accentKeyTop" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f43f5e"/>
+          <stop offset="100%" stop-color="#e11d48"/>
+        </linearGradient>
+        
+        <!-- Cyan Modifiers -->
+        <linearGradient id="modKeyBase" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0369a1"/>
+          <stop offset="100%" stop-color="#075985"/>
+        </linearGradient>
+        <linearGradient id="modKeyTop" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0ea5e9"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
       </defs>
+      
+      <style>
+        .kb { fill: url(#keyBase); stroke: #334155; stroke-width: 0.4px; stroke-linejoin: round; }
+        .kt { fill: url(#keyTop); stroke: #cbd5e1; stroke-width: 0.3px; stroke-linejoin: round; }
+        .ab { fill: url(#accentKeyBase); stroke: #4c0519; stroke-width: 0.4px; stroke-linejoin: round; }
+        .at { fill: url(#accentKeyTop); stroke: #fda4af; stroke-width: 0.3px; stroke-linejoin: round; }
+        .mb { fill: url(#modKeyBase); stroke: #082f49; stroke-width: 0.4px; stroke-linejoin: round; }
+        .mt { fill: url(#modKeyTop); stroke: #7dd3fc; stroke-width: 0.3px; stroke-linejoin: round; }
+      </style>
 
-      <!-- Background Ambient Aura Underglow -->
-      <rect x="2" y="8" width="126" height="54" rx="27" fill="url(#kbAura)">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite" />
-      </rect>
+      <!-- Ambient Glow -->
+      <ellipse cx="65" cy="40" rx="58" ry="32" fill="url(#kbGlow)">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" />
+      </ellipse>
 
-      <!-- Premium Mechanical Keyboard Case -->
+      <!-- Premium Cable/Coil in bright Cyan -->
+      <path d="M 65 18 C 65 5 50 10 50 2 C 50 -6 80 -6 80 2" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" />
+      <path d="M 65 18 C 65 5 50 10 50 2 C 50 -6 80 -6 80 2" fill="none" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round" />
+
+      <!-- Keyboard Chassis -->
+      <path d="M 12 18 L 118 18 C 122 18 124 20 124 24 L 122 62 C 122 66 118 68 114 68 L 16 68 C 12 68 8 66 8 62 L 6 24 C 6 20 8 18 12 18 Z" fill="url(#kbChassis)" stroke="#0ea5e9" stroke-width="1.5" style="filter: drop-shadow(0 0 5px rgba(14,165,233,0.5));" />
+      
+      <!-- Wrist Rest -->
+      <path d="M 16 68 L 114 68 L 110 76 L 20 76 Z" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1"/>
+
+      <!-- RGB Edge Lighting under the case -->
+      <path d="M 14 68 L 116 68" fill="none" stroke="url(#rgbStrip)" stroke-width="3" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(244,63,94,0.9));"/>
+
+      <!-- Inner Tray -->
+      <rect x="14" y="24" width="102" height="38" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+
+      <!-- 3D Keys -->
+      <!-- Row 1 -->
       <g>
-        <!-- CNC Anodized Aluminum Outer Frame -->
-        <rect x="5" y="12" width="120" height="46" rx="6" fill="url(#kbCaseGrad)" stroke="#ff007f" stroke-width="2" style="filter: drop-shadow(0 0 10px rgba(255, 0, 127, 0.4));" />
+        <rect x="16" y="26" width="7" height="6" rx="1" class="ab"/><rect x="16.5" y="26" width="6" height="4.5" rx="1" class="at"/>
         
-        <!-- Brass Weight strip highlight at the top border -->
-        <rect x="15" y="10" width="100" height="2" rx="1" fill="url(#brassWeight)" opacity="0.9" />
+        <rect x="25" y="26" width="6" height="6" rx="1" class="kb"/><rect x="25.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="33" y="26" width="6" height="6" rx="1" class="kb"/><rect x="33.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="41" y="26" width="6" height="6" rx="1" class="kb"/><rect x="41.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="49" y="26" width="6" height="6" rx="1" class="kb"/><rect x="49.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
 
-        <!-- Keycaps Matrix layout -->
+        <rect x="59" y="26" width="6" height="6" rx="1" class="kb"/><rect x="59.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="67" y="26" width="6" height="6" rx="1" class="kb"/><rect x="67.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="75" y="26" width="6" height="6" rx="1" class="kb"/><rect x="75.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="83" y="26" width="6" height="6" rx="1" class="kb"/><rect x="83.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
         
-        <!-- Row 1: Esc, Function Keys, Knob -->
-        <!-- Escape Key -->
-        <rect x="10" y="17" width="8" height="6" rx="1.5" fill="url(#magentaKey)" stroke="#fff" stroke-width="0.3" />
+        <rect x="93" y="26" width="6" height="6" rx="1" class="kb"/><rect x="93.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="101" y="26" width="6" height="6" rx="1" class="kb"/><rect x="101.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="109" y="26" width="6" height="6" rx="1" class="kb"/><rect x="109.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(0, 8)">
+        <rect x="16" y="26" width="8" height="6" rx="1" class="mb"/><rect x="16.5" y="26" width="7" height="4.5" rx="1" class="mt"/>
+
+        <rect x="26" y="26" width="6" height="6" rx="1" class="kb"/><rect x="26.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="34" y="26" width="6" height="6" rx="1" class="kb"/><rect x="34.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="42" y="26" width="6" height="6" rx="1" class="kb"/><rect x="42.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="50" y="26" width="6" height="6" rx="1" class="kb"/><rect x="50.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="58" y="26" width="6" height="6" rx="1" class="kb"/><rect x="58.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="66" y="26" width="6" height="6" rx="1" class="kb"/><rect x="66.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="74" y="26" width="6" height="6" rx="1" class="kb"/><rect x="74.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="82" y="26" width="6" height="6" rx="1" class="kb"/><rect x="82.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="90" y="26" width="6" height="6" rx="1" class="kb"/><rect x="90.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="98" y="26" width="6" height="6" rx="1" class="kb"/><rect x="98.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+
+        <rect x="106" y="26" width="9" height="6" rx="1" class="mb"/><rect x="106.5" y="26" width="8" height="4.5" rx="1" class="mt"/>
+      </g>
+
+      <!-- Row 3 -->
+      <g transform="translate(0, 16)">
+        <rect x="16" y="26" width="10" height="6" rx="1" class="mb"/><rect x="16.5" y="26" width="9" height="4.5" rx="1" class="mt"/>
+
+        <rect x="28" y="26" width="6" height="6" rx="1" class="kb"/><rect x="28.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="36" y="26" width="6" height="6" rx="1" class="kb"/><rect x="36.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="44" y="26" width="6" height="6" rx="1" class="kb"/><rect x="44.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="52" y="26" width="6" height="6" rx="1" class="kb"/><rect x="52.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="60" y="26" width="6" height="6" rx="1" class="kb"/><rect x="60.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="68" y="26" width="6" height="6" rx="1" class="kb"/><rect x="68.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="76" y="26" width="6" height="6" rx="1" class="kb"/><rect x="76.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="84" y="26" width="6" height="6" rx="1" class="kb"/><rect x="84.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="92" y="26" width="6" height="6" rx="1" class="kb"/><rect x="92.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+
+        <rect x="100" y="26" width="15" height="6" rx="1" class="ab"/><rect x="100.5" y="26" width="14" height="4.5" rx="1" class="at"/>
+      </g>
+
+      <!-- Row 4 -->
+      <g transform="translate(0, 24)">
+        <rect x="16" y="26" width="14" height="6" rx="1" class="mb"/><rect x="16.5" y="26" width="13" height="4.5" rx="1" class="mt"/>
+
+        <rect x="32" y="26" width="6" height="6" rx="1" class="kb"/><rect x="32.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="40" y="26" width="6" height="6" rx="1" class="kb"/><rect x="40.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="48" y="26" width="6" height="6" rx="1" class="kb"/><rect x="48.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="56" y="26" width="6" height="6" rx="1" class="kb"/><rect x="56.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="64" y="26" width="6" height="6" rx="1" class="kb"/><rect x="64.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="72" y="26" width="6" height="6" rx="1" class="kb"/><rect x="72.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="80" y="26" width="6" height="6" rx="1" class="kb"/><rect x="80.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+        <rect x="88" y="26" width="6" height="6" rx="1" class="kb"/><rect x="88.5" y="26" width="5" height="4.5" rx="1" class="kt"/>
+
+        <rect x="96" y="26" width="19" height="6" rx="1" class="mb"/><rect x="96.5" y="26" width="18" height="4.5" rx="1" class="mt"/>
+      </g>
+
+      <!-- Row 5 (Spacebar Row) -->
+      <g transform="translate(0, 32)">
+        <rect x="16" y="26" width="8" height="6" rx="1" class="ab"/><rect x="16.5" y="26" width="7" height="4.5" rx="1" class="at"/>
+        <rect x="26" y="26" width="8" height="6" rx="1" class="mb"/><rect x="26.5" y="26" width="7" height="4.5" rx="1" class="mt"/>
+        <rect x="36" y="26" width="8" height="6" rx="1" class="mb"/><rect x="36.5" y="26" width="7" height="4.5" rx="1" class="mt"/>
         
-        <!-- Top row number keys -->
-        <rect x="20" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="28" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="36" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="44" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="52" y="17" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="60" y="17" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="68" y="17" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="76" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="84" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="92" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="100" y="17" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- Backspace Key -->
-        <rect x="108" y="17" width="12" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-
-        <!-- Row 2: Tab, QWERTY, Enter -->
-        <!-- Tab Key -->
-        <rect x="10" y="25" width="10" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- QWERTY alphas -->
-        <rect x="22" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="30" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="38" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="46" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="54" y="25" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="62" y="25" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="70" y="25" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="78" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="86" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="94" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="102" y="25" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- Custom Enter Key -->
-        <rect x="110" y="25" width="10" height="6" rx="1.5" fill="url(#magentaKey)" stroke="#fff" stroke-width="0.3" />
-
-        <!-- Row 3: Caps, ASDF, Space / Shifts -->
-        <!-- Caps Lock Key -->
-        <rect x="10" y="33" width="12" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- ASDF alphas -->
-        <rect x="24" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="32" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="40" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="48" y="33" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="56" y="33" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="64" y="33" width="6" height="6" rx="1" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.3" />
-        <rect x="72" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="80" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="88" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <rect x="96" y="33" width="6" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- Shift Right -->
-        <rect x="104" y="33" width="16" height="6" rx="1.5" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-
-        <!-- Row 4: Bottom row / spacebar -->
-        <!-- Ctrl Left -->
-        <rect x="10" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- Win Left -->
-        <rect x="20" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- Alt Left -->
-        <rect x="30" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
+        <!-- Bright RGB Spacebar -->
+        <rect x="46" y="26" width="38" height="6" rx="1" class="mb"/>
+        <rect x="46.5" y="26" width="37" height="4.5" rx="1" class="mt" stroke="url(#rgbStrip)" stroke-width="0.8px"/>
         
-        <!-- Glowing Spacebar with dynamic breathing breathing animation -->
-        <rect x="40" y="41" width="50" height="6" rx="1.5" fill="url(#cyanKey)" stroke="#fff" stroke-width="0.4" style="filter: drop-shadow(0 0 6px #00f2fe);">
-          <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
-        </rect>
-
-        <!-- Alt Right -->
-        <rect x="92" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- FN Key -->
-        <rect x="102" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-        <!-- Ctrl Right -->
-        <rect x="112" y="41" width="8" height="6" rx="1" fill="url(#darkKey)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" />
-
-        <!-- Rotary CNC Metal Volume Encoder Knob at top right -->
-        <g transform="translate(114, 6)">
-          <circle cx="5" cy="5" r="4.5" fill="url(#knobGrad)" stroke="#ff007f" stroke-width="0.8" style="filter: drop-shadow(0 0 4px #ff007f);" />
-          <line x1="5" y1="5" x2="5" y2="1.5" stroke="#fff" stroke-width="0.6" stroke-linecap="round">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite" transform-origin="5 5" />
-          </line>
-        </g>
-        
-        <!-- Subtle power / connection indicators -->
-        <g>
-          <circle cx="8" cy="8" r="1" fill="#00f2fe">
-            <animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="12" cy="8" r="1" fill="#ff007f">
-            <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite" />
-          </circle>
-        </g>
+        <rect x="86" y="26" width="8" height="6" rx="1" class="mb"/><rect x="86.5" y="26" width="7" height="4.5" rx="1" class="mt"/>
+        <rect x="96" y="26" width="8" height="6" rx="1" class="mb"/><rect x="96.5" y="26" width="7" height="4.5" rx="1" class="mt"/>
+        <rect x="106" y="26" width="9" height="6" rx="1" class="ab"/><rect x="106.5" y="26" width="8" height="4.5" rx="1" class="at"/>
       </g>
     </svg>`;
   }
